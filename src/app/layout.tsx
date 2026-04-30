@@ -5,6 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
+import { PageTracker } from "@/components/analytics/page-tracker";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -43,8 +44,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { ConditionalLayout } from "@/components/layout/conditional-layout";
 
 export default function RootLayout({
   children,
@@ -60,17 +60,14 @@ export default function RootLayout({
           "min-h-screen font-sans"
         )}
       >
+        <PageTracker />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
+          <ConditionalLayout>{children}</ConditionalLayout>
           <Analytics />
         </ThemeProvider>
       </body>

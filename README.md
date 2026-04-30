@@ -2,8 +2,6 @@
 
 A modern, minimalist, and high-performance personal developer portfolio and blog platform. Built with a focus on typography, clean code, and premium user experience.
 
-![Portfolio Preview](/public/hero_abstract_illustration_1777535694526.png)
-
 ## 🚀 Features
 
 - **Next.js 14 App Router**: Utilizing the latest features for optimal performance and developer experience.

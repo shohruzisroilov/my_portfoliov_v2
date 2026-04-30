@@ -1,12 +1,11 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getPostBySlug, getAllPostSlugs } from "@/lib/mdx";
+import { getPostBySlug, getPosts } from "@/lib/actions/posts";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, ArrowRight, Grid } from "lucide-react";
 import { PostProgress } from "@/components/ui/post-progress";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { posts } from "@/lib/data";
 
 // Custom components for MDX
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -59,8 +58,8 @@ const components = {
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 export async function generateStaticParams() {
-  const slugs = await getAllPostSlugs();
-  return slugs.map((slug) => ({ slug }));
+  const posts = await getPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export default async function BlogPostPage({
@@ -72,6 +71,9 @@ export default async function BlogPostPage({
 
   try {
     const post = await getPostBySlug(slug);
+    const allPosts = await getPosts();
+
+    if (!post) notFound();
 
     return (
       <>
@@ -95,18 +97,18 @@ export default async function BlogPostPage({
               <div className="flex items-center gap-4 text-sm text-foreground/40 mb-6">
                 <span className="flex items-center gap-1.5">
                   <Calendar size={14} />
-                  {format(new Date(post.meta.date), "MMMM d, yyyy")}
+                  {format(new Date(post.date), "MMMM d, yyyy")}
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1.5">
-                  <Clock size={14} />5 min read
+                  <Clock size={14} />{post.readTime} read
                 </span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
-                {post.meta.title}
+                {post.title}
               </h1>
               <div className="flex flex-wrap gap-2">
-                {post.meta.tags?.map((tag: string) => (
+                {post.tags?.map((tag: string) => (
                   <span
                     key={tag}
                     className="px-3 py-1 bg-surface-soft border border-border rounded-full text-xs font-medium text-foreground/60"
@@ -128,7 +130,7 @@ export default async function BlogPostPage({
                 {/* Previous Post (Older) */}
                 <div className="flex justify-start">
                   {(() => {
-                    const sortedPosts = [...posts].sort(
+                    const sortedPosts = [...allPosts].sort(
                       (a, b) =>
                         new Date(b.date).getTime() - new Date(a.date).getTime(),
                     );
@@ -169,7 +171,7 @@ export default async function BlogPostPage({
                 {/* Next Post (Newer) */}
                 <div className="flex justify-end">
                   {(() => {
-                    const sortedPosts = [...posts].sort(
+                    const sortedPosts = [...allPosts].sort(
                       (a, b) =>
                         new Date(b.date).getTime() - new Date(a.date).getTime(),
                     );
@@ -206,7 +208,7 @@ export default async function BlogPostPage({
         </article>
       </>
     );
-  } catch {
+  } catch (error) {
     notFound();
   }
 }

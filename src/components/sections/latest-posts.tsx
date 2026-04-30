@@ -1,11 +1,10 @@
 "use client";
 
-import { posts } from "@/lib/data";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { format } from "date-fns";
 
-export function LatestPosts() {
+export function LatestPosts({ posts }: { posts: any[] }) {
   return (
     <section className="py-24">
       <div className="container-blog">
@@ -25,8 +24,7 @@ export function LatestPosts() {
         </div>
 
         <div className="space-y-8">
-          {[...posts]
-            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+          {posts
             .slice(0, 10)
             .map((post, index) => (
             <motion.article
@@ -51,7 +49,7 @@ export function LatestPosts() {
                 </p>
                 <div className="flex items-center gap-4">
                   <div className="flex gap-2">
-                    {post.tags.map((tag) => (
+                    {post.tags.map((tag: any) => (
                       <span
                         key={tag}
                         className="text-xs text-accent font-medium"

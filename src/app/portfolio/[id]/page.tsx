@@ -1,13 +1,10 @@
-"use client";
-
-import { projects } from "@/lib/data";
+import { getProjectById } from "@/lib/actions/projects";
 import { notFound } from "next/navigation";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink, Lock } from "lucide-react";
 
-export default function ProjectDetailPage({ params }: { params: { id: string } }) {
-  const project = projects.find((p) => p.id === parseInt(params.id));
+export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
+  const project = await getProjectById(params.id);
 
   if (!project) {
     notFound();
@@ -47,19 +44,21 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
 
             {/* Featured Image Placeholder */}
             <div className="aspect-[16/9] rounded-3xl overflow-hidden border border-border bg-surface-soft mb-16 relative">
-              <div className="absolute inset-0 flex items-center justify-center text-foreground/10 font-geist font-black text-6xl uppercase select-none">
+              <div className="absolute inset-0 flex items-center justify-center text-foreground/10 font-geist font-black text-6xl uppercase select-none text-center px-8">
                 {project.title}
               </div>
-              {/* <Image src={project.thumbnail} alt={project.title} fill className="object-cover" /> */}
+              {project.thumbnail && (
+                <img src={project.thumbnail} alt={project.title} className="w-full h-full object-cover" />
+              )}
             </div>
 
-            {/* Detailed Description Placeholder */}
+            {/* Detailed Description */}
             <div className="prose prose-neutral dark:prose-invert max-w-none">
               <h2 className="text-2xl font-bold mb-6">About the Project</h2>
               <div className="space-y-6 text-foreground/60 leading-relaxed text-lg">
                 <p>
                   This project was designed to address key challenges in {project.category.toLowerCase()} management. 
-                  By leveraging modern technologies like {project.stack[0]} and {project.stack[1]}, 
+                  By leveraging modern technologies like {project.stack[0]} and {project.stack[1] || 'others'}, 
                   we were able to create a seamless user experience that is both performant and scalable.
                 </p>
                 <p>
@@ -101,7 +100,8 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
                   <a
                     href={project.github}
                     target="_blank"
-                    className="flex items-center justify-center gap-3 w-full py-4 bg-foreground text-background rounded-full font-bold hover:opacity-90 transition-opacity"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-3 w-full py-4 bg-foreground text-background rounded-full font-bold hover:opacity-90 transition-opacity text-center"
                   >
                     <Github size={20} /> View Source Code
                   </a>
@@ -115,7 +115,8 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
                   <a
                     href={project.live}
                     target="_blank"
-                    className="flex items-center justify-center gap-3 w-full py-4 border border-foreground text-foreground rounded-full font-bold hover:bg-foreground hover:text-background transition-all"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-3 w-full py-4 border border-foreground text-foreground rounded-full font-bold hover:bg-foreground hover:text-background transition-all text-center"
                   >
                     <ExternalLink size={20} /> Live Demo
                   </a>

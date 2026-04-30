@@ -1,13 +1,20 @@
 import { Hero } from "@/components/sections/hero";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { LatestPosts } from "@/components/sections/latest-posts";
+import { getFeaturedProjects } from "@/lib/actions/projects";
+import { getPosts } from "@/lib/actions/posts";
 
-export default function Home() {
+export default async function Home() {
+  const [featuredProjects, latestPosts] = await Promise.all([
+    getFeaturedProjects(),
+    getPosts(),
+  ]);
+
   return (
     <div className="flex flex-col">
       <Hero />
-      <FeaturedProjects />
-      <LatestPosts />
+      <FeaturedProjects projects={featuredProjects} />
+      <LatestPosts posts={latestPosts} />
 
       {/* Newsletter or CTA section */}
       <section className="py-24 border-t border-border">

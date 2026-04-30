@@ -1,20 +1,11 @@
 "use client";
 
-import { projects } from "@/lib/data";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Github, ExternalLink, Lock } from "lucide-react";
 
-export function FeaturedProjects() {
-  const featured = [...projects]
-    .filter((p) => p.featured)
-    .sort((a, b) => {
-      const yearA = parseInt(a.year.split(" ").pop() || "0");
-      const yearB = parseInt(b.year.split(" ").pop() || "0");
-      if (yearB !== yearA) return yearB - yearA;
-      return b.id - a.id;
-    })
-    .slice(0, 3);
+export function FeaturedProjects({ projects }: { projects: any[] }) {
+  const featured = projects;
 
   return (
     <section className="py-24 bg-surface-soft">
@@ -71,7 +62,7 @@ export function FeaturedProjects() {
               </p>
 
               <div className="flex flex-wrap gap-2 mb-6">
-                {project.stack.map((tech) => (
+                {project.stack.map((tech: any) => (
                   <span
                     key={tech}
                     className="px-2 py-1 bg-surface-muted text-[10px] font-bold uppercase tracking-wider rounded border border-border"
