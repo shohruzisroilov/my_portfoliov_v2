@@ -1,0 +1,35 @@
+---
+title: "Building Modern Apps with Next.js 14"
+date: "2024-03-15"
+excerpt: "Explore the new features of Next.js 14 App Router and how they improve developer experience."
+tags: ["Next.js", "React"]
+language: "EN"
+---
+
+Next.js 14 was a significant release that brought many improvements to the App Router. In this post, we'll explore some of the key features and how they can help you build better applications.
+
+## Server Actions
+
+One of the most exciting features in Next.js 14 is the stable release of Server Actions. They allow you to define server-side functions that can be called directly from your client components.
+
+```typescript
+async function createPost(formData: FormData) {
+  'use server'
+  
+  const title = formData.get('title')
+  // Save to database
+}
+```
+
+## Partial Prerendering
+
+Partial Prerendering (PPR) is another powerful feature that allows you to combine static and dynamic content in the same page. This can significantly improve performance by serving the static parts of your page almost instantly while streaming the dynamic parts.
+
+### Benefits of PPR:
+- Faster initial load times
+- Better SEO
+- Simplified development model
+
+## Conclusion
+
+Next.js 14 continues to push the boundaries of what's possible on the web. By leveraging these new features, you can build faster, more reliable, and more scalable applications.

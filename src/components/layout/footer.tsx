@@ -1,0 +1,46 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border bg-surface-soft py-12">
+      <div className="container-portfolio">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="text-sm text-foreground/60">
+            © 2026 shohruzdev.com
+          </div>
+
+          <div className="flex items-center gap-6 text-sm font-medium">
+            <Link
+              href="https://github.com"
+              target="_blank"
+              className="hover:text-accent transition-colors"
+            >
+              GitHub
+            </Link>
+            <Link
+              href="https://linkedin.com"
+              target="_blank"
+              className="hover:text-accent transition-colors"
+            >
+              LinkedIn
+            </Link>
+            <Link
+              href="https://youtube.com"
+              target="_blank"
+              className="hover:text-accent transition-colors"
+            >
+              YouTube
+            </Link>
+            <Link
+              href="https://t.me/shohruzdev"
+              target="_blank"
+              className="hover:text-accent transition-colors"
+            >
+              Telegram
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

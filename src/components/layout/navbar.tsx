@@ -1,0 +1,125 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
+import { Moon, Sun, Menu, X } from "lucide-react";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+
+const navItems = [
+  { path: "/", label: "Home" },
+  { path: "/portfolio", label: "Portfolio" },
+  { path: "/blog", label: "Blog" },
+  { path: "/about", label: "About" },
+  { path: "/contact", label: "Contact" },
+];
+
+export function Navbar() {
+  const pathname = usePathname();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  return (
+    <>
+      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border">
+        <nav className="container-portfolio flex items-center justify-between h-16">
+          <Link href="/" className="font-geist font-bold text-xl tracking-tight">
+            Shohruz<span className="text-accent">.</span>
+          </Link>
+
+          <div className="flex items-center gap-4 md:gap-8">
+            <ul className="hidden md:flex items-center gap-6">
+              {navItems.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    href={item.path}
+                    className={cn(
+                      "text-sm font-medium transition-colors hover:text-accent",
+                      pathname === item.path
+                        ? "text-foreground"
+                        : "text-foreground/60"
+                    )}
+                  >
+                    {item.label}
+                    {pathname === item.path && (
+                      <motion.div
+                        layoutId="nav-underline"
+                        className="h-px bg-accent mt-0.5"
+                        initial={false}
+                      />
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="p-2 rounded-md hover:bg-surface-soft transition-colors border border-border"
+                aria-label="Toggle theme"
+              >
+                {mounted && (theme === "dark" ? <Sun size={18} /> : <Moon size={18} />)}
+              </button>
+
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="p-2 md:hidden rounded-md hover:bg-surface-soft transition-colors border border-border"
+                aria-label="Toggle menu"
+              >
+                {isOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            onClick={() => setIsOpen(false)}
+            className="md:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-xl z-[60] overflow-y-auto"
+          >
+            <div 
+              onClick={(e) => e.stopPropagation()}
+              className="container-portfolio py-12 flex flex-col items-center gap-8 text-center"
+            >
+              {navItems.map((item, index) => (
+                <motion.div
+                  key={item.path}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  <Link
+                    href={item.path}
+                    onClick={() => setIsOpen(false)}
+                    className={cn(
+                      "text-3xl font-bold transition-all hover:text-accent active:scale-95",
+                      pathname === item.path ? "text-accent" : "text-foreground/60"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
+              ))}
+              
+              <div className="mt-8 pt-8 border-t border-border w-full flex justify-center gap-8">
+                {/* Optional: Social links */}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
