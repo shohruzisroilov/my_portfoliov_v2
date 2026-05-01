@@ -3,14 +3,12 @@ import DashboardClient from "./dashboard-client";
 import { startOfDay, subDays, format } from "date-fns";
 
 export default async function AdminDashboard() {
-  const prismaAny = prisma as any;
-
   // Real counts
   const [postsCount, projectsCount, subscribersCount, viewsCount] = await Promise.all([
     prisma.post.count(),
     prisma.project.count(),
-    prismaAny.subscriber ? prismaAny.subscriber.count() : Promise.resolve(0),
-    prismaAny.pageView ? prismaAny.pageView.count() : Promise.resolve(0),
+    prisma.subscriber.count(),
+    prisma.pageView.count(),
   ]);
 
   // Fetch last 7 days of activity for charts
@@ -18,17 +16,17 @@ export default async function AdminDashboard() {
   
   const [recentPosts, recentProjects, recentViews] = await Promise.all([
     prisma.post.findMany({
-      where: { createdAt: { gte: sevenDaysAgo } } as any,
-      select: { createdAt: true } as any
+      where: { createdAt: { gte: sevenDaysAgo } },
+      select: { createdAt: true }
     }),
     prisma.project.findMany({
-      where: { createdAt: { gte: sevenDaysAgo } } as any,
-      select: { createdAt: true } as any
+      where: { createdAt: { gte: sevenDaysAgo } },
+      select: { createdAt: true }
     }),
-    prismaAny.pageView ? prismaAny.pageView.findMany({
+    prisma.pageView.findMany({
       where: { timestamp: { gte: sevenDaysAgo } },
       select: { timestamp: true }
-    }) : Promise.resolve([]),
+    }),
   ]);
 
   // Format data for Recharts
@@ -38,9 +36,9 @@ export default async function AdminDashboard() {
     const dayStart = startOfDay(date);
     const nextDayStart = startOfDay(subDays(date, -1));
 
-    const dayPosts = (recentPosts as any[]).filter(p => p.createdAt >= dayStart && p.createdAt < nextDayStart).length;
-    const dayProjects = (recentProjects as any[]).filter(p => p.createdAt >= dayStart && p.createdAt < nextDayStart).length;
-    const dayViews = (recentViews as any[]).filter(v => v.timestamp >= dayStart && v.timestamp < nextDayStart).length;
+    const dayPosts = recentPosts.filter(p => p.createdAt >= dayStart && p.createdAt < nextDayStart).length;
+    const dayProjects = recentProjects.filter(p => p.createdAt >= dayStart && p.createdAt < nextDayStart).length;
+    const dayViews = recentViews.filter(v => v.timestamp >= dayStart && v.timestamp < nextDayStart).length;
 
     return {
       name: dateStr,

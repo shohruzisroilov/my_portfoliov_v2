@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Project } from "@prisma/client";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Github, ExternalLink, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ParsedProject } from "@/types";
 
-export default function PortfolioClient({ initialProjects }: { initialProjects: any[] }) {
+export default function PortfolioClient({ initialProjects }: { initialProjects: ParsedProject[] }) {
   const projects = initialProjects;
   const categories = ["All", ...Array.from(new Set(projects.map(p => p.category)))];
   const [activeCategory, setActiveCategory] = useState("All");
@@ -78,7 +78,7 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
                   </p>
 
                   <div className="flex flex-wrap gap-1.5 mb-8">
-                    {project.stack.map((tech: any) => (
+                    {project.stack.map((tech: string) => (
                       <span 
                         key={tech} 
                         className="px-2 py-0.5 bg-background text-[10px] font-bold uppercase tracking-wider rounded border border-border text-foreground/40"

@@ -1,21 +1,22 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { Form, Input, Button, Select, Space, Typography, message, Spin } from "antd";
 import { ArrowLeftOutlined, SaveOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { updatePost } from "../actions";
+import { Post } from "@/types";
 
 const { Title } = Typography;
 const { TextArea } = Input;
 
-export default function EditPostPage({ params, post }: { params: { id: string }, post: any }) {
+export default function EditPostPage({ params, post }: { params: { id: string }, post: Post }) {
   const [form] = Form.useForm();
 
   // If post is passed from server component, we use it. 
   // Otherwise, we might need to fetch it (but here we assume it's passed or we use params)
   
-  const onFinish = async (values: any) => {
+  const onFinish = async (values: Record<string, string>) => {
     try {
       const formData = new FormData();
       Object.keys(values).forEach(key => {
@@ -24,7 +25,7 @@ export default function EditPostPage({ params, post }: { params: { id: string },
       
       await updatePost(params.id, formData);
       message.success("Post updated successfully!");
-    } catch (error) {
+    } catch {
       message.error("Failed to update post.");
     }
   };

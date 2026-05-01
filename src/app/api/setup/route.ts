@@ -24,10 +24,10 @@ export async function GET() {
       username: "admin",
       password: "admin123" 
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json({ 
       error: "Setup failed", 
-      details: error.message,
+      details: error instanceof Error ? error.message : String(error),
       env: process.env.DATABASE_URL ? "DATABASE_URL is set" : "DATABASE_URL is missing"
     }, { status: 500 });
   }

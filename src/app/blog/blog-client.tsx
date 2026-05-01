@@ -1,19 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Post } from "@prisma/client";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { format } from "date-fns";
 import { Search, Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ParsedPost } from "@/types";
 
-export default function BlogClient({ initialPosts }: { initialPosts: any[] }) {
+export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[] }) {
   const posts = initialPosts;
   const [searchQuery, setSearchQuery] = useState("");
   const [activeLanguage, setActiveLanguage] = useState<"EN" | "UZ">("UZ");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [showMoreTags, setShowMoreTags] = useState(false);
+  const [showMoreTags] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   // Persistence
@@ -182,7 +182,7 @@ export default function BlogClient({ initialPosts }: { initialPosts: any[] }) {
 
                       {/* Year Posts List */}
                       <div className="flex-grow space-y-20">
-                        {groupedPosts[year].map((post: any, index: number) => (
+                        {groupedPosts[year].map((post: ParsedPost, index: number) => (
                           <motion.article
                             key={post.slug}
                             layout
@@ -209,7 +209,7 @@ export default function BlogClient({ initialPosts }: { initialPosts: any[] }) {
                                 {post.excerpt}
                               </p>
                               <div className="flex flex-wrap gap-2">
-                                {post.tags.map((tag: any) => (
+                                {post.tags.map((tag: string) => (
                                   <span
                                     key={tag}
                                     className="text-[11px] font-bold uppercase tracking-widest text-accent/50 group-hover:text-accent transition-colors"

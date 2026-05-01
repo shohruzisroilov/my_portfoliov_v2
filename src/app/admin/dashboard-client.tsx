@@ -10,6 +10,8 @@ import {
 } from "@ant-design/icons";
 import { DashboardCharts } from "./components/dashboard-charts";
 
+import { ChartData } from "@/types";
+
 const { Title, Text } = Typography;
 
 interface DashboardProps {
@@ -17,7 +19,7 @@ interface DashboardProps {
   projectsCount: number;
   subscribersCount: number;
   viewsCount: number;
-  chartData: any[];
+  chartData: ChartData[];
 }
 
 export default function DashboardClient({ postsCount, projectsCount, subscribersCount, viewsCount, chartData }: DashboardProps) {

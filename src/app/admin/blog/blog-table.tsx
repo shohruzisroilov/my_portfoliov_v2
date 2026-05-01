@@ -6,10 +6,11 @@ import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
+import { Post } from "@/types";
 
 const { Title } = Typography;
 
-export function BlogTable({ posts, deleteAction }: { posts: any[], deleteAction: any }) {
+export function BlogTable({ posts, deleteAction }: { posts: Post[], deleteAction: (id: string) => Promise<void> }) {
   const router = useRouter();
 
   const handleDelete = (id: string, title: string) => {
@@ -24,7 +25,7 @@ export function BlogTable({ posts, deleteAction }: { posts: any[], deleteAction:
           await deleteAction(id);
           message.success("Post deleted successfully");
           router.refresh();
-        } catch (error) {
+        } catch {
           message.error("Failed to delete post");
         }
       },
@@ -36,7 +37,7 @@ export function BlogTable({ posts, deleteAction }: { posts: any[], deleteAction:
       title: "Title",
       dataKey: "title",
       key: "title",
-      render: (_: any, record: any) => (
+      render: (_: unknown, record: Post) => (
         <div>
           <div className="font-bold">{record.title}</div>
           <div className="text-xs text-gray-400">{record.slug}</div>
@@ -47,7 +48,7 @@ export function BlogTable({ posts, deleteAction }: { posts: any[], deleteAction:
       title: "Date",
       dataIndex: "date",
       key: "date",
-      render: (date: any) => format(new Date(date), "MMM dd, yyyy"),
+      render: (date: string | Date) => format(new Date(date), "MMM dd, yyyy"),
     },
     {
       title: "Language",
@@ -61,7 +62,7 @@ export function BlogTable({ posts, deleteAction }: { posts: any[], deleteAction:
       title: "Actions",
       key: "actions",
       align: "right" as const,
-      render: (_: any, record: any) => (
+      render: (_: unknown, record: Post) => (
         <Space size="middle">
           <Link href={`/admin/blog/${record.id}`}>
             <Button icon={<EditOutlined />} type="text" />

@@ -1,31 +1,32 @@
 "use client";
 
 import React from "react";
-import { Form, Input, Button, Select, Space, Typography, message, Switch, Spin } from "antd";
+import { Form, Input, Button, Space, Typography, message, Switch, Spin } from "antd";
 import { ArrowLeftOutlined, SaveOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { updateProject } from "../actions";
+import { Project } from "@/types";
 
 const { Title } = Typography;
 const { TextArea } = Input;
 
-export default function EditProjectClient({ params, project }: { params: { id: string }, project: any }) {
+export default function EditProjectClient({ params, project }: { params: { id: string }, project: Project }) {
   const [form] = Form.useForm();
 
-  const onFinish = async (values: any) => {
+  const onFinish = async (values: Record<string, unknown>) => {
     try {
       const formData = new FormData();
       Object.keys(values).forEach(key => {
         if (key === 'featured') {
             if (values[key]) formData.append(key, 'on');
         } else {
-            formData.append(key, values[key] || "");
+            formData.append(key, (values[key] as string) || "");
         }
       });
       
       await updateProject(params.id, formData);
       message.success("Project updated successfully!");
-    } catch (error) {
+    } catch {
       message.error("Failed to update project.");
     }
   };

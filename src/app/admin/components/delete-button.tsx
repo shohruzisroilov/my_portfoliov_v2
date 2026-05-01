@@ -11,7 +11,7 @@ export function DeleteButton({ id, onDelete, title }: { id: string, onDelete: (i
       setIsDeleting(true);
       try {
         await onDelete(id);
-      } catch (error) {
+      } catch {
         alert("Failed to delete");
         setIsDeleting(false);
       }

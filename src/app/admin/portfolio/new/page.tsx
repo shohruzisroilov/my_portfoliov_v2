@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Form, Input, Button, Select, Space, Typography, message, Switch } from "antd";
+import { Form, Input, Button, Space, Typography, message, Switch } from "antd";
 import { ArrowLeftOutlined, SaveOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { createProject } from "../actions";
@@ -12,7 +12,7 @@ const { TextArea } = Input;
 export default function NewProjectPage() {
   const [form] = Form.useForm();
 
-  const onFinish = async (values: any) => {
+  const onFinish = async (values: Record<string, unknown>) => {
     try {
       const formData = new FormData();
       Object.keys(values).forEach(key => {
@@ -20,13 +20,13 @@ export default function NewProjectPage() {
         if (key === 'featured') {
             if (values[key]) formData.append(key, 'on');
         } else {
-            formData.append(key, values[key]);
+            formData.append(key, values[key] as string);
         }
       });
       
       await createProject(formData);
       message.success("Project created successfully!");
-    } catch (error) {
+    } catch {
       message.error("Failed to create project.");
     }
   };

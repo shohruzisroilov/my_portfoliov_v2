@@ -23,7 +23,7 @@ export async function createPost(formData: FormData) {
       content,
       readTime,
       language,
-      tags: tags as any,
+      tags: tags,
       date: new Date(),
     },
   });
@@ -53,7 +53,7 @@ export async function updatePost(id: string, formData: FormData) {
       content,
       readTime,
       language,
-      tags: tags as any,
+      tags: tags,
     },
   });
 

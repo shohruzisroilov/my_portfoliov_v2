@@ -21,7 +21,6 @@ import {
   ProjectOutlined,
   UserOutlined,
   LogoutOutlined,
-  HomeOutlined,
   SunOutlined,
   MoonOutlined,
 } from "@ant-design/icons";

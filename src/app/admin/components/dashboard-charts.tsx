@@ -13,8 +13,9 @@ import {
   YAxis
 } from "recharts";
 import { theme, Card } from "antd";
+import { ChartData } from "@/types";
 
-export function DashboardCharts({ data }: { data: any[] }) {
+export function DashboardCharts({ data }: { data: ChartData[] }) {
   const { token } = theme.useToken();
   const isDark = token.colorBgContainer !== "#ffffff";
 

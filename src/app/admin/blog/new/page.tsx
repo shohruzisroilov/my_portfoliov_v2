@@ -12,7 +12,7 @@ const { TextArea } = Input;
 export default function NewPostPage() {
   const [form] = Form.useForm();
 
-  const onFinish = async (values: any) => {
+  const onFinish = async (values: Record<string, string>) => {
     try {
       const formData = new FormData();
       Object.keys(values).forEach(key => {
@@ -21,7 +21,7 @@ export default function NewPostPage() {
       
       await createPost(formData);
       message.success("Post created successfully!");
-    } catch (error) {
+    } catch {
       message.error("Failed to create post.");
     }
   };

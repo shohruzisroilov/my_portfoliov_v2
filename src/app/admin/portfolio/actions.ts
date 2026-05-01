@@ -27,7 +27,7 @@ export async function createProject(formData: FormData) {
       github: github || null,
       live: live || null,
       featured,
-      stack: stack as any,
+      stack: stack,
     },
   });
 
@@ -61,7 +61,7 @@ export async function updateProject(id: string, formData: FormData) {
       github: github || null,
       live: live || null,
       featured,
-      stack: stack as any,
+      stack: stack,
     },
   });
 

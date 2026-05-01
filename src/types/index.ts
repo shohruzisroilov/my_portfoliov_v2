@@ -1,0 +1,53 @@
+export interface Post {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  date: Date | string;
+  readTime: string;
+  tags: string; // Raw JSON string from DB
+  language: string;
+  published: boolean;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  stack: string; // Raw JSON string from DB
+  category: string;
+  thumbnail: string;
+  year: string;
+  github: string | null;
+  live: string | null;
+  featured: boolean;
+  order: number;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+}
+
+// Version with parsed JSON for UI
+export interface ParsedPost extends Omit<Post, 'tags'> {
+  tags: string[];
+}
+
+export interface ParsedProject extends Omit<Project, 'stack'> {
+  stack: string[];
+}
+
+export interface ChartData {
+  name: string;
+  views: number;
+  posts: number;
+  projects: number;
+}
+
+export interface Stats {
+  totalPosts: number;
+  totalProjects: number;
+  totalViews: number;
+  totalSubscribers: number;
+}

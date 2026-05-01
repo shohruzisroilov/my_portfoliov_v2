@@ -5,10 +5,11 @@ import { Table, Button, Space, Tag, Typography, message, Modal, Avatar } from "a
 import { PlusOutlined, EditOutlined, DeleteOutlined, StarFilled } from "@ant-design/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Project } from "@/types";
 
 const { Title } = Typography;
 
-export function PortfolioTable({ projects, deleteAction }: { projects: any[], deleteAction: any }) {
+export function PortfolioTable({ projects, deleteAction }: { projects: Project[], deleteAction: (id: string) => Promise<void> }) {
   const router = useRouter();
 
   const handleDelete = (id: string, title: string) => {
@@ -23,7 +24,7 @@ export function PortfolioTable({ projects, deleteAction }: { projects: any[], de
           await deleteAction(id);
           message.success("Project deleted successfully");
           router.refresh();
-        } catch (error) {
+        } catch {
           message.error("Failed to delete project");
         }
       },
@@ -34,7 +35,7 @@ export function PortfolioTable({ projects, deleteAction }: { projects: any[], de
     {
       title: "Project",
       key: "project",
-      render: (_: any, record: any) => (
+      render: (_: unknown, record: Project) => (
         <Space size="middle">
           <Avatar 
             shape="square" 
@@ -66,7 +67,7 @@ export function PortfolioTable({ projects, deleteAction }: { projects: any[], de
       title: "Actions",
       key: "actions",
       align: "right" as const,
-      render: (_: any, record: any) => (
+      render: (_: unknown, record: Project) => (
         <Space size="middle">
           <Link href={`/admin/portfolio/${record.id}`}>
             <Button icon={<EditOutlined />} type="text" />

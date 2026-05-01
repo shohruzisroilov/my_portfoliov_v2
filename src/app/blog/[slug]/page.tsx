@@ -208,7 +208,7 @@ export default async function BlogPostPage({
         </article>
       </>
     );
-  } catch (error) {
+  } catch {
     notFound();
   }
 }

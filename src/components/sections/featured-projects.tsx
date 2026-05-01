@@ -3,8 +3,9 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Github, ExternalLink, Lock } from "lucide-react";
+import { ParsedProject } from "@/types";
 
-export function FeaturedProjects({ projects }: { projects: any[] }) {
+export function FeaturedProjects({ projects }: { projects: ParsedProject[] }) {
   const featured = projects;
 
   return (
@@ -62,7 +63,7 @@ export function FeaturedProjects({ projects }: { projects: any[] }) {
               </p>
 
               <div className="flex flex-wrap gap-2 mb-6">
-                {project.stack.map((tech: any) => (
+                {project.stack.map((tech: string) => (
                   <span
                     key={tech}
                     className="px-2 py-1 bg-surface-muted text-[10px] font-bold uppercase tracking-wider rounded border border-border"

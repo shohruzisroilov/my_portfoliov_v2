@@ -4,7 +4,9 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { format } from "date-fns";
 
-export function LatestPosts({ posts }: { posts: any[] }) {
+import { ParsedPost } from "@/types";
+
+export function LatestPosts({ posts }: { posts: ParsedPost[] }) {
   return (
     <section className="py-24">
       <div className="container-blog">
@@ -49,7 +51,7 @@ export function LatestPosts({ posts }: { posts: any[] }) {
                 </p>
                 <div className="flex items-center gap-4">
                   <div className="flex gap-2">
-                    {post.tags.map((tag: any) => (
+                    {post.tags.map((tag: string) => (
                       <span
                         key={tag}
                         className="text-xs text-accent font-medium"

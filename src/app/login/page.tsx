@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const router = useRouter();
 
-  const onFinish = async (values: any) => {
+  const onFinish = async (values: Record<string, string>) => {
     setLoading(true);
     setError("");
 
@@ -33,7 +33,7 @@ export default function LoginPage() {
         router.push("/admin");
         router.refresh();
       }
-    } catch (err) {
+    } catch {
       setError("Something went wrong");
     } finally {
       setLoading(false);

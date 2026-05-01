@@ -2,6 +2,7 @@ import { getProjectById } from "@/lib/actions/projects";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink, Lock } from "lucide-react";
+import Image from "next/image";
 
 export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
   const project = await getProjectById(params.id);
@@ -48,7 +49,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
                 {project.title}
               </div>
               {project.thumbnail && (
-                <img src={project.thumbnail} alt={project.title} className="w-full h-full object-cover" />
+                <Image src={project.thumbnail} alt={project.title} fill className="object-cover" />
               )}
             </div>
 
