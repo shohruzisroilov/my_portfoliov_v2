@@ -16,14 +16,14 @@ jobs:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd /var/www/my_portfoliov_v2
+            cd /var/www/myportfoliov2
             git pull origin main
             npm install
             npx prisma generate
             npx prisma migrate deploy || npx prisma db push --accept-data-loss
             npm run build
-            pm2 restart portfolio
+            pm2 restart myportfoliov2 || pm2 start npm --name myportfoliov2 -- start
