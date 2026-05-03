@@ -3,31 +3,51 @@
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
+
+const ProjectSchema = z.object({
+  title: z.string().min(1, "Title required").max(200),
+  description: z.string().min(1, "Description required").max(2000),
+  category: z.string().min(1, "Category required").max(100),
+  year: z
+    .string()
+    .regex(/^\d{4}$/, "Year must be a 4-digit number"),
+  thumbnail: z.string().min(1, "Thumbnail required").max(500),
+  github: z.string().url("Must be a valid URL").or(z.literal("")).optional(),
+  live: z.string().url("Must be a valid URL").or(z.literal("")).optional(),
+  featured: z.boolean().default(false),
+  stack: z.string().min(1, "Stack required"),
+});
 
 export async function createProject(formData: FormData) {
-  const title = formData.get("title") as string;
-  const description = formData.get("description") as string;
-  const category = formData.get("category") as string;
-  const year = formData.get("year") as string;
-  const thumbnail = formData.get("thumbnail") as string;
-  const github = formData.get("github") as string;
-  const live = formData.get("live") as string;
-  const featured = formData.get("featured") === "on";
-  const stackString = formData.get("stack") as string;
-  
-  const stack = JSON.stringify(stackString.split(",").map(s => s.trim()).filter(Boolean));
+  const raw = {
+    title: formData.get("title"),
+    description: formData.get("description"),
+    category: formData.get("category"),
+    year: formData.get("year"),
+    thumbnail: formData.get("thumbnail"),
+    github: formData.get("github") ?? "",
+    live: formData.get("live") ?? "",
+    featured: formData.get("featured") === "on",
+    stack: formData.get("stack"),
+  };
+
+  const validated = ProjectSchema.parse(raw);
+  const stack = JSON.stringify(
+    validated.stack.split(",").map((s) => s.trim()).filter(Boolean)
+  );
 
   await prisma.project.create({
     data: {
-      title,
-      description,
-      category,
-      year,
-      thumbnail,
-      github: github || null,
-      live: live || null,
-      featured,
-      stack: stack,
+      title: validated.title,
+      description: validated.description,
+      category: validated.category,
+      year: validated.year,
+      thumbnail: validated.thumbnail,
+      github: validated.github || null,
+      live: validated.live || null,
+      featured: validated.featured,
+      stack,
     },
   });
 
@@ -38,30 +58,35 @@ export async function createProject(formData: FormData) {
 }
 
 export async function updateProject(id: string, formData: FormData) {
-  const title = formData.get("title") as string;
-  const description = formData.get("description") as string;
-  const category = formData.get("category") as string;
-  const year = formData.get("year") as string;
-  const thumbnail = formData.get("thumbnail") as string;
-  const github = formData.get("github") as string;
-  const live = formData.get("live") as string;
-  const featured = formData.get("featured") === "on";
-  const stackString = formData.get("stack") as string;
-  
-  const stack = JSON.stringify(stackString.split(",").map(s => s.trim()).filter(Boolean));
+  const raw = {
+    title: formData.get("title"),
+    description: formData.get("description"),
+    category: formData.get("category"),
+    year: formData.get("year"),
+    thumbnail: formData.get("thumbnail"),
+    github: formData.get("github") ?? "",
+    live: formData.get("live") ?? "",
+    featured: formData.get("featured") === "on",
+    stack: formData.get("stack"),
+  };
+
+  const validated = ProjectSchema.parse(raw);
+  const stack = JSON.stringify(
+    validated.stack.split(",").map((s) => s.trim()).filter(Boolean)
+  );
 
   await prisma.project.update({
     where: { id },
     data: {
-      title,
-      description,
-      category,
-      year,
-      thumbnail,
-      github: github || null,
-      live: live || null,
-      featured,
-      stack: stack,
+      title: validated.title,
+      description: validated.description,
+      category: validated.category,
+      year: validated.year,
+      thumbnail: validated.thumbnail,
+      github: validated.github || null,
+      live: validated.live || null,
+      featured: validated.featured,
+      stack,
     },
   });
 
@@ -72,10 +97,7 @@ export async function updateProject(id: string, formData: FormData) {
 }
 
 export async function deleteProject(id: string) {
-  await prisma.project.delete({
-    where: { id },
-  });
-
+  await prisma.project.delete({ where: { id } });
   revalidatePath("/portfolio");
   revalidatePath("/");
   revalidatePath("/admin/portfolio");

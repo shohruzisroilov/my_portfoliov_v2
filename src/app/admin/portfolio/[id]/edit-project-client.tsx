@@ -1,144 +1,236 @@
 "use client";
 
-import React from "react";
-import { Form, Input, Button, Space, Typography, message, Switch, Spin } from "antd";
-import { ArrowLeftOutlined, SaveOutlined } from "@ant-design/icons";
+import React, { useState } from "react";
+import {
+  Form, Input, Button, Switch, Card,
+  Typography, message, Tag, Row, Col, Avatar, Divider,
+} from "antd";
+import {
+  ArrowLeftOutlined, SaveOutlined, StarOutlined, StarFilled,
+  ProjectOutlined, GithubOutlined, LinkOutlined, AppstoreOutlined,
+} from "@ant-design/icons";
 import Link from "next/link";
 import { updateProject } from "../actions";
+import { isRedirectError } from "next/dist/client/components/redirect";
 import { Project } from "@/types";
+import { parseJsonArray } from "@/lib/db-utils";
 
-const { Title } = Typography;
+const { Title, Text } = Typography;
 const { TextArea } = Input;
 
-export default function EditProjectClient({ params, project }: { params: { id: string }, project: Project }) {
+const STACK_COLORS: Record<string, string> = {
+  react: "cyan", nextjs: "geekblue", "next.js": "geekblue",
+  typescript: "blue", javascript: "gold", tailwind: "cyan",
+  tailwindcss: "cyan", nodejs: "green", "node.js": "green",
+  prisma: "purple", postgresql: "blue", sqlite: "orange",
+  mongodb: "green", python: "gold", figma: "magenta",
+  docker: "blue", vue: "green", svelte: "volcano",
+};
+function stackColor(tech: string) { return STACK_COLORS[tech.toLowerCase()] ?? "default"; }
+
+export default function EditProjectClient({ params, project }: { params: { id: string }; project: Project }) {
+  const stackDisplay = parseJsonArray(project.stack).join(", ");
   const [form] = Form.useForm();
+  const [loading, setLoading] = useState(false);
+  const [featured, setFeatured] = useState(project.featured);
+  const [previewStack, setPreviewStack] = useState<string[]>(parseJsonArray(project.stack));
+  const [thumbUrl, setThumbUrl] = useState(project.thumbnail || "");
 
   const onFinish = async (values: Record<string, unknown>) => {
+    setLoading(true);
     try {
       const formData = new FormData();
-      Object.keys(values).forEach(key => {
-        if (key === 'featured') {
-            if (values[key]) formData.append(key, 'on');
+      Object.keys(values).forEach((key) => {
+        if (key === "featured") {
+          if (values[key]) formData.append(key, "on");
         } else {
-            formData.append(key, (values[key] as string) || "");
+          formData.append(key, String(values[key] ?? ""));
         }
       });
-      
       await updateProject(params.id, formData);
-      message.success("Project updated successfully!");
-    } catch {
-      message.error("Failed to update project.");
+      message.success("Loyiha yangilandi!");
+    } catch (error) {
+      if (isRedirectError(error)) throw error;
+      setLoading(false);
+      message.error("Xatolik yuz berdi.");
     }
   };
 
-  if (!project) return <div className="p-20 text-center"><Spin size="large" /></div>;
-
-  const stackArray = JSON.parse(project.stack as unknown as string) as string[];
-  const stackDisplay = stackArray.join(", ");
+  const cardStyle = { borderRadius: 16, border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" };
+  const labelStyle = { fontWeight: 600, color: "#111" };
 
   return (
-    <div className="max-w-4xl">
-      <div className="mb-8 flex items-center gap-4">
+    <div style={{ padding: "8px 0", minHeight: "100%" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 32 }}>
         <Link href="/admin/portfolio">
-          <Button icon={<ArrowLeftOutlined />} type="text" />
+          <Button icon={<ArrowLeftOutlined />} style={{ borderRadius: 10 }} />
         </Link>
-        <Title level={3} style={{ margin: 0 }}>Edit Project</Title>
+        <div>
+          <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>Loyihani tahrirlash</Title>
+          <Text type="secondary" style={{ fontSize: 13 }}>{project.title}</Text>
+        </div>
+        {featured && (
+          <Tag color="gold" icon={<StarFilled />} style={{ marginLeft: "auto", borderRadius: 8, padding: "4px 12px" }}>Featured</Tag>
+        )}
       </div>
 
       <Form
         form={form}
         layout="vertical"
         onFinish={onFinish}
-        className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm"
-        initialValues={{ 
-            ...project,
-            stack: stackDisplay
-        }}
+        initialValues={{ ...project, stack: stackDisplay }}
+        requiredMark={false}
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-          <Form.Item
-            label="Project Title"
-            name="title"
-            rules={[{ required: true, message: 'Please enter project title' }]}
-          >
-            <Input placeholder="Enter project name" size="large" />
-          </Form.Item>
+        <Row gutter={24}>
+          <Col xs={24} lg={16}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
+                  <ProjectOutlined style={{ fontSize: 16, color: "#666" }} />
+                  <Text strong style={{ fontSize: 15 }}>Asosiy ma&apos;lumotlar</Text>
+                </div>
+                <Row gutter={16}>
+                  <Col xs={24} sm={14}>
+                    <Form.Item label={<span style={labelStyle}>Loyiha nomi</span>} name="title" rules={[{ required: true }]}>
+                      <Input size="large" style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={12} sm={6}>
+                    <Form.Item label={<span style={labelStyle}>Kategoriya</span>} name="category" rules={[{ required: true }]}>
+                      <Input size="large" style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={12} sm={4}>
+                    <Form.Item label={<span style={labelStyle}>Yil</span>} name="year" rules={[{ required: true }]}>
+                      <Input size="large" style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                </Row>
+                <Form.Item label={<span style={labelStyle}>Tavsif</span>} name="description" rules={[{ required: true }]}>
+                  <TextArea rows={4} style={{ borderRadius: 10, resize: "none" }} size="large" />
+                </Form.Item>
+              </Card>
 
-          <Form.Item
-            label="Category"
-            name="category"
-            rules={[{ required: true, message: 'Please enter category' }]}
-          >
-            <Input placeholder="e.g. Web App, Mobile" size="large" />
-          </Form.Item>
+              <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
+                  <AppstoreOutlined style={{ fontSize: 16, color: "#666" }} />
+                  <Text strong style={{ fontSize: 15 }}>Texnologiyalar</Text>
+                </div>
+                <Form.Item label={<span style={labelStyle}>Tech Stack (vergul bilan)</span>} name="stack" rules={[{ required: true }]}>
+                  <Input
+                    size="large"
+                    style={{ borderRadius: 10 }}
+                    onChange={(e) => setPreviewStack(e.target.value.split(",").map((s) => s.trim()).filter(Boolean))}
+                  />
+                </Form.Item>
+                {previewStack.length > 0 && (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: -8 }}>
+                    {previewStack.map((tech) => (
+                      <Tag key={tech} color={stackColor(tech)} style={{ borderRadius: 8, padding: "4px 10px", fontSize: 13 }}>{tech}</Tag>
+                    ))}
+                  </div>
+                )}
+              </Card>
 
-          <Form.Item
-            label="Year"
-            name="year"
-            rules={[{ required: true }]}
-          >
-            <Input placeholder="e.g. 2024" size="large" />
-          </Form.Item>
+              <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
+                  <LinkOutlined style={{ fontSize: 16, color: "#666" }} />
+                  <Text strong style={{ fontSize: 15 }}>Havolalar</Text>
+                </div>
+                <Row gutter={16}>
+                  <Col xs={24} sm={12}>
+                    <Form.Item label={<span style={labelStyle}>GitHub URL</span>} name="github">
+                      <Input prefix={<GithubOutlined style={{ color: "#999" }} />} size="large" style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={24} sm={12}>
+                    <Form.Item label={<span style={labelStyle}>Live Demo URL</span>} name="live">
+                      <Input prefix={<LinkOutlined style={{ color: "#999" }} />} size="large" style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                </Row>
+              </Card>
+            </div>
+          </Col>
 
-          <Form.Item
-            label="Thumbnail URL"
-            name="thumbnail"
-            rules={[{ required: true }]}
-          >
-            <Input placeholder="Image URL" size="large" />
-          </Form.Item>
-        </div>
+          <Col xs={24} lg={8}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
+                <Text strong style={{ fontSize: 14, display: "block", marginBottom: 16 }}>Ko&apos;rinish</Text>
+                <div style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #f0f0f0", background: "#fafafa" }}>
+                  <div style={{
+                    height: 120,
+                    background: thumbUrl ? `url(${thumbUrl}) center/cover` : "linear-gradient(135deg,#f5f5f5,#e8e8e8)",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                  }}>
+                    {!thumbUrl && <Avatar shape="square" size={48} style={{ background: "#ddd", borderRadius: 10 }}>{project.title[0]}</Avatar>}
+                  </div>
+                  <div style={{ padding: "12px 14px" }}>
+                    <div style={{ fontWeight: 700, fontSize: 14 }}>{project.title}</div>
+                    {previewStack.length > 0 && (
+                      <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 8 }}>
+                        {previewStack.slice(0, 3).map((t) => (
+                          <Tag key={t} color={stackColor(t)} style={{ borderRadius: 4, fontSize: 11, margin: 0 }}>{t}</Tag>
+                        ))}
+                        {previewStack.length > 3 && <Tag style={{ borderRadius: 4, fontSize: 11, margin: 0 }}>+{previewStack.length - 3}</Tag>}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </Card>
 
-        <Form.Item
-          label="Tech Stack (comma separated)"
-          name="stack"
-          rules={[{ required: true }]}
-        >
-          <Input placeholder="React, Node.js, Tailwind" size="large" />
-        </Form.Item>
+              <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
+                <Text strong style={{ fontSize: 14, display: "block", marginBottom: 12 }}>Thumbnail</Text>
+                <Form.Item name="thumbnail" noStyle>
+                  <Input style={{ borderRadius: 10 }} onChange={(e) => setThumbUrl(e.target.value)} />
+                </Form.Item>
+                <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>
+                  imgbb.com yoki Cloudinary dan URL
+                </Text>
+              </Card>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-          <Form.Item
-            label="GitHub URL (Optional)"
-            name="github"
-          >
-            <Input placeholder="https://github.com/..." size="large" />
-          </Form.Item>
+              <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
+                <div
+                  style={{
+                    display: "flex", alignItems: "center", justifyContent: "space-between",
+                    padding: "14px 16px",
+                    background: featured ? "#fffbe6" : "#fafafa",
+                    borderRadius: 10,
+                    border: `1px solid ${featured ? "#ffe58f" : "#f0f0f0"}`,
+                    cursor: "pointer",
+                  }}
+                  onClick={() => { const v = !featured; setFeatured(v); form.setFieldValue("featured", v); }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    {featured ? <StarFilled style={{ color: "#faad14", fontSize: 18 }} /> : <StarOutlined style={{ color: "#ccc", fontSize: 18 }} />}
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: 13, color: featured ? "#d48806" : "#666" }}>Featured</div>
+                      <div style={{ fontSize: 11, color: "#999" }}>Bosh sahifada ko&apos;rinadi</div>
+                    </div>
+                  </div>
+                  <Form.Item name="featured" valuePropName="checked" noStyle>
+                    <Switch checked={featured} onChange={(v) => setFeatured(v)} style={{ background: featured ? "#faad14" : undefined }} />
+                  </Form.Item>
+                </div>
+              </Card>
 
-          <Form.Item
-            label="Live Demo URL (Optional)"
-            name="live"
-          >
-            <Input placeholder="https://..." size="large" />
-          </Form.Item>
-        </div>
+              <Divider style={{ margin: "4px 0" }} />
 
-        <Form.Item
-          label="Featured Project"
-          name="featured"
-          valuePropName="checked"
-        >
-          <Switch />
-        </Form.Item>
-
-        <Form.Item
-          label="Description"
-          name="description"
-          rules={[{ required: true }]}
-        >
-          <TextArea rows={4} placeholder="Detailed description of the project" size="large" />
-        </Form.Item>
-
-        <Form.Item className="mt-8">
-          <Space size="middle">
-            <Button type="primary" htmlType="submit" size="large" icon={<SaveOutlined />}>
-              Update Project
-            </Button>
-            <Link href="/admin/portfolio">
-              <Button size="large">Cancel</Button>
-            </Link>
-          </Space>
-        </Form.Item>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <Button
+                  type="primary" htmlType="submit" size="large" icon={<SaveOutlined />}
+                  loading={loading} block
+                  style={{ borderRadius: 10, height: 48, background: "#000", borderColor: "#000", fontWeight: 600 }}
+                >
+                  Saqlash
+                </Button>
+                <Link href="/admin/portfolio">
+                  <Button size="large" block style={{ borderRadius: 10, height: 44 }}>Bekor qilish</Button>
+                </Link>
+              </div>
+            </div>
+          </Col>
+        </Row>
       </Form>
     </div>
   );

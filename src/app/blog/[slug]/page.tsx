@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, ArrowRight, Grid } from "lucide-react";
 import { PostProgress } from "@/components/ui/post-progress";
 import { CopyEmail } from "@/components/ui/copy-email";
+import type { Metadata } from "next";
 
 // Custom components for MDX
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -57,9 +58,51 @@ const components = {
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
+
 export async function generateStaticParams() {
   const posts = await getPosts();
   return posts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  try {
+    const post = await getPostBySlug(params.slug);
+    if (!post) return { title: "Post Not Found" };
+
+    const url = `${BASE_URL}/blog/${post.slug}`;
+    const tags = post.tags ?? [];
+    const publishedTime = new Date(post.date).toISOString();
+
+    return {
+      title: post.title,
+      description: post.excerpt,
+      keywords: tags,
+      authors: [{ name: "Shohruz" }],
+      alternates: { canonical: url },
+      openGraph: {
+        title: post.title,
+        description: post.excerpt,
+        url,
+        siteName: "Shohruz Dev",
+        type: "article",
+        publishedTime,
+        authors: ["Shohruz"],
+        tags,
+      },
+      twitter: {
+        card: "summary",
+        title: post.title,
+        description: post.excerpt,
+      },
+    };
+  } catch {
+    return { title: "Post Not Found" };
+  }
 }
 
 export default async function BlogPostPage({
@@ -75,8 +118,29 @@ export default async function BlogPostPage({
 
     if (!post) notFound();
 
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      author: { "@type": "Person", name: "Shohruz" },
+      datePublished: new Date(post.date).toISOString(),
+      dateModified: new Date(post.updatedAt).toISOString(),
+      url: `${BASE_URL}/blog/${post.slug}`,
+      keywords: (post.tags ?? []).join(", "),
+      publisher: {
+        "@type": "Person",
+        name: "Shohruz",
+        url: BASE_URL,
+      },
+    };
+
     return (
       <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <PostProgress />
         <article className="py-24 animate-in fade-in duration-700">
           <div className="container-blog">

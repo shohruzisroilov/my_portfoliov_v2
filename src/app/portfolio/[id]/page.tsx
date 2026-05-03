@@ -3,6 +3,45 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink, Lock } from "lucide-react";
 import Image from "next/image";
+import type { Metadata } from "next";
+
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { id: string };
+}): Promise<Metadata> {
+  const project = await getProjectById(params.id);
+  if (!project) return { title: "Project Not Found" };
+
+  const url = `${BASE_URL}/portfolio/${project.id}`;
+  const description = project.description;
+  const images = project.thumbnail
+    ? [{ url: project.thumbnail, width: 1200, height: 630, alt: project.title }]
+    : [];
+
+  return {
+    title: `${project.title} — ${project.category}`,
+    description,
+    keywords: project.stack,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${project.title} — ${project.category}`,
+      description,
+      url,
+      siteName: "Shohruz Dev",
+      type: "website",
+      images,
+    },
+    twitter: {
+      card: project.thumbnail ? "summary_large_image" : "summary",
+      title: project.title,
+      description,
+      ...(project.thumbnail ? { images: [project.thumbnail] } : {}),
+    },
+  };
+}
 
 export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
   const project = await getProjectById(params.id);

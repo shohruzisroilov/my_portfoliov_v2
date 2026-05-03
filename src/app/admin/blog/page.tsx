@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import prisma from "@/lib/prisma";
 import { deletePost } from "./actions";
 import { BlogTable } from "./blog-table";

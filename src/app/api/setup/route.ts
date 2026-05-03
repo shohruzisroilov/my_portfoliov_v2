@@ -1,17 +1,20 @@
 import { NextResponse } from "next/server";
 import { hash } from "bcryptjs";
 import prisma from "@/lib/prisma";
+import { randomBytes } from "crypto";
 
 export async function GET() {
   try {
     const userCount = await prisma.user.count();
-    
+
     if (userCount > 0) {
       return NextResponse.json({ message: "Admin already exists" }, { status: 400 });
     }
 
-    const hashedPassword = await hash("admin123", 12);
-    
+    // Generate a random one-time password instead of hardcoding
+    const tempPassword = randomBytes(12).toString("base64url");
+    const hashedPassword = await hash(tempPassword, 12);
+
     await prisma.user.create({
       data: {
         username: "admin",
@@ -19,16 +22,14 @@ export async function GET() {
       },
     });
 
-    return NextResponse.json({ 
-      message: "Admin user created successfully",
+    // Only return temp password on initial setup — user must change it immediately
+    return NextResponse.json({
+      message: "Admin user created. Change your password immediately after first login.",
       username: "admin",
-      password: "admin123" 
+      temporaryPassword: tempPassword,
     });
   } catch (error: unknown) {
-    return NextResponse.json({ 
-      error: "Setup failed", 
-      details: error instanceof Error ? error.message : String(error),
-      env: process.env.DATABASE_URL ? "DATABASE_URL is set" : "DATABASE_URL is missing"
-    }, { status: 500 });
+    console.error("Setup failed:", error);
+    return NextResponse.json({ error: "Setup failed" }, { status: 500 });
   }
 }

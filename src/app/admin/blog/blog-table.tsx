@@ -1,32 +1,59 @@
 "use client";
 
 import React from "react";
-import { Table, Button, Space, Tag, Typography, message, Modal } from "antd";
+import { Table, Button, Space, Tag, Badge, Typography, message, Modal } from "antd";
 import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
-import { Post } from "@/types";
+import { parseJsonArray } from "@/lib/db-utils";
 
 const { Title } = Typography;
 
-export function BlogTable({ posts, deleteAction }: { posts: Post[], deleteAction: (id: string) => Promise<void> }) {
+interface Post {
+  id: string;
+  title: string;
+  slug: string;
+  date: Date | string;
+  language: string;
+  published: boolean;
+  tags: string | string[];
+}
+
+const TAG_COLORS = [
+  "blue", "geekblue", "purple", "magenta", "red",
+  "volcano", "orange", "gold", "lime", "green", "cyan",
+];
+
+function tagColor(tag: string) {
+  let hash = 0;
+  for (let i = 0; i < tag.length; i++) hash = tag.charCodeAt(i) + ((hash << 5) - hash);
+  return TAG_COLORS[Math.abs(hash) % TAG_COLORS.length];
+}
+
+export function BlogTable({
+  posts,
+  deleteAction,
+}: {
+  posts: Post[];
+  deleteAction: (id: string) => Promise<void>;
+}) {
   const router = useRouter();
 
   const handleDelete = (id: string, title: string) => {
     Modal.confirm({
-      title: "Delete Post",
-      content: `Are you sure you want to delete "${title}"?`,
-      okText: "Delete",
+      title: "Postni o'chirish",
+      content: `"${title}" postini o'chirishni tasdiqlaysizmi?`,
+      okText: "O'chirish",
       okType: "danger",
-      cancelText: "Cancel",
+      cancelText: "Bekor qilish",
       onOk: async () => {
         try {
           await deleteAction(id);
-          message.success("Post deleted successfully");
+          message.success("Post o'chirildi");
           router.refresh();
         } catch {
-          message.error("Failed to delete post");
+          message.error("O'chirishda xatolik");
         }
       },
     });
@@ -34,44 +61,80 @@ export function BlogTable({ posts, deleteAction }: { posts: Post[], deleteAction
 
   const columns = [
     {
-      title: "Title",
-      dataKey: "title",
-      key: "title",
+      title: "Post",
+      key: "post",
       render: (_: unknown, record: Post) => (
         <div>
-          <div className="font-bold">{record.title}</div>
-          <div className="text-xs text-gray-400">{record.slug}</div>
+          <div style={{ fontWeight: 600, marginBottom: 4 }}>{record.title}</div>
+          <div style={{ fontSize: 12, color: "#999" }}>{record.slug}</div>
         </div>
       ),
     },
     {
-      title: "Date",
-      dataIndex: "date",
-      key: "date",
-      render: (date: string | Date) => format(new Date(date), "MMM dd, yyyy"),
+      title: "Teglar",
+      key: "tags",
+      render: (_: unknown, record: Post) => {
+        const tags = parseJsonArray(record.tags);
+        return (
+          <Space size={4} wrap>
+            {tags.length > 0
+              ? tags.map((tag) => (
+                  <Tag key={tag} color={tagColor(tag)} style={{ borderRadius: 6 }}>
+                    {tag}
+                  </Tag>
+                ))
+              : <span style={{ color: "#ccc", fontSize: 12 }}>—</span>
+            }
+          </Space>
+        );
+      },
     },
     {
-      title: "Language",
-      dataIndex: "language",
-      key: "language",
-      render: (lang: string) => (
-        <Tag color={lang === "EN" ? "blue" : "green"}>{lang}</Tag>
+      title: "Sana",
+      dataIndex: "date",
+      key: "date",
+      render: (date: string | Date) => (
+        <span style={{ fontSize: 13, color: "#666" }}>
+          {format(new Date(date), "dd MMM, yyyy")}
+        </span>
       ),
     },
     {
-      title: "Actions",
+      title: "Til",
+      dataIndex: "language",
+      key: "language",
+      render: (lang: string) => (
+        <Tag color={lang === "EN" ? "blue" : "green"} style={{ borderRadius: 6 }}>
+          {lang}
+        </Tag>
+      ),
+    },
+    {
+      title: "Holat",
+      dataIndex: "published",
+      key: "published",
+      render: (published: boolean) => (
+        <Badge
+          status={published ? "success" : "default"}
+          text={published ? "Nashr qilingan" : "Qoralama"}
+        />
+      ),
+    },
+    {
+      title: "",
       key: "actions",
       align: "right" as const,
       render: (_: unknown, record: Post) => (
-        <Space size="middle">
+        <Space>
           <Link href={`/admin/blog/${record.id}`}>
-            <Button icon={<EditOutlined />} type="text" />
+            <Button icon={<EditOutlined />} type="text" size="small" />
           </Link>
-          <Button 
-            icon={<DeleteOutlined />} 
-            type="text" 
-            danger 
-            onClick={() => handleDelete(record.id, record.title)} 
+          <Button
+            icon={<DeleteOutlined />}
+            type="text"
+            danger
+            size="small"
+            onClick={() => handleDelete(record.id, record.title)}
           />
         </Space>
       ),
@@ -79,25 +142,26 @@ export function BlogTable({ posts, deleteAction }: { posts: Post[], deleteAction
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
+    <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
-          <Title level={3} style={{ margin: 0 }}>Blog Posts</Title>
-          <Typography.Text type="secondary">Manage your blog content.</Typography.Text>
+          <Title level={3} style={{ margin: 0 }}>Blog Postlar</Title>
+          <Typography.Text type="secondary">Jami {posts.length} ta post</Typography.Text>
         </div>
         <Link href="/admin/blog/new">
-          <Button type="primary" icon={<PlusOutlined />} size="large">
-            New Post
+          <Button type="primary" icon={<PlusOutlined />} size="large"
+            style={{ background: "#000", borderColor: "#000", borderRadius: 10 }}>
+            Yangi Post
           </Button>
         </Link>
       </div>
 
-      <Table 
-        columns={columns} 
-        dataSource={posts.map(p => ({ ...p, key: p.id }))} 
-        pagination={{ pageSize: 10 }}
+      <Table
+        columns={columns}
+        dataSource={posts.map((p) => ({ ...p, key: p.id }))}
+        pagination={{ pageSize: 10, showSizeChanger: false }}
         bordered={false}
-        className="shadow-sm rounded-xl overflow-hidden"
+        style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}
       />
     </div>
   );

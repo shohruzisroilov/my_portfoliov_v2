@@ -17,19 +17,33 @@ const geist = localFont({
   variable: "--font-geist",
 });
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
   title: {
-    default: "Shohruz Dev | Developer Portfolio",
+    default: "Shohruz Dev | Full-Stack Developer",
     template: "%s | Shohruz Dev",
   },
-  description: "Personal developer platform focusing on minimalist design and clean code.",
+  description:
+    "Shohruz — Full-Stack Developer specializing in Next.js, TypeScript, and modern web applications. Explore my projects, blog, and more.",
+  keywords: ["Shohruz", "Full-Stack Developer", "Next.js", "TypeScript", "React", "Web Development", "Portfolio"],
+  authors: [{ name: "Shohruz", url: BASE_URL }],
+  creator: "Shohruz",
   openGraph: {
-    title: "Shohruz Dev",
-    description: "Personal developer platform focusing on minimalist design and clean code.",
-    url: "https://shohruz.dev",
+    title: "Shohruz Dev | Full-Stack Developer",
+    description:
+      "Full-Stack Developer specializing in Next.js, TypeScript, and modern web applications.",
+    url: BASE_URL,
     siteName: "Shohruz Dev",
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shohruz Dev | Full-Stack Developer",
+    description: "Full-Stack Developer specializing in Next.js, TypeScript, and modern web applications.",
+    creator: "@shohruzdev",
   },
   robots: {
     index: true,
@@ -41,6 +55,9 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  },
+  alternates: {
+    canonical: BASE_URL,
   },
 };
 
@@ -63,8 +80,8 @@ export default function RootLayout({
         <PageTracker />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <ConditionalLayout>{children}</ConditionalLayout>

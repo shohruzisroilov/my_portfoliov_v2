@@ -8,7 +8,9 @@ export async function logPageView(path: string) {
       data: { path },
     });
   } catch (error) {
-    console.error("Failed to log page view:", error);
+    if (process.env.NODE_ENV === "development") {
+      console.error("Failed to log page view:", error);
+    }
   }
 }
 

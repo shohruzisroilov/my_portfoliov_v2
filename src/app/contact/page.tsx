@@ -40,15 +40,39 @@ const socialLinks = [
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
+    setError(null);
+
+    const form = e.currentTarget;
+    const data = {
+      name: (form.elements.namedItem("name") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
+      telegram: (form.elements.namedItem("telegram") as HTMLInputElement).value,
+      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? "Something went wrong. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
       setIsSubmitting(false);
-      setSubmitted(true);
-    }, 1500);
+    }
   };
 
   return (
@@ -100,6 +124,7 @@ export default function ContactPage() {
                       required
                       type="text"
                       id="name"
+                      name="name"
                       placeholder="Your name"
                       className="w-full px-5 py-3 rounded-xl border border-border bg-surface-soft focus:outline-none focus:border-accent transition-colors"
                     />
@@ -115,7 +140,40 @@ export default function ContactPage() {
                       required
                       type="email"
                       id="email"
+                      name="email"
                       placeholder="your@email.com"
+                      className="w-full px-5 py-3 rounded-xl border border-border bg-surface-soft focus:outline-none focus:border-accent transition-colors"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="phone"
+                      className="text-sm font-semibold text-foreground/60 ml-1"
+                    >
+                      Phone <span className="font-normal opacity-60">(optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      placeholder="+998 90 123 45 67"
+                      className="w-full px-5 py-3 rounded-xl border border-border bg-surface-soft focus:outline-none focus:border-accent transition-colors"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="telegram"
+                      className="text-sm font-semibold text-foreground/60 ml-1"
+                    >
+                      Telegram <span className="font-normal opacity-60">(optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="telegram"
+                      name="telegram"
+                      placeholder="@username"
                       className="w-full px-5 py-3 rounded-xl border border-border bg-surface-soft focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
@@ -130,11 +188,15 @@ export default function ContactPage() {
                   <textarea
                     required
                     id="message"
+                    name="message"
                     rows={6}
                     placeholder="How can I help you?"
                     className="w-full px-5 py-3 rounded-xl border border-border bg-surface-soft focus:outline-none focus:border-accent transition-colors resize-none"
                   ></textarea>
                 </div>
+                {error && (
+                  <p className="text-sm text-red-500 font-medium">{error}</p>
+                )}
                 <button
                   disabled={isSubmitting}
                   type="submit"
