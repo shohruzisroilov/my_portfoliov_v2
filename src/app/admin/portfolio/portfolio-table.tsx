@@ -65,18 +65,18 @@ export function PortfolioTable({
 
   const handleDelete = (id: string, title: string) => {
     Modal.confirm({
-      title: "Loyihani o'chirish",
-      content: `"${title}" loyihasini o'chirishni tasdiqlaysizmi?`,
-      okText: "O'chirish",
+      title: "Delete project",
+      content: `Are you sure you want to delete "${title}"?`,
+      okText: "Delete",
       okType: "danger",
-      cancelText: "Bekor qilish",
+      cancelText: "Cancel",
       onOk: async () => {
         try {
           await deleteAction(id);
-          message.success("Loyiha o'chirildi");
+          message.success("Project deleted");
           router.refresh();
         } catch {
-          message.error("O'chirishda xatolik");
+          message.error("Delete error");
         }
       },
     });
@@ -84,7 +84,7 @@ export function PortfolioTable({
 
   const columns = [
     {
-      title: "Loyiha",
+      title: "Project",
       key: "project",
       render: (_: unknown, record: Project) => (
         <Space size="middle">
@@ -104,7 +104,7 @@ export function PortfolioTable({
       ),
     },
     {
-      title: "Texnologiyalar",
+      title: "Technologies",
       key: "stack",
       render: (_: unknown, record: Project) => {
         const stack = parseJsonArray(record.stack);
@@ -123,16 +123,16 @@ export function PortfolioTable({
       },
     },
     {
-      title: "Holat",
+      title: "Status",
       key: "featured",
       render: (_: unknown, record: Project) => (
         record.featured
           ? <Tag color="gold" icon={<StarFilled />} style={{ borderRadius: 6 }}>Featured</Tag>
-          : <Tag style={{ borderRadius: 6 }}>Oddiy</Tag>
+          : <Tag style={{ borderRadius: 6 }}>Normal</Tag>
       ),
     },
     {
-      title: "Havolalar",
+      title: "Links",
       key: "links",
       render: (_: unknown, record: Project) => (
         <Space>
@@ -175,13 +175,13 @@ export function PortfolioTable({
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
-          <Title level={3} style={{ margin: 0 }}>Portfolio Loyihalar</Title>
-          <Typography.Text type="secondary">Jami {projects.length} ta loyiha</Typography.Text>
+          <Title level={3} style={{ margin: 0 }}>Portfolio Projects</Title>
+          <Typography.Text type="secondary">{projects.length} total projects</Typography.Text>
         </div>
         <Link href="/admin/portfolio/new">
           <Button type="primary" icon={<PlusOutlined />} size="large"
             style={{ background: "#000", borderColor: "#000", borderRadius: 10 }}>
-            Yangi Loyiha
+            New Project
           </Button>
         </Link>
       </div>
@@ -191,6 +191,7 @@ export function PortfolioTable({
         dataSource={projects.map((p) => ({ ...p, key: p.id }))}
         pagination={{ pageSize: 10, showSizeChanger: false }}
         bordered={false}
+        scroll={{ x: "max-content" }}
         style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}
       />
     </div>

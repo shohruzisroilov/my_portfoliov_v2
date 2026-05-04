@@ -14,6 +14,7 @@ import { updateProject } from "../actions";
 import { isRedirectError } from "next/dist/client/components/redirect";
 import { Project } from "@/types";
 import { parseJsonArray } from "@/lib/db-utils";
+import { ThumbnailInput } from "../components/thumbnail-input";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -28,8 +29,19 @@ const STACK_COLORS: Record<string, string> = {
 };
 function stackColor(tech: string) { return STACK_COLORS[tech.toLowerCase()] ?? "default"; }
 
+function parseYearRange(year: string): { start: string; end: string } {
+  const m = year.match(/(\d{4})\D+(\d{4})/);
+  if (m) return { start: m[1], end: m[2] };
+  const single = year.match(/(\d{4})/);
+  if (single) return { start: single[1], end: single[1] };
+  return { start: "", end: "" };
+}
+
 export default function EditProjectClient({ params, project }: { params: { id: string }; project: Project }) {
   const stackDisplay = parseJsonArray(project.stack).join(", ");
+  const parsed = parseYearRange(project.year || "");
+  const startYear = project.startYear || parsed.start;
+  const endYear = project.endYear || parsed.end;
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const [featured, setFeatured] = useState(project.featured);
@@ -47,12 +59,17 @@ export default function EditProjectClient({ params, project }: { params: { id: s
           formData.append(key, String(values[key] ?? ""));
         }
       });
-      await updateProject(params.id, formData);
-      message.success("Loyiha yangilandi!");
+      const result = await updateProject(params.id, formData);
+      if (result?.error) {
+        setLoading(false);
+        message.error(result.error);
+        return;
+      }
+      message.success("Project updated!");
     } catch (error) {
       if (isRedirectError(error)) throw error;
       setLoading(false);
-      message.error("Xatolik yuz berdi.");
+      message.error("An error occurred");
     }
   };
 
@@ -66,7 +83,7 @@ export default function EditProjectClient({ params, project }: { params: { id: s
           <Button icon={<ArrowLeftOutlined />} style={{ borderRadius: 10 }} />
         </Link>
         <div>
-          <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>Loyihani tahrirlash</Title>
+          <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>Edit Project</Title>
           <Text type="secondary" style={{ fontSize: 13 }}>{project.title}</Text>
         </div>
         {featured && (
@@ -78,7 +95,7 @@ export default function EditProjectClient({ params, project }: { params: { id: s
         form={form}
         layout="vertical"
         onFinish={onFinish}
-        initialValues={{ ...project, stack: stackDisplay }}
+        initialValues={{ ...project, stack: stackDisplay, startYear, endYear, slug: project.slug || project.id }}
         requiredMark={false}
       >
         <Row gutter={24}>
@@ -87,26 +104,61 @@ export default function EditProjectClient({ params, project }: { params: { id: s
               <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
                   <ProjectOutlined style={{ fontSize: 16, color: "#666" }} />
-                  <Text strong style={{ fontSize: 15 }}>Asosiy ma&apos;lumotlar</Text>
+                  <Text strong style={{ fontSize: 15 }}>Main info</Text>
                 </div>
                 <Row gutter={16}>
-                  <Col xs={24} sm={14}>
-                    <Form.Item label={<span style={labelStyle}>Loyiha nomi</span>} name="title" rules={[{ required: true }]}>
+                  <Col xs={24} sm={12}>
+                    <Form.Item label={<span style={labelStyle}>Project name</span>} name="title" rules={[{ required: true }]}>
                       <Input size="large" style={{ borderRadius: 10 }} />
                     </Form.Item>
                   </Col>
-                  <Col xs={12} sm={6}>
-                    <Form.Item label={<span style={labelStyle}>Kategoriya</span>} name="category" rules={[{ required: true }]}>
-                      <Input size="large" style={{ borderRadius: 10 }} />
-                    </Form.Item>
-                  </Col>
-                  <Col xs={12} sm={4}>
-                    <Form.Item label={<span style={labelStyle}>Yil</span>} name="year" rules={[{ required: true }]}>
+                  <Col xs={24} sm={12}>
+                    <Form.Item label={<span style={labelStyle}>Category</span>} name="category" rules={[{ required: true }]}>
                       <Input size="large" style={{ borderRadius: 10 }} />
                     </Form.Item>
                   </Col>
                 </Row>
-                <Form.Item label={<span style={labelStyle}>Tavsif</span>} name="description" rules={[{ required: true }]}>
+                <Form.Item
+                  label={<span style={labelStyle}>Slug (URL)</span>}
+                  name="slug"
+                  rules={[
+                    { required: true, message: "Enter slug" },
+                    { pattern: /^[a-z0-9-]+$/, message: "Lowercase letters, digits and hyphens only" },
+                  ]}
+                >
+                  <Input
+                    size="large"
+                    style={{ borderRadius: 10 }}
+                    addonBefore={<span style={{ fontSize: 12, color: "#999" }}>/portfolio/</span>}
+                  />
+                </Form.Item>
+                <Row gutter={16}>
+                  <Col xs={12}>
+                    <Form.Item
+                      label={<span style={labelStyle}>Start year</span>}
+                      name="startYear"
+                      rules={[
+                        { required: true, message: "Enter start year" },
+                        { pattern: /^\d{4}$/, message: "4-digit year" },
+                      ]}
+                    >
+                      <Input size="large" maxLength={4} placeholder="2023" style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={12}>
+                    <Form.Item
+                      label={<span style={labelStyle}>End year</span>}
+                      name="endYear"
+                      rules={[
+                        { required: true, message: "Enter end year" },
+                        { pattern: /^\d{4}$/, message: "4-digit year" },
+                      ]}
+                    >
+                      <Input size="large" maxLength={4} placeholder="2024" style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                </Row>
+                <Form.Item label={<span style={labelStyle}>Description</span>} name="description" rules={[{ required: true }]}>
                   <TextArea rows={4} style={{ borderRadius: 10, resize: "none" }} size="large" />
                 </Form.Item>
               </Card>
@@ -114,9 +166,9 @@ export default function EditProjectClient({ params, project }: { params: { id: s
               <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
                   <AppstoreOutlined style={{ fontSize: 16, color: "#666" }} />
-                  <Text strong style={{ fontSize: 15 }}>Texnologiyalar</Text>
+                  <Text strong style={{ fontSize: 15 }}>Technologies</Text>
                 </div>
-                <Form.Item label={<span style={labelStyle}>Tech Stack (vergul bilan)</span>} name="stack" rules={[{ required: true }]}>
+                <Form.Item label={<span style={labelStyle}>Tech Stack (comma-separated)</span>} name="stack" rules={[{ required: true }]}>
                   <Input
                     size="large"
                     style={{ borderRadius: 10 }}
@@ -135,7 +187,7 @@ export default function EditProjectClient({ params, project }: { params: { id: s
               <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
                   <LinkOutlined style={{ fontSize: 16, color: "#666" }} />
-                  <Text strong style={{ fontSize: 15 }}>Havolalar</Text>
+                  <Text strong style={{ fontSize: 15 }}>Links</Text>
                 </div>
                 <Row gutter={16}>
                   <Col xs={24} sm={12}>
@@ -156,7 +208,7 @@ export default function EditProjectClient({ params, project }: { params: { id: s
           <Col xs={24} lg={8}>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
-                <Text strong style={{ fontSize: 14, display: "block", marginBottom: 16 }}>Ko&apos;rinish</Text>
+                <Text strong style={{ fontSize: 14, display: "block", marginBottom: 16 }}>Preview</Text>
                 <div style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #f0f0f0", background: "#fafafa" }}>
                   <div style={{
                     height: 120,
@@ -181,11 +233,17 @@ export default function EditProjectClient({ params, project }: { params: { id: s
 
               <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
                 <Text strong style={{ fontSize: 14, display: "block", marginBottom: 12 }}>Thumbnail</Text>
-                <Form.Item name="thumbnail" noStyle>
-                  <Input style={{ borderRadius: 10 }} onChange={(e) => setThumbUrl(e.target.value)} />
+                <Form.Item name="thumbnail" rules={[{ required: true, message: "Image URL or upload" }]} noStyle>
+                  <ThumbnailInput
+                    value={thumbUrl}
+                    onChange={(v) => {
+                      setThumbUrl(v);
+                      form.setFieldValue("thumbnail", v);
+                    }}
+                  />
                 </Form.Item>
                 <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>
-                  imgbb.com yoki Cloudinary dan URL
+                  Upload from computer or enter external URL
                 </Text>
               </Card>
 
@@ -205,7 +263,7 @@ export default function EditProjectClient({ params, project }: { params: { id: s
                     {featured ? <StarFilled style={{ color: "#faad14", fontSize: 18 }} /> : <StarOutlined style={{ color: "#ccc", fontSize: 18 }} />}
                     <div>
                       <div style={{ fontWeight: 600, fontSize: 13, color: featured ? "#d48806" : "#666" }}>Featured</div>
-                      <div style={{ fontSize: 11, color: "#999" }}>Bosh sahifada ko&apos;rinadi</div>
+                      <div style={{ fontSize: 11, color: "#999" }}>Visible on homepage</div>
                     </div>
                   </div>
                   <Form.Item name="featured" valuePropName="checked" noStyle>
@@ -222,10 +280,10 @@ export default function EditProjectClient({ params, project }: { params: { id: s
                   loading={loading} block
                   style={{ borderRadius: 10, height: 48, background: "#000", borderColor: "#000", fontWeight: 600 }}
                 >
-                  Saqlash
+                  Save
                 </Button>
                 <Link href="/admin/portfolio">
-                  <Button size="large" block style={{ borderRadius: 10, height: 44 }}>Bekor qilish</Button>
+                  <Button size="large" block style={{ borderRadius: 10, height: 44 }}>Cancel</Button>
                 </Link>
               </div>
             </div>

@@ -28,9 +28,11 @@ export async function getFeaturedProjects() {
   }
 }
 
-export async function getProjectById(id: string) {
+export async function getProjectById(idOrSlug: string) {
   try {
-    const project = await prisma.project.findUnique({ where: { id } });
+    const project = await prisma.project.findFirst({
+      where: { OR: [{ slug: idOrSlug }, { id: idOrSlug }] },
+    });
     if (!project) return null;
     return { ...project, stack: parseJsonArray(project.stack) };
   } catch (error) {

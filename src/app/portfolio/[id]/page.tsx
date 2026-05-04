@@ -2,7 +2,6 @@ import { getProjectById } from "@/lib/actions/projects";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink, Lock } from "lucide-react";
-import Image from "next/image";
 import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
@@ -15,7 +14,7 @@ export async function generateMetadata({
   const project = await getProjectById(params.id);
   if (!project) return { title: "Project Not Found" };
 
-  const url = `${BASE_URL}/portfolio/${project.id}`;
+  const url = `${BASE_URL}/portfolio/${project.slug || project.id}`;
   const description = project.description;
   const images = project.thumbnail
     ? [{ url: project.thumbnail, width: 1200, height: 630, alt: project.title }]
@@ -82,32 +81,20 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
               </p>
             </header>
 
-            {/* Featured Image Placeholder */}
+            {/* Featured Image */}
             <div className="aspect-[16/9] rounded-3xl overflow-hidden border border-border bg-surface-soft mb-16 relative">
-              <div className="absolute inset-0 flex items-center justify-center text-foreground/10 font-geist font-black text-6xl uppercase select-none text-center px-8">
-                {project.title}
-              </div>
-              {project.thumbnail && (
-                <Image src={project.thumbnail} alt={project.title} fill className="object-cover" />
+              {project.thumbnail ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={project.thumbnail}
+                  alt={project.title}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-foreground/10 font-geist font-black text-6xl uppercase select-none text-center px-8">
+                  {project.title}
+                </div>
               )}
-            </div>
-
-            {/* Detailed Description */}
-            <div className="prose prose-neutral dark:prose-invert max-w-none">
-              <h2 className="text-2xl font-bold mb-6">About the Project</h2>
-              <div className="space-y-6 text-foreground/60 leading-relaxed text-lg">
-                <p>
-                  This project was designed to address key challenges in {project.category.toLowerCase()} management. 
-                  By leveraging modern technologies like {project.stack[0]} and {project.stack[1] || 'others'}, 
-                  we were able to create a seamless user experience that is both performant and scalable.
-                </p>
-                <p>
-                  The development process involved careful planning of the architecture and 
-                  user interface to ensure that every interaction feels intuitive. 
-                  Key features include real-time data synchronization, responsive design across all devices, 
-                  and a robust backend system.
-                </p>
-              </div>
             </div>
           </div>
 
@@ -119,14 +106,18 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
                 Technologies
               </h3>
               <div className="flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-4 py-2 bg-background border border-border rounded-xl text-sm font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                {project.stack.length > 0 ? (
+                  project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-4 py-2 bg-background border border-border rounded-xl text-sm font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-foreground/40 text-sm">No technologies listed</span>
+                )}
               </div>
             </div>
 

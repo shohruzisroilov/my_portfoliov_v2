@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { createProject } from "../actions";
 import { isRedirectError } from "next/dist/client/components/redirect";
+import { ThumbnailInput } from "../components/thumbnail-input";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -28,6 +29,17 @@ function stackColor(tech: string) {
   return STACK_COLORS[tech.toLowerCase()] ?? "default";
 }
 
+function slugify(text: string) {
+  const slug = text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  return slug.slice(0, 80).replace(/-$/, "");
+}
+
 export default function NewProjectPage() {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
@@ -35,6 +47,7 @@ export default function NewProjectPage() {
   const [previewStack, setPreviewStack] = useState<string[]>([]);
   const [thumbUrl, setThumbUrl] = useState("");
   const [title, setTitle] = useState("");
+  const slugEdited = React.useRef(false);
 
   const onFinish = async (values: Record<string, unknown>) => {
     setLoading(true);
@@ -47,12 +60,17 @@ export default function NewProjectPage() {
           formData.append(key, String(values[key] ?? ""));
         }
       });
-      await createProject(formData);
-      message.success("Loyiha muvaffaqiyatli yaratildi!");
+      const result = await createProject(formData);
+      if (result?.error) {
+        setLoading(false);
+        message.error(result.error);
+        return;
+      }
+      message.success("Project created successfully!");
     } catch (error) {
       if (isRedirectError(error)) throw error;
       setLoading(false);
-      message.error("Xatolik yuz berdi.");
+      message.error("An error occurred");
     }
   };
 
@@ -67,8 +85,8 @@ export default function NewProjectPage() {
           <Button icon={<ArrowLeftOutlined />} style={{ borderRadius: 10 }} />
         </Link>
         <div>
-          <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>Yangi Loyiha</Title>
-          <Text type="secondary" style={{ fontSize: 13 }}>Portfolio uchun yangi loyiha qo&apos;shing</Text>
+          <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>New Project</Title>
+          <Text type="secondary" style={{ fontSize: 13 }}>Add a new project to the portfolio</Text>
         </div>
         {featured && (
           <Tag color="gold" icon={<StarFilled />} style={{ marginLeft: "auto", borderRadius: 8, padding: "4px 12px" }}>
@@ -93,52 +111,97 @@ export default function NewProjectPage() {
               <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
                   <ProjectOutlined style={{ fontSize: 16, color: "#666" }} />
-                  <Text strong style={{ fontSize: 15 }}>Asosiy ma&apos;lumotlar</Text>
+                  <Text strong style={{ fontSize: 15 }}>Main info</Text>
                 </div>
 
                 <Row gutter={16}>
-                  <Col xs={24} sm={14}>
+                  <Col xs={24} sm={12}>
                     <Form.Item
-                      label={<span style={labelStyle}>Loyiha nomi</span>}
+                      label={<span style={labelStyle}>Project name</span>}
                       name="title"
-                      rules={[{ required: true, message: "Nom kiriting" }]}
+                      rules={[{ required: true, message: "Enter name" }]}
                     >
                       <Input
-                        placeholder="Masalan: My Portfolio"
+                        placeholder="e.g.: My Portfolio"
                         size="large"
                         style={{ borderRadius: 10 }}
-                        onChange={(e) => setTitle(e.target.value)}
+                        onChange={(e) => {
+                          setTitle(e.target.value);
+                          if (!slugEdited.current) {
+                            form.setFieldValue("slug", slugify(e.target.value));
+                          }
+                        }}
                       />
                     </Form.Item>
                   </Col>
-                  <Col xs={12} sm={6}>
+                  <Col xs={24} sm={12}>
                     <Form.Item
-                      label={<span style={labelStyle}>Kategoriya</span>}
+                      label={<span style={labelStyle}>Category</span>}
                       name="category"
-                      rules={[{ required: true, message: "Kategoriya kiriting" }]}
+                      rules={[{ required: true, message: "Enter category" }]}
                     >
                       <Input placeholder="Web App" size="large" style={{ borderRadius: 10 }} />
-                    </Form.Item>
-                  </Col>
-                  <Col xs={12} sm={4}>
-                    <Form.Item
-                      label={<span style={labelStyle}>Yil</span>}
-                      name="year"
-                      rules={[{ required: true }]}
-                    >
-                      <Input placeholder="2024" size="large" style={{ borderRadius: 10 }} />
                     </Form.Item>
                   </Col>
                 </Row>
 
                 <Form.Item
-                  label={<span style={labelStyle}>Tavsif</span>}
+                  label={
+                    <span style={labelStyle}>
+                      Slug (URL)
+                      <span style={{ fontWeight: 400, color: "#aaa", fontSize: 12, marginLeft: 6 }}>— auto</span>
+                    </span>
+                  }
+                  name="slug"
+                  rules={[
+                    { required: true, message: "Enter slug" },
+                    { pattern: /^[a-z0-9-]+$/, message: "Lowercase letters, digits and hyphens only" },
+                  ]}
+                >
+                  <Input
+                    placeholder="my-portfolio"
+                    size="large"
+                    style={{ borderRadius: 10 }}
+                    addonBefore={<span style={{ fontSize: 12, color: "#999" }}>/portfolio/</span>}
+                    onChange={() => { slugEdited.current = true; }}
+                  />
+                </Form.Item>
+
+                <Row gutter={16}>
+                  <Col xs={12}>
+                    <Form.Item
+                      label={<span style={labelStyle}>Start year</span>}
+                      name="startYear"
+                      rules={[
+                        { required: true, message: "Enter start year" },
+                        { pattern: /^\d{4}$/, message: "4-digit year" },
+                      ]}
+                    >
+                      <Input placeholder="2023" size="large" maxLength={4} style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={12}>
+                    <Form.Item
+                      label={<span style={labelStyle}>End year</span>}
+                      name="endYear"
+                      rules={[
+                        { required: true, message: "Enter end year" },
+                        { pattern: /^\d{4}$/, message: "4-digit year" },
+                      ]}
+                    >
+                      <Input placeholder="2024" size="large" maxLength={4} style={{ borderRadius: 10 }} />
+                    </Form.Item>
+                  </Col>
+                </Row>
+
+                <Form.Item
+                  label={<span style={labelStyle}>Description</span>}
                   name="description"
-                  rules={[{ required: true, message: "Tavsif kiriting" }]}
+                  rules={[{ required: true, message: "Enter description" }]}
                 >
                   <TextArea
                     rows={4}
-                    placeholder="Loyiha haqida batafsil ma'lumot..."
+                    placeholder="Detailed info about the project..."
                     style={{ borderRadius: 10, resize: "none" }}
                     size="large"
                   />
@@ -149,13 +212,13 @@ export default function NewProjectPage() {
               <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
                   <AppstoreOutlined style={{ fontSize: 16, color: "#666" }} />
-                  <Text strong style={{ fontSize: 15 }}>Texnologiyalar</Text>
+                  <Text strong style={{ fontSize: 15 }}>Technologies</Text>
                 </div>
 
                 <Form.Item
-                  label={<span style={labelStyle}>Tech Stack (vergul bilan)</span>}
+                  label={<span style={labelStyle}>Tech Stack (comma-separated)</span>}
                   name="stack"
-                  rules={[{ required: true, message: "Stack kiriting" }]}
+                  rules={[{ required: true, message: "Enter stack" }]}
                 >
                   <Input
                     placeholder="React, Next.js, Tailwind, Prisma"
@@ -182,7 +245,7 @@ export default function NewProjectPage() {
               <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
                   <LinkOutlined style={{ fontSize: 16, color: "#666" }} />
-                  <Text strong style={{ fontSize: 15 }}>Havolalar</Text>
+                  <Text strong style={{ fontSize: 15 }}>Links</Text>
                 </div>
                 <Row gutter={16}>
                   <Col xs={24} sm={12}>
@@ -222,7 +285,7 @@ export default function NewProjectPage() {
 
               {/* Preview card */}
               <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
-                <Text strong style={{ fontSize: 14, display: "block", marginBottom: 16 }}>Ko&apos;rinish</Text>
+                <Text strong style={{ fontSize: 14, display: "block", marginBottom: 16 }}>Preview</Text>
                 <div style={{
                   borderRadius: 12,
                   overflow: "hidden",
@@ -243,7 +306,7 @@ export default function NewProjectPage() {
                     )}
                   </div>
                   <div style={{ padding: "12px 14px" }}>
-                    <div style={{ fontWeight: 700, fontSize: 14 }}>{title || "Loyiha nomi"}</div>
+                    <div style={{ fontWeight: 700, fontSize: 14 }}>{title || "Project name"}</div>
                     {previewStack.length > 0 && (
                       <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 8 }}>
                         {previewStack.slice(0, 3).map((t) => (
@@ -259,15 +322,21 @@ export default function NewProjectPage() {
               {/* Thumbnail */}
               <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
                 <Text strong style={{ fontSize: 14, display: "block", marginBottom: 12 }}>Thumbnail</Text>
-                <Form.Item name="thumbnail" noStyle>
-                  <Input
-                    placeholder="Rasm URL manzili"
-                    style={{ borderRadius: 10 }}
-                    onChange={(e) => setThumbUrl(e.target.value)}
+                <Form.Item
+                  name="thumbnail"
+                  rules={[{ required: true, message: "Image URL or upload" }]}
+                  noStyle
+                >
+                  <ThumbnailInput
+                    value={thumbUrl}
+                    onChange={(v) => {
+                      setThumbUrl(v);
+                      form.setFieldValue("thumbnail", v);
+                    }}
                   />
                 </Form.Item>
                 <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>
-                  Maslahat: imgbb.com yoki Cloudinary ishlatib URL oling
+                  Upload from computer or enter external URL
                 </Text>
               </Card>
 
@@ -300,7 +369,7 @@ export default function NewProjectPage() {
                       <div style={{ fontWeight: 600, fontSize: 13, color: featured ? "#d48806" : "#666" }}>
                         Featured
                       </div>
-                      <div style={{ fontSize: 11, color: "#999" }}>Bosh sahifada ko&apos;rinadi</div>
+                      <div style={{ fontSize: 11, color: "#999" }}>Visible on homepage</div>
                     </div>
                   </div>
                   <Form.Item name="featured" valuePropName="checked" noStyle>
@@ -326,11 +395,11 @@ export default function NewProjectPage() {
                   block
                   style={{ borderRadius: 10, height: 48, background: "#000", borderColor: "#000", fontWeight: 600 }}
                 >
-                  Loyihani saqlash
+                  Save Project
                 </Button>
                 <Link href="/admin/portfolio">
                   <Button size="large" block style={{ borderRadius: 10, height: 44 }}>
-                    Bekor qilish
+                    Cancel
                   </Button>
                 </Link>
               </div>

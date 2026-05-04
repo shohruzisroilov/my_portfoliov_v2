@@ -221,6 +221,7 @@ export default function ContactPage() {
                     key={social.name}
                     href={social.href}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-4 py-3 px-4 rounded-xl border border-border bg-surface-soft/50 hover:bg-surface-soft hover:border-foreground/20 transition-all group"
                   >
                     <div className={social.color}>

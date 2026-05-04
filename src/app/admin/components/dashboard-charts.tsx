@@ -42,7 +42,7 @@ const tooltipStyle = {
 export function DashboardCharts({ data }: { data: ChartData[] }) {
   return (
     <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-      <ChartCard title="Tashrif buyuruvchilar" subtitle="Oxirgi 7 kun">
+      <ChartCard title="Visitors" subtitle="Last 7 days">
         <ResponsiveContainer width="100%" height={260}>
           <AreaChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
             <defs>
@@ -71,7 +71,7 @@ export function DashboardCharts({ data }: { data: ChartData[] }) {
             <Area
               type="monotone"
               dataKey="views"
-              name="Ko'rishlar"
+              name="Views"
               stroke="#6366f1"
               strokeWidth={2.5}
               fill="url(#gViews)"
@@ -82,7 +82,7 @@ export function DashboardCharts({ data }: { data: ChartData[] }) {
         </ResponsiveContainer>
       </ChartCard>
 
-      <ChartCard title="Yangi kontent" subtitle="Oxirgi 7 kun">
+      <ChartCard title="New content" subtitle="Last 7 days">
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }} barGap={4}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -107,8 +107,8 @@ export function DashboardCharts({ data }: { data: ChartData[] }) {
               iconSize={8}
               wrapperStyle={{ fontSize: 12, color: "#64748b", paddingTop: 12 }}
             />
-            <Bar name="Postlar" dataKey="posts" fill="#6366f1" radius={[5, 5, 0, 0]} maxBarSize={28} />
-            <Bar name="Loyihalar" dataKey="projects" fill="#10b981" radius={[5, 5, 0, 0]} maxBarSize={28} />
+            <Bar name="Posts" dataKey="posts" fill="#6366f1" radius={[5, 5, 0, 0]} maxBarSize={28} />
+            <Bar name="Projects" dataKey="projects" fill="#10b981" radius={[5, 5, 0, 0]} maxBarSize={28} />
           </BarChart>
         </ResponsiveContainer>
       </ChartCard>

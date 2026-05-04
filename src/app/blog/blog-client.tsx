@@ -7,19 +7,20 @@ import { format } from "date-fns";
 import { Search, Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ParsedPost } from "@/types";
+import { SubscribeForm } from "@/components/blog/subscribe-form";
 
 export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[] }) {
   const posts = initialPosts;
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeLanguage, setActiveLanguage] = useState<"EN" | "UZ">("UZ");
+  const [activeLanguage, setActiveLanguage] = useState<"EN" | "UZ" | "RU">("UZ");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [showMoreTags] = useState(false);
+  const [showMoreTags, setShowMoreTags] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   // Persistence
   useEffect(() => {
-    const savedLang = localStorage.getItem("blog-language") as "EN" | "UZ";
-    if (savedLang && (savedLang === "EN" || savedLang === "UZ")) {
+    const savedLang = localStorage.getItem("blog-language") as "EN" | "UZ" | "RU";
+    if (savedLang && (savedLang === "EN" || savedLang === "UZ" || savedLang === "RU")) {
       setActiveLanguage(savedLang);
     }
     setMounted(true);
@@ -95,6 +96,20 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                     </button>
                     <button
                       onClick={() => {
+                        setActiveLanguage("RU");
+                        setSelectedTag(null);
+                      }}
+                      className={cn(
+                        "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
+                        activeLanguage === "RU"
+                          ? "bg-accent text-accent-foreground shadow-sm"
+                          : "text-foreground/40 hover:text-foreground",
+                      )}
+                    >
+                      RU
+                    </button>
+                    <button
+                      onClick={() => {
                         setActiveLanguage("EN");
                         setSelectedTag(null);
                       }}
@@ -159,6 +174,14 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                     {tag}
                   </motion.button>
                 ))}
+                {availableTags.length > 10 && (
+                  <button
+                    onClick={() => setShowMoreTags((v) => !v)}
+                    className="px-4 py-2 rounded-xl text-sm font-medium border border-dashed border-border text-foreground/60 hover:text-foreground hover:border-foreground/30 transition-colors"
+                  >
+                    {showMoreTags ? "− Show less" : `+ Show ${availableTags.length - 10} more`}
+                  </button>
+                )}
               </div>
             </div>
 
@@ -226,22 +249,42 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                   ))
                 ) : (
                   <div className="py-20 text-center text-foreground/40 border border-dashed border-border rounded-2xl">
-                    No posts found matching your criteria.
+                    {activeLanguage === "UZ"
+                      ? "Mos keluvchi maqolalar topilmadi."
+                      : activeLanguage === "RU"
+                      ? "Подходящих статей не найдено."
+                      : "No posts found matching your criteria."}
                   </div>
                 )}
               </AnimatePresence>
             </div>
           </div>
 
-          {/* Sidebar with Telegram CTA */}
-          <aside className="sticky top-24 space-y-8">
+          {/* Sidebar */}
+          <aside className="sticky top-24 space-y-6">
             <div className="p-6 rounded-3xl bg-surface-soft/50 border border-border space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-widest text-foreground">
-                {activeLanguage === "UZ" ? "Obuna Bo'ling" : "Subscribe"}
+                {activeLanguage === "UZ" ? "Obuna bo'ling" : activeLanguage === "RU" ? "Подписаться" : "Subscribe"}
+              </h3>
+              <p className="text-sm text-foreground/60 leading-relaxed">
+                {activeLanguage === "UZ"
+                  ? "Yangi maqolalar haqida bevosita pochtangizga xabar oling."
+                  : activeLanguage === "RU"
+                  ? "Получайте уведомления о новых статьях прямо на почту."
+                  : "Get notified about new articles directly in your inbox."}
+              </p>
+              <SubscribeForm language={activeLanguage} />
+            </div>
+
+            <div className="p-6 rounded-3xl bg-surface-soft/50 border border-border space-y-3">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-foreground">
+                Telegram
               </h3>
               <p className="text-sm text-foreground/60 leading-relaxed">
                 {activeLanguage === "UZ"
                   ? "Yangi maqola va darslarni "
+                  : activeLanguage === "RU"
+                  ? "Новые статьи и уроки можно найти в моём "
                   : "Find my latest articles and tutorials on my "}
                 <a
                   href="https://t.me/shokhruzisroilov"
@@ -253,6 +296,8 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                 </a>
                 {activeLanguage === "UZ"
                   ? " telegram kanalimda topishingiz mumkin."
+                  : activeLanguage === "RU"
+                  ? " телеграм-канале."
                   : " telegram channel."}
               </p>
             </div>

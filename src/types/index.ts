@@ -15,12 +15,15 @@ export interface Post {
 
 export interface Project {
   id: string;
+  slug?: string | null;
   title: string;
   description: string;
   stack: string; // Raw JSON string from DB
   category: string;
   thumbnail: string;
   year: string;
+  startYear?: string | null;
+  endYear?: string | null;
   github: string | null;
   live: string | null;
   featured: boolean;
@@ -50,4 +53,27 @@ export interface Stats {
   totalProjects: number;
   totalViews: number;
   totalSubscribers: number;
+}
+
+export interface TopPage {
+  path: string;
+  label: string;
+  views: number;
+  uniqueVisitors: number;
+  percent: number;
+}
+
+export interface LatestMessage {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface LatestSubscriber {
+  id: string;
+  email: string;
+  createdAt: string;
 }

@@ -32,12 +32,15 @@ model Post {
 
 model Project {
   id          String   @id @default(cuid())
+  slug        String?  @unique
   title       String
   description String
   stack       String   // Stored as JSON string
   category    String
   thumbnail   String
   year        String
+  startYear   String?
+  endYear     String?
   github      String?
   live        String?
   featured    Boolean  @default(false)
@@ -53,9 +56,15 @@ model Subscriber {
 }
 
 model PageView {
-  id        String   @id @default(cuid())
-  path      String
-  timestamp DateTime @default(now())
+  id         String   @id @default(cuid())
+  path       String
+  sessionId  String?
+  userAgent  String?
+  referrer   String?
+  timestamp  DateTime @default(now())
+
+  @@index([sessionId, path])
+  @@index([timestamp])
 }
 
 model ContactMessage {

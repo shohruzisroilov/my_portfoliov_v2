@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import dynamic from "next/dynamic";
 import {
   Form, Input, Button, Select, Switch, Card,
   Typography, message, Tag, Row, Col, Badge,
@@ -10,10 +9,7 @@ import {
   ArrowLeftOutlined, SaveOutlined, EyeOutlined,
   FileTextOutlined, TagsOutlined, LinkOutlined,
 } from "@ant-design/icons";
-import "@uiw/react-md-editor/markdown-editor.css";
-import "@uiw/react-markdown-preview/markdown.css";
-
-const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
+import { MarkdownEditor } from "../components/markdown-editor";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -54,7 +50,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
 
   const onFinish = async (values: Record<string, string | boolean>) => {
     if (!content.trim()) {
-      message.error("Kontent kiriting");
+      message.error("Enter content");
       return;
     }
     setLoading(true);
@@ -77,7 +73,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
     } catch (error) {
       if (isRedirectError(error)) throw error;
       setLoading(false);
-      message.error(error instanceof Error ? error.message : "Xatolik yuz berdi.");
+      message.error(error instanceof Error ? error.message : "An error occurred");
     }
   };
 
@@ -91,13 +87,13 @@ export default function EditPostPage({ params, post }: { params: { id: string };
           <Button icon={<ArrowLeftOutlined />} style={{ borderRadius: 10 }} />
         </Link>
         <div>
-          <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>Postni tahrirlash</Title>
+          <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>Edit Post</Title>
           <Text type="secondary" style={{ fontSize: 13 }}>{post.title}</Text>
         </div>
         <div style={{ marginLeft: "auto" }}>
           <Badge
             status={published ? "success" : "default"}
-            text={<Text style={{ fontSize: 13, color: published ? "#52c41a" : "#999" }}>{published ? "Nashr qilingan" : "Qoralama"}</Text>}
+            text={<Text style={{ fontSize: 13, color: published ? "#52c41a" : "#999" }}>{published ? "Published" : "Draft"}</Text>}
           />
         </div>
       </div>
@@ -114,10 +110,10 @@ export default function EditPostPage({ params, post }: { params: { id: string };
             <Card style={cardStyle} styles={{ body: { padding: 32 } }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
                 <FileTextOutlined style={{ fontSize: 16, color: "#666" }} />
-                <Text strong style={{ fontSize: 15 }}>Asosiy ma&apos;lumotlar</Text>
+                <Text strong style={{ fontSize: 15 }}>Main info</Text>
               </div>
 
-              <Form.Item label={<span style={labelStyle}>Sarlavha</span>} name="title" rules={[{ required: true }]}>
+              <Form.Item label={<span style={labelStyle}>Title</span>} name="title" rules={[{ required: true }]}>
                 <Input
                   size="large"
                   style={{ borderRadius: 10, fontSize: 16 }}
@@ -139,7 +135,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
                           }}
                           onClick={() => form.setFieldValue("slug", slugify(currentTitle))}
                         >
-                          ↻ titledan yangilash
+                          ↻ refresh from title
                         </button>
                       </span>
                     }
@@ -150,30 +146,23 @@ export default function EditPostPage({ params, post }: { params: { id: string };
                   </Form.Item>
                 </Col>
                 <Col xs={12} sm={4}>
-                  <Form.Item label={<span style={labelStyle}>Til</span>} name="language" rules={[{ required: true }]}>
+                  <Form.Item label={<span style={labelStyle}>Language</span>} name="language" rules={[{ required: true }]}>
                     <Select size="large">
                       <Select.Option value="EN">🇺🇸 EN</Select.Option>
                       <Select.Option value="UZ">🇺🇿 UZ</Select.Option>
+                      <Select.Option value="RU">🇷🇺 RU</Select.Option>
                     </Select>
                   </Form.Item>
                 </Col>
               </Row>
 
-              <Form.Item label={<span style={labelStyle}>Qisqa tavsif</span>} name="excerpt" rules={[{ required: true }]}>
+              <Form.Item label={<span style={labelStyle}>Excerpt</span>} name="excerpt" rules={[{ required: true }]}>
                 <TextArea rows={3} style={{ borderRadius: 10, resize: "none" }} size="large" />
               </Form.Item>
 
               <div>
-                <div style={{ ...labelStyle, fontSize: 14, marginBottom: 8 }}>Kontent (Markdown)</div>
-                <div data-color-mode="light" style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #d9d9d9" }}>
-                  <MDEditor
-                    value={content}
-                    onChange={(val) => setContent(val ?? "")}
-                    height={520}
-                    preview="live"
-                    style={{ borderRadius: 10 }}
-                  />
-                </div>
+                <div style={{ ...labelStyle, fontSize: 14, marginBottom: 8 }}>Content (Markdown)</div>
+                <MarkdownEditor value={content} onChange={setContent} height={520} />
               </div>
             </Card>
           </Col>
@@ -183,7 +172,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
               <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
                   <EyeOutlined style={{ fontSize: 15, color: "#666" }} />
-                  <Text strong style={{ fontSize: 14 }}>Nashr holati</Text>
+                  <Text strong style={{ fontSize: 14 }}>Publish status</Text>
                 </div>
                 <div
                   style={{
@@ -198,10 +187,10 @@ export default function EditPostPage({ params, post }: { params: { id: string };
                 >
                   <div>
                     <div style={{ fontWeight: 600, fontSize: 13, color: published ? "#52c41a" : "#666" }}>
-                      {published ? "Nashr qilingan" : "Qoralama"}
+                      {published ? "Published" : "Draft"}
                     </div>
                     <div style={{ fontSize: 12, color: "#999", marginTop: 2 }}>
-                      {published ? "Saytda ko'rinadi" : "Faqat admin ko'radi"}
+                      {published ? "Visible on site" : "Only admin can see"}
                     </div>
                   </div>
                   <Form.Item name="published" valuePropName="checked" noStyle>
@@ -213,7 +202,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
               <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
                   <TagsOutlined style={{ fontSize: 15, color: "#666" }} />
-                  <Text strong style={{ fontSize: 14 }}>Teglar</Text>
+                  <Text strong style={{ fontSize: 14 }}>Tags</Text>
                 </div>
                 <Form.Item name="tags" noStyle>
                   <Input
@@ -221,7 +210,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
                     onChange={(e) => setPreviewTags(e.target.value.split(",").map((t) => t.trim()).filter(Boolean))}
                   />
                 </Form.Item>
-                <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>Vergul bilan ajrating</Text>
+                <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>Separate with commas</Text>
                 {previewTags.length > 0 && (
                   <div style={{ marginTop: 12, display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {previewTags.map((tag) => <Tag key={tag} color={tagColor(tag)} style={{ borderRadius: 6 }}>{tag}</Tag>)}
@@ -236,10 +225,10 @@ export default function EditPostPage({ params, post }: { params: { id: string };
                   loading={loading} block
                   style={{ borderRadius: 10, height: 48, background: "#000", borderColor: "#000", fontWeight: 600 }}
                 >
-                  Saqlash
+                  Save
                 </Button>
                 <Link href="/admin/blog">
-                  <Button size="large" block style={{ borderRadius: 10, height: 44 }}>Bekor qilish</Button>
+                  <Button size="large" block style={{ borderRadius: 10, height: 44 }}>Cancel</Button>
                 </Link>
               </div>
             </div>

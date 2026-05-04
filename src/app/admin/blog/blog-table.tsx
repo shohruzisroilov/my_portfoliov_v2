@@ -42,18 +42,18 @@ export function BlogTable({
 
   const handleDelete = (id: string, title: string) => {
     Modal.confirm({
-      title: "Postni o'chirish",
-      content: `"${title}" postini o'chirishni tasdiqlaysizmi?`,
-      okText: "O'chirish",
+      title: "Delete post",
+      content: `Are you sure you want to delete "${title}"?`,
+      okText: "Delete",
       okType: "danger",
-      cancelText: "Bekor qilish",
+      cancelText: "Cancel",
       onOk: async () => {
         try {
           await deleteAction(id);
-          message.success("Post o'chirildi");
+          message.success("Post deleted");
           router.refresh();
         } catch {
-          message.error("O'chirishda xatolik");
+          message.error("Delete error");
         }
       },
     });
@@ -71,7 +71,7 @@ export function BlogTable({
       ),
     },
     {
-      title: "Teglar",
+      title: "Tags",
       key: "tags",
       render: (_: unknown, record: Post) => {
         const tags = parseJsonArray(record.tags);
@@ -90,7 +90,7 @@ export function BlogTable({
       },
     },
     {
-      title: "Sana",
+      title: "Date",
       dataIndex: "date",
       key: "date",
       render: (date: string | Date) => (
@@ -100,23 +100,26 @@ export function BlogTable({
       ),
     },
     {
-      title: "Til",
+      title: "Language",
       dataIndex: "language",
       key: "language",
-      render: (lang: string) => (
-        <Tag color={lang === "EN" ? "blue" : "green"} style={{ borderRadius: 6 }}>
-          {lang}
-        </Tag>
-      ),
+      render: (lang: string) => {
+        const color = lang === "EN" ? "blue" : lang === "RU" ? "red" : "green";
+        return (
+          <Tag color={color} style={{ borderRadius: 6 }}>
+            {lang}
+          </Tag>
+        );
+      },
     },
     {
-      title: "Holat",
+      title: "Status",
       dataIndex: "published",
       key: "published",
       render: (published: boolean) => (
         <Badge
           status={published ? "success" : "default"}
-          text={published ? "Nashr qilingan" : "Qoralama"}
+          text={published ? "Published" : "Draft"}
         />
       ),
     },
@@ -145,13 +148,13 @@ export function BlogTable({
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
-          <Title level={3} style={{ margin: 0 }}>Blog Postlar</Title>
-          <Typography.Text type="secondary">Jami {posts.length} ta post</Typography.Text>
+          <Title level={3} style={{ margin: 0 }}>Blog Posts</Title>
+          <Typography.Text type="secondary">{posts.length} total posts</Typography.Text>
         </div>
         <Link href="/admin/blog/new">
           <Button type="primary" icon={<PlusOutlined />} size="large"
             style={{ background: "#000", borderColor: "#000", borderRadius: 10 }}>
-            Yangi Post
+            New Post
           </Button>
         </Link>
       </div>
@@ -161,6 +164,7 @@ export function BlogTable({
         dataSource={posts.map((p) => ({ ...p, key: p.id }))}
         pagination={{ pageSize: 10, showSizeChanger: false }}
         bordered={false}
+        scroll={{ x: "max-content" }}
         style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}
       />
     </div>

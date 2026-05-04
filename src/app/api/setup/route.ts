@@ -1,10 +1,22 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { hash } from "bcryptjs";
 import prisma from "@/lib/prisma";
 import { randomBytes } from "crypto";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    const setupToken = process.env.SETUP_TOKEN;
+    if (!setupToken) {
+      return NextResponse.json(
+        { error: "Setup disabled — set SETUP_TOKEN env to enable" },
+        { status: 403 }
+      );
+    }
+    const provided = req.nextUrl.searchParams.get("token");
+    if (provided !== setupToken) {
+      return NextResponse.json({ error: "Invalid setup token" }, { status: 403 });
+    }
+
     const userCount = await prisma.user.count();
 
     if (userCount > 0) {
@@ -30,6 +42,7 @@ export async function GET() {
     });
   } catch (error: unknown) {
     console.error("Setup failed:", error);
-    return NextResponse.json({ error: "Setup failed" }, { status: 500 });
+    const message = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({ error: "Setup failed", detail: message }, { status: 500 });
   }
 }

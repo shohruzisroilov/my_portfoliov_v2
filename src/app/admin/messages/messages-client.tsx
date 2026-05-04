@@ -37,11 +37,11 @@ function MessageCard({ msg, onRefresh }: { msg: Msg; onRefresh: () => void }) {
 
   const handleDelete = () => {
     Modal.confirm({
-      title: "Xabarni o'chirish",
-      content: `"${msg.name}" dan kelgan xabarni o'chirasizmi?`,
-      okText: "O'chirish",
+      title: "Delete message",
+      content: `Delete message from "${msg.name}"?`,
+      okText: "Delete",
       okType: "danger",
-      cancelText: "Bekor qilish",
+      cancelText: "Cancel",
       onOk: async () => {
         await deleteMessage(msg.id);
         onRefresh();
@@ -94,7 +94,7 @@ function MessageCard({ msg, onRefresh }: { msg: Msg; onRefresh: () => void }) {
               fontSize: 14, color: "#0f172a",
             }}>{msg.name}</span>
             {!msg.read && (
-              <Tag color="blue" style={{ borderRadius: 6, fontSize: 11, lineHeight: "18px" }}>Yangi</Tag>
+              <Tag color="blue" style={{ borderRadius: 6, fontSize: 11, lineHeight: "18px" }}>New</Tag>
             )}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 2 }}>
@@ -112,7 +112,7 @@ function MessageCard({ msg, onRefresh }: { msg: Msg; onRefresh: () => void }) {
             </Text>
           </div>
 
-          <Tooltip title="O'chirish">
+          <Tooltip title="Delete">
             <button
               style={{
                 background: "none", border: "none", cursor: "pointer",
@@ -182,7 +182,7 @@ function MessageCard({ msg, onRefresh }: { msg: Msg; onRefresh: () => void }) {
                 style={{ borderRadius: 8, fontSize: 12, display: "flex", alignItems: "center", gap: 5 }}
                 onClick={(e) => { e.stopPropagation(); handleRead(); }}
               >
-                O&apos;qilgan deb belgilash
+                Mark as read
               </Button>
             </div>
           )}
@@ -204,14 +204,14 @@ export function MessagesClient({ messages, unreadCount }: { messages: Msg[]; unr
 
   const handleMarkAll = async () => {
     await markAllAsRead();
-    message.success("Barcha xabarlar o'qilgan deb belgilandi");
+    message.success("All messages marked as read");
     router.refresh();
   };
 
   const FILTERS = [
-    { key: "all", label: `Barchasi (${messages.length})` },
-    { key: "unread", label: `Yangi (${unreadCount})` },
-    { key: "read", label: `O'qilgan (${messages.length - unreadCount})` },
+    { key: "all", label: `All (${messages.length})` },
+    { key: "unread", label: `New (${unreadCount})` },
+    { key: "read", label: `Read (${messages.length - unreadCount})` },
   ];
 
   return (
@@ -228,9 +228,9 @@ export function MessagesClient({ messages, unreadCount }: { messages: Msg[]; unr
               <Mail size={18} color="#6366f1" />
             </div>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 700, color: "#0f172a", lineHeight: 1.2 }}>Xabarlar</div>
+              <div style={{ fontSize: 20, fontWeight: 700, color: "#0f172a", lineHeight: 1.2 }}>Messages</div>
               <Text style={{ fontSize: 13, color: "#94a3b8" }}>
-                Contact formasidan kelgan xabarlar
+                Messages from the contact form
               </Text>
             </div>
           </div>
@@ -242,7 +242,7 @@ export function MessagesClient({ messages, unreadCount }: { messages: Msg[]; unr
             onClick={handleMarkAll}
             style={{ borderRadius: 10, height: 38, display: "flex", alignItems: "center", gap: 6, fontSize: 13 }}
           >
-            Barchasini o&apos;qilgan deb belgilash
+            Mark all as read
           </Button>
         )}
       </div>
@@ -281,7 +281,7 @@ export function MessagesClient({ messages, unreadCount }: { messages: Msg[]; unr
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={<Text style={{ color: "#94a3b8" }}>
-              {filter === "unread" ? "Yangi xabarlar yo'q" : "Xabarlar yo'q"}
+              {filter === "unread" ? "No new messages" : "No messages"}
             </Text>}
           />
         </div>
@@ -302,9 +302,9 @@ export function MessagesClient({ messages, unreadCount }: { messages: Msg[]; unr
           border: "1px solid #f1f5f9",
         }}>
           {[
-            { icon: User, label: "Jami xabarlar", value: messages.length, color: "#6366f1" },
-            { icon: Mail, label: "Yangi", value: unreadCount, color: "#f59e0b" },
-            { icon: MailOpen, label: "O'qilgan", value: messages.length - unreadCount, color: "#10b981" },
+            { icon: User, label: "Total messages", value: messages.length, color: "#6366f1" },
+            { icon: Mail, label: "New", value: unreadCount, color: "#f59e0b" },
+            { icon: MailOpen, label: "Read", value: messages.length - unreadCount, color: "#10b981" },
           ].map((s) => {
             const Icon = s.icon;
             return (

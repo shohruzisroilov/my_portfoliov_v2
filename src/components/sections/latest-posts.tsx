@@ -38,31 +38,34 @@ export function LatestPosts({ posts }: { posts: ParsedPost[] }) {
               className="group border-b border-border pb-8 last:border-0"
             >
               <Link href={`/blog/${post.slug}`} className="block">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
-                  <h3 className="text-xl font-bold group-hover:text-accent transition-colors">
-                    {post.title}
-                  </h3>
-                  <time className="text-sm text-foreground/40 font-medium">
-                    {format(new Date(post.date), "MMMM d, yyyy")}
-                  </time>
-                </div>
+                <h3 className="text-xl font-bold group-hover:text-accent transition-colors mb-2">
+                  {post.title}
+                </h3>
                 <p className="text-foreground/60 leading-relaxed max-w-2xl mb-4">
                   {post.excerpt}
                 </p>
-                <div className="flex items-center gap-4">
-                  <div className="flex gap-2">
-                    {post.tags.map((tag: string) => (
-                      <span
-                        key={tag}
-                        className="text-xs text-accent font-medium"
-                      >
-                        #{tag.toLowerCase()}
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <time className="text-xs text-foreground/40 font-medium">
+                    {format(new Date(post.date), "MMMM d, yyyy")}
+                  </time>
+                  {post.tags.length > 0 && (
+                    <>
+                      <span className="text-xs text-foreground/30">•</span>
+                      <div className="flex flex-wrap gap-2">
+                        {post.tags.map((tag: string) => (
+                          <span
+                            key={tag}
+                            className="text-xs text-accent font-medium"
+                          >
+                            #{tag.toLowerCase()}
+                          </span>
+                        ))}
+                      </div>
+                    </>
+                  )}
                   <span className="text-xs text-foreground/30">•</span>
                   <span className="text-xs text-foreground/40">
-                    {post.readTime} read
+                    {post.readTime}
                   </span>
                 </div>
               </Link>

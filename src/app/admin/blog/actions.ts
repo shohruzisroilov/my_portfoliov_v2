@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { requireAdmin } from "@/lib/auth-guard";
 
 const PostSchema = z.object({
   title: z.string().min(1, "Title required").max(200),
@@ -15,7 +16,7 @@ const PostSchema = z.object({
   excerpt: z.string().min(1, "Excerpt required").max(500),
   content: z.string().min(1, "Content required"),
   readTime: z.string().max(20).optional().default(""),
-  language: z.enum(["EN", "UZ"]),
+  language: z.enum(["EN", "UZ", "RU"]),
   tags: z.string().default(""),
   published: z.boolean().default(false),
 });
@@ -27,6 +28,7 @@ function calcReadTime(content: string): string {
 }
 
 export async function createPost(formData: FormData): Promise<{ error: string } | void> {
+  await requireAdmin();
   const raw = {
     title: formData.get("title"),
     slug: formData.get("slug"),
@@ -37,7 +39,9 @@ export async function createPost(formData: FormData): Promise<{ error: string } 
     tags: formData.get("tags") ?? "",
     published: formData.get("published") === "on",
   };
-  console.log("[createPost] raw:", JSON.stringify({ ...raw, content: raw.content ? `(${String(raw.content).length} chars)` : null }));
+  if (process.env.NODE_ENV !== "production") {
+    console.log("[createPost] raw:", JSON.stringify({ ...raw, content: raw.content ? `(${String(raw.content).length} chars)` : null }));
+  }
 
   let validated: z.infer<typeof PostSchema>;
   try {
@@ -79,6 +83,7 @@ export async function createPost(formData: FormData): Promise<{ error: string } 
 }
 
 export async function updatePost(id: string, formData: FormData): Promise<{ error: string } | void> {
+  await requireAdmin();
   const raw = {
     title: formData.get("title"),
     slug: formData.get("slug"),
@@ -131,6 +136,7 @@ export async function updatePost(id: string, formData: FormData): Promise<{ erro
 }
 
 export async function deletePost(id: string) {
+  await requireAdmin();
   await prisma.post.delete({ where: { id } });
   revalidatePath("/blog");
   revalidatePath("/admin/blog");

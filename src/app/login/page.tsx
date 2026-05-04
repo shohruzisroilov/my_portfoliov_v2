@@ -10,9 +10,9 @@ import { AntdRegistry } from "@ant-design/nextjs-registry";
 const { Title, Text } = Typography;
 
 const features = [
-  { icon: "✦", label: "Blog boshqaruvi", desc: "Post yozish, tahrirlash, nashr qilish" },
-  { icon: "◈", label: "Portfolio", desc: "Loyihalarni ko'rsatish va tartibga solish" },
-  { icon: "◎", label: "Statistika", desc: "Tashrif buyuruvchilar va ko'rishlar tahlili" },
+  { icon: "✦", label: "Blog management", desc: "Write, edit, and publish posts" },
+  { icon: "◈", label: "Portfolio", desc: "Showcase and organize your projects" },
+  { icon: "◎", label: "Analytics", desc: "Visitor and view insights" },
 ];
 
 export default function LoginPage() {
@@ -30,13 +30,13 @@ export default function LoginPage() {
         redirect: false,
       });
       if (result?.error) {
-        setError("Username yoki parol noto'g'ri");
+        setError("Invalid username or password");
       } else {
         router.push("/admin");
         router.refresh();
       }
     } catch {
-      setError("Xatolik yuz berdi. Qayta urinib ko'ring.");
+      setError("An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -88,10 +88,10 @@ export default function LoginPage() {
               color: "#fff", margin: "0 0 14px", fontSize: 32,
               fontWeight: 700, lineHeight: 1.25, letterSpacing: -0.5,
             }}>
-              Portfolio<br />boshqaruv paneli
+              Portfolio<br />admin panel
             </Title>
             <Text style={{ color: "rgba(255,255,255,0.45)", fontSize: 15, lineHeight: 1.7 }}>
-              Kontent, loyihalar va tashrif buyuruvchilarni bir joyda boshqaring.
+              Manage content, projects, and visitors in one place.
             </Text>
           </div>
 
@@ -154,10 +154,10 @@ export default function LoginPage() {
                 margin: "0 0 8px", color: "#0f172a",
                 fontWeight: 700, fontSize: 26, letterSpacing: -0.5,
               }}>
-                Xush kelibsiz 👋
+                Welcome 👋
               </Title>
               <Text style={{ color: "#64748b", fontSize: 15 }}>
-                Admin paneliga kirish uchun ma&apos;lumotlaringizni kiriting
+                Enter your credentials to sign in to the admin panel
               </Text>
             </div>
 
@@ -174,7 +174,7 @@ export default function LoginPage() {
               <Form.Item
                 label={<span style={{ fontWeight: 600, color: "#374151" }}>Username</span>}
                 name="username"
-                rules={[{ required: true, message: "Username kiriting" }]}
+                rules={[{ required: true, message: "Enter username" }]}
                 style={{ marginBottom: 16 }}
               >
                 <Input
@@ -190,9 +190,9 @@ export default function LoginPage() {
               </Form.Item>
 
               <Form.Item
-                label={<span style={{ fontWeight: 600, color: "#374151" }}>Parol</span>}
+                label={<span style={{ fontWeight: 600, color: "#374151" }}>Password</span>}
                 name="password"
-                rules={[{ required: true, message: "Parol kiriting" }]}
+                rules={[{ required: true, message: "Enter password" }]}
                 style={{ marginBottom: 28 }}
               >
                 <Input.Password
@@ -221,7 +221,7 @@ export default function LoginPage() {
                   boxShadow: "0 4px 14px rgba(15,23,42,0.25)",
                 }}
               >
-                Kirish
+                Sign in
               </Button>
             </Form>
 
