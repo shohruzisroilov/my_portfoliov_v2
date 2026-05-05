@@ -24,7 +24,7 @@ jobs:
             export PATH=$PATH:/usr/local/bin:/usr/bin:$HOME/.npm-global/bin
             command -v nvm >/dev/null 2>&1 || [ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh"
 
-            cd /var/www/myportfoliov2
+            cd ~/my_portfoliov_v2
             echo "─── Working dir: $(pwd) ───"
             echo "─── Node: $(node -v)  npm: $(npm -v)  pm2: $(pm2 -v) ───"
 
@@ -45,10 +45,10 @@ jobs:
             NODE_OPTIONS="--max-old-space-size=2048" npm run build
 
             echo "─── PM2 restart ───"
-            if pm2 describe myportfoliov2 > /dev/null 2>&1; then
-              pm2 restart myportfoliov2 --update-env
+            if pm2 describe portfolio > /dev/null 2>&1; then
+              pm2 restart portfolio --update-env
             else
-              pm2 start npm --name myportfoliov2 -- start
+              pm2 start npm --name portfolio -- start
             fi
             pm2 save
 
