@@ -5,7 +5,7 @@ import { ConfigProvider, Dropdown, Avatar, Badge, theme, Drawer } from "antd";
 import {
   LayoutDashboard, FileText, Briefcase, Mail,
   LogOut, ChevronLeft, ChevronRight,
-  Bell, ExternalLink, Menu as MenuIcon, X,
+  Bell, ExternalLink, Menu as MenuIcon, X, Settings,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +18,7 @@ const NAV = [
   { href: "/admin/blog",        icon: FileText,         label: "Blog Posts",  badge: 0 },
   { href: "/admin/portfolio",   icon: Briefcase,        label: "Portfolio",   badge: 0 },
   { href: "/admin/messages",    icon: Mail,             label: "Messages",    badge: 0 },
+  { href: "/admin/settings",    icon: Settings,         label: "Settings",    badge: 0 },
 ];
 
 interface SidebarProps {
@@ -214,6 +215,7 @@ function TopHeader({ isMobile, onMenuClick }: { isMobile: boolean; onMenuClick: 
     "/admin/portfolio": "Portfolio",
     "/admin/portfolio/new": "New Project",
     "/admin/messages": "Messages",
+    "/admin/settings": "Settings",
   };
 
   const title = pageTitle[pathname]

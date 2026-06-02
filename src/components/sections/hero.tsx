@@ -21,7 +21,7 @@ export function Hero() {
             <div className="flex-shrink-0">
               <div className="relative w-[150px] h-[150px] rounded-full overflow-hidden border-2 border-border shadow-md">
                 <Image
-                  src="/shohruz.png"
+                  src="/images/shohruz.png"
                   alt="Shohruz Isroilov"
                   fill
                   className="object-cover"
