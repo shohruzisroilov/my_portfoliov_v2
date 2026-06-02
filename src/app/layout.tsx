@@ -22,18 +22,18 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Shohruz Dev | Full-Stack Developer",
+    default: "Shohruz Dev | Software Engineer",
     template: "%s | Shohruz Dev",
   },
   description:
-    "Shohruz — Full-Stack Developer specializing in Next.js, TypeScript, and modern web applications. Explore my projects, blog, and more.",
-  keywords: ["Shohruz", "Full-Stack Developer", "Next.js", "TypeScript", "React", "Web Development", "Portfolio"],
+    "Shohruz — Software Engineer specializing in Next.js, TypeScript, and modern web applications. Explore my projects, blog, and more.",
+  keywords: ["Shohruz", "Software Engineer", "Next.js", "TypeScript", "React", "Web Development", "Portfolio"],
   authors: [{ name: "Shohruz", url: BASE_URL }],
   creator: "Shohruz",
   openGraph: {
-    title: "Shohruz Dev | Full-Stack Developer",
+    title: "Shohruz Dev | Software Engineer",
     description:
-      "Full-Stack Developer specializing in Next.js, TypeScript, and modern web applications.",
+      "Software Engineer specializing in Next.js, TypeScript, and modern web applications.",
     url: BASE_URL,
     siteName: "Shohruz Dev",
     locale: "en_US",
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shohruz Dev | Full-Stack Developer",
-    description: "Full-Stack Developer specializing in Next.js, TypeScript, and modern web applications.",
+    title: "Shohruz Dev | Software Engineer",
+    description: "Software Engineer specializing in Next.js, TypeScript, and modern web applications.",
     creator: "@shohruzdev",
   },
   robots: {
