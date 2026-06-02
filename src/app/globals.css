@@ -27,7 +27,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-foreground antialiased selection:bg-accent;
+    @apply bg-background text-foreground antialiased selection:bg-accent selection:text-accent-foreground;
     font-family: var(--font-inter);
     line-height: 1.7;
     font-size: 16px;

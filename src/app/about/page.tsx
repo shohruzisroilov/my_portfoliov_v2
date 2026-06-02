@@ -52,7 +52,7 @@ const skills = [
 const timeline = [
   {
     type: "work",
-    title: "Senior Full Stack Developer",
+    title: "Senior Software Engineer",
     organization: "Tech Innovators",
     period: "2022 - Present",
     description:
@@ -61,7 +61,7 @@ const timeline = [
   },
   {
     type: "work",
-    title: "Full Stack Developer",
+    title: "Software Engineer",
     organization: "Digital Solutions",
     period: "2020 - 2022",
     description:

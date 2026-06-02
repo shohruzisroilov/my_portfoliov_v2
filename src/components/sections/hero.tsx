@@ -38,7 +38,7 @@ export function Hero() {
               </h1>
               {/* Title / Role */}
               <p className="text-xl md:text-2xl font-medium text-accent mb-6">
-                Full Stack Developer
+                Software Engineer
               </p>
 
               {/* Social Icons */}
