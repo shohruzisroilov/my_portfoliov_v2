@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { getPosts } from "@/lib/actions/posts";
 import { getProjects } from "@/lib/actions/projects";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, projects] = await Promise.all([getPosts(), getProjects()]);

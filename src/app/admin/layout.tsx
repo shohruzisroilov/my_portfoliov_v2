@@ -65,7 +65,7 @@ function Sidebar({ collapsed, setCollapsed, mobile = false, onNavigate }: Sideba
           <span style={{
             color: "#fff", fontWeight: 700, fontSize: 15,
             letterSpacing: -0.3, whiteSpace: "nowrap",
-          }}>Shohruz Dev</span>
+          }}>Shohruz Isroilov</span>
         )}
       </div>
 

@@ -11,28 +11,28 @@ export function Footer() {
 
           <div className="flex items-center gap-6 text-sm font-medium">
             <Link
-              href="https://github.com"
+              href="https://github.com/shohruzisroilov"
               target="_blank"
               className="hover:text-accent transition-colors"
             >
               GitHub
             </Link>
             <Link
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/shohruzisroilov/"
               target="_blank"
               className="hover:text-accent transition-colors"
             >
               LinkedIn
             </Link>
             <Link
-              href="https://youtube.com"
+              href="https://www.youtube.com/@shokhruzisroilov"
               target="_blank"
               className="hover:text-accent transition-colors"
             >
               YouTube
             </Link>
             <Link
-              href="https://t.me/shohruzdev"
+              href="https://t.me/ShohruzIsroilov"
               target="_blank"
               className="hover:text-accent transition-colors"
             >

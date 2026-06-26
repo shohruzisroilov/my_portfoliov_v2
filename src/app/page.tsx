@@ -27,7 +27,7 @@ export default async function Home() {
             opportunities to be part of your visions.
           </p>
           <a
-            href="https://t.me/shokhruzisroilov"
+            href="https://t.me/ShohruzIsroilov"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center justify-center rounded-full bg-foreground px-8 text-sm font-medium text-background transition-colors hover:opacity-90"

@@ -5,11 +5,11 @@ export const metadata = {
   title: "Blog",
   description: "Articles on software development, Next.js, TypeScript, React, and career insights from a full-stack developer.",
   keywords: ["blog", "software development", "Next.js", "TypeScript", "React", "web development"],
-  alternates: { canonical: "https://shohruz.dev/blog" },
+  alternates: { canonical: "https://www.shohruzisroilov.uz/blog" },
   openGraph: {
-    title: "Blog | Shohruz Dev",
+    title: "Blog | Shohruz Isroilov",
     description: "Articles on software development, Next.js, TypeScript, React, and career insights.",
-    url: "https://shohruz.dev/blog",
+    url: "https://www.shohruzisroilov.uz/blog",
     type: "website",
   },
 };

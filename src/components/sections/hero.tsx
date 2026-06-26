@@ -21,7 +21,7 @@ export function Hero() {
             <div className="flex-shrink-0">
               <div className="relative w-[150px] h-[150px] rounded-full overflow-hidden border-2 border-border shadow-md">
                 <Image
-                  src="/images/shohruz.png"
+                  src="/images/shohruz.jpg"
                   alt="Shohruz Isroilov"
                   fill
                   className="object-cover"
@@ -38,13 +38,13 @@ export function Hero() {
               </h1>
               {/* Title / Role */}
               <p className="text-xl md:text-2xl font-medium text-accent mb-6">
-                Software Engineer
+                Frontend Developer
               </p>
 
               {/* Social Icons */}
               <div className="flex items-center justify-center md:justify-start gap-6">
                 <Link
-                  href="https://github.com"
+                  href="https://github.com/shohruzisroilov"
                   target="_blank"
                   className="text-foreground/60 hover:text-accent transition-colors"
                   aria-label="GitHub"
@@ -52,7 +52,7 @@ export function Hero() {
                   <Github size={24} strokeWidth={1.5} />
                 </Link>
                 <Link
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/shohruzisroilov/"
                   target="_blank"
                   className="text-foreground/60 hover:text-accent transition-colors"
                   aria-label="LinkedIn"
@@ -60,7 +60,7 @@ export function Hero() {
                   <Linkedin size={24} strokeWidth={1.5} />
                 </Link>
                 <Link
-                  href="https://youtube.com"
+                  href="https://www.youtube.com/@shokhruzisroilov"
                   target="_blank"
                   className="text-foreground/60 hover:text-accent transition-colors"
                   aria-label="YouTube"
@@ -68,7 +68,7 @@ export function Hero() {
                   <Youtube size={24} strokeWidth={1.5} />
                 </Link>
                 <Link
-                  href="https://t.me/shohruzdev"
+                  href="https://t.me/ShohruzIsroilov"
                   target="_blank"
                   className="text-foreground/60 hover:text-accent transition-colors"
                   aria-label="Telegram"
@@ -83,9 +83,10 @@ export function Hero() {
           <div className="text-center md:text-left">
             {/* Description */}
             <p className="text-lg md:text-xl text-foreground/60 mb-10 max-w-2xl mx-auto md:mx-0 leading-relaxed">
-              Based in Tashkent, I specialize in building minimal, performant,
-              and accessible web applications with a focus on modern
-              technologies and user experience.
+              Based in Tashkent, I build scalable and user-friendly web
+              applications with React.js and Next.js — focusing on performance,
+              clean UI, and real-world usability, while exploring AI-powered
+              features along the way.
             </p>
 
             {/* Buttons */}

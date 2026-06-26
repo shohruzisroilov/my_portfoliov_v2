@@ -81,7 +81,7 @@ export default function LoginPage() {
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontWeight: 900, fontSize: 13, color: "#0f172a", letterSpacing: -0.5,
               }}>SD</div>
-              <span style={{ color: "#fff", fontWeight: 600, fontSize: 14 }}>Shohruz Dev</span>
+              <span style={{ color: "#fff", fontWeight: 600, fontSize: 14 }}>Shohruz Isroilov</span>
             </div>
 
             <Title level={2} style={{
@@ -124,7 +124,7 @@ export default function LoginPage() {
           {/* Bottom — version */}
           <div style={{ position: "relative" }}>
             <Text style={{ color: "rgba(255,255,255,0.2)", fontSize: 12 }}>
-              © 2024 Shohruz Dev · v2.0
+              © 2024 Shohruz Isroilov · v2.0
             </Text>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function LoginPage() {
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontWeight: 900, fontSize: 13, color: "#fff",
               }}>SD</div>
-              <span style={{ fontWeight: 700, fontSize: 16, color: "#0f172a" }}>Shohruz Dev</span>
+              <span style={{ fontWeight: 700, fontSize: 16, color: "#0f172a" }}>Shohruz Isroilov</span>
             </div>
 
             {/* Heading */}

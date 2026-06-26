@@ -7,7 +7,6 @@ import { format } from "date-fns";
 import { Search, Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ParsedPost } from "@/types";
-import { SubscribeForm } from "@/components/blog/subscribe-form";
 
 export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[] }) {
   const posts = initialPosts;
@@ -262,20 +261,6 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
 
           {/* Sidebar */}
           <aside className="sticky top-24 space-y-6">
-            <div className="p-6 rounded-3xl bg-surface-soft/50 border border-border space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-foreground">
-                {activeLanguage === "UZ" ? "Obuna bo'ling" : activeLanguage === "RU" ? "Подписаться" : "Subscribe"}
-              </h3>
-              <p className="text-sm text-foreground/60 leading-relaxed">
-                {activeLanguage === "UZ"
-                  ? "Yangi maqolalar haqida bevosita pochtangizga xabar oling."
-                  : activeLanguage === "RU"
-                  ? "Получайте уведомления о новых статьях прямо на почту."
-                  : "Get notified about new articles directly in your inbox."}
-              </p>
-              <SubscribeForm language={activeLanguage} />
-            </div>
-
             <div className="p-6 rounded-3xl bg-surface-soft/50 border border-border space-y-3">
               <h3 className="text-sm font-bold uppercase tracking-widest text-foreground">
                 Telegram
@@ -287,12 +272,12 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                   ? "Новые статьи и уроки можно найти в моём "
                   : "Find my latest articles and tutorials on my "}
                 <a
-                  href="https://t.me/shokhruzisroilov"
+                  href="https://t.me/ShohruzIsroilov"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent hover:underline font-bold"
                 >
-                  @shokhruzisroilov
+                  @ShohruzIsroilov
                 </a>
                 {activeLanguage === "UZ"
                   ? " telegram kanalimda topishingiz mumkin."

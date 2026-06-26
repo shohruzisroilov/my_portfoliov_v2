@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink, Lock } from "lucide-react";
 import type { Metadata } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
 
 export async function generateMetadata({
   params,
@@ -29,7 +29,7 @@ export async function generateMetadata({
       title: `${project.title} — ${project.category}`,
       description,
       url,
-      siteName: "Shohruz Dev",
+      siteName: "Shohruz Isroilov",
       type: "website",
       images,
     },

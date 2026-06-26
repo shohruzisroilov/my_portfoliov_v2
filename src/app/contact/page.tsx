@@ -8,31 +8,31 @@ const socialLinks = [
   {
     name: "GitHub",
     icon: Github,
-    href: "https://github.com",
+    href: "https://github.com/shohruzisroilov",
     color: "hover:text-foreground",
   },
   {
     name: "YouTube",
     icon: Youtube,
-    href: "https://youtube.com",
+    href: "https://www.youtube.com/@shokhruzisroilov",
     color: "hover:text-red-500",
   },
   {
     name: "LinkedIn",
     icon: Linkedin,
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/shohruzisroilov/",
     color: "hover:text-blue-600",
   },
   {
     name: "Telegram",
     icon: Send,
-    href: "https://t.me/shohruzdev",
+    href: "https://t.me/ShohruzIsroilov",
     color: "hover:text-sky-500",
   },
   {
     name: "Email",
     icon: Mail,
-    href: "mailto:hello@shohruz.dev",
+    href: "mailto:devshohruz@gmail.com",
     color: "hover:text-accent",
   },
 ];

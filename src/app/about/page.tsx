@@ -52,28 +52,38 @@ const skills = [
 const timeline = [
   {
     type: "work",
-    title: "Senior Software Engineer",
-    organization: "Tech Innovators",
-    period: "2022 - Present",
+    title: "Frontend Developer (React/Next.js)",
+    organization: "IT Investments Center · Full-time",
+    period: "Jul 2025 - Present",
     description:
-      "Leading the development of high-traffic web applications using Next.js and Node.js.",
-    logo: "/logos/tuit.png",
+      "Tashkent, Uzbekistan · On-site. Building frontend components for websites, web applications, LMS, Streaming, and Admin Dashboard systems from scratch, as well as improving existing systems. Completed 5+ projects and actively contributed to refining and handing them over to users.",
+    logo: "",
   },
   {
     type: "work",
-    title: "Software Engineer",
-    organization: "Digital Solutions",
-    period: "2020 - 2022",
+    title: "Fullstack Developer (React/Node.js)",
+    organization: "Freelance · Self-Employed · Part-time",
+    period: "May 2024 - Jun 2025",
     description:
-      "Built and maintained various client projects focusing on performance and scalability.",
+      "Tashkent, Uzbekistan · Remote. Developed responsive, user-friendly frontend features with React, Next.js, TypeScript, and Tailwind CSS. Integrated REST APIs, optimized performance, communicated directly with clients, and delivered small to medium-scale projects independently.",
     logo: "",
   },
   {
     type: "education",
-    title: "B.S. in Computer Science",
-    organization: "Tashkent University of IT",
-    period: "2016 - 2020",
-    description: "Specialized in software engineering and database management.",
+    title: "B.Sc. in Software Engineering",
+    organization: "Tashkent University of Information Technologies (TUIT)",
+    period: "Sep 2021 - Jun 2025",
+    description:
+      "Grade: GPA 4.4. Focused on web development and improving English proficiency. Active in programming hackathons and team projects.",
+    logo: "",
+  },
+  {
+    type: "education",
+    title: "Front-End Web Development",
+    organization: "Open Web Academy",
+    period: "Sep 2022 - May 2023",
+    description:
+      "Certificate of Completion (75/100). Gained foundational knowledge of HTML, CSS, JavaScript, and React, while solving Codewars algorithmic problems.",
     logo: "",
   },
 ];
@@ -86,30 +96,33 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24 items-center">
           <div className="md:col-span-4">
             <div className="relative aspect-square rounded-2xl overflow-hidden border border-border bg-surface-soft">
-              <div className="absolute inset-0 flex items-center justify-center text-foreground/10 font-bold text-2xl uppercase">
-                Photo
-              </div>
-              {/* <Image src="/me.jpg" alt="Shohruz" fill className="object-cover" /> */}
+              <Image
+                src="/images/shohruz.jpg"
+                alt="Shohruz Isroilov"
+                fill
+                className="object-cover"
+              />
             </div>
           </div>
           <div className="md:col-span-8">
             <h1 className="text-4xl font-bold mb-6">About Me</h1>
             <p className="text-xl font-medium text-foreground mb-6">
-              I&apos;m a full-stack developer who loves building products that
-              make a difference.
+              Frontend Developer with 2+ years of experience building scalable
+              and user-friendly web applications.
             </p>
             <div className="space-y-4 text-foreground/60 leading-relaxed max-w-2xl">
               <p>
-                My journey in tech started over 6 years ago when I first
-                discovered the power of the web. Since then, I&apos;ve worked
-                with startups and established companies to bring their visions
-                to life.
+                My core stack includes React.js, along with hands-on experience
+                in Node.js, Express.js, and MongoDB. I&apos;ve worked on a
+                variety of projects such as dashboards, LMS platforms, streaming
+                systems, and task management tools, focusing on performance,
+                clean UI, and real-world usability.
               </p>
               <p>
-                I believe in writing clean, maintainable code and putting the
-                user experience first. When I&apos;m not coding, you&apos;ll
-                find me reading about new technologies, contributing to
-                open-source, or exploring the outdoors.
+                Recently, I&apos;ve been actively working with AI models and
+                integrating intelligent features into applications. I am always
+                open to new opportunities, collaborations, and challenging
+                projects.
               </p>
             </div>
 
@@ -173,10 +186,11 @@ export default function AboutPage() {
                 {/* Content */}
                 <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-border bg-surface-soft/50 group-hover:bg-surface-soft transition-colors shadow-sm">
                   {/* Logo Placeholder */}
-                  <div className="mb-4 h-10 w-10 relative">
-                    {/* Logotipni shu yerga qo'shishingiz mumkin */}
-                    <Image src={item.logo} alt={item.organization} fill className="object-contain" />
-                  </div>
+                  {item.logo && (
+                    <div className="mb-4 h-10 w-10 relative">
+                      <Image src={item.logo} alt={item.organization} fill className="object-contain" />
+                    </div>
+                  )}
                   <div className="flex items-center justify-between space-x-2 mb-1">
                     <div className="font-bold text-foreground">
                       {item.title}

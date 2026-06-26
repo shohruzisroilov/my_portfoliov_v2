@@ -17,32 +17,32 @@ const geist = localFont({
   variable: "--font-geist",
 });
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Shohruz Dev | Software Engineer",
-    template: "%s | Shohruz Dev",
+    default: "Shohruz Isroilov | Frontend Developer",
+    template: "%s | Shohruz Isroilov",
   },
   description:
-    "Shohruz — Software Engineer specializing in Next.js, TypeScript, and modern web applications. Explore my projects, blog, and more.",
-  keywords: ["Shohruz", "Software Engineer", "Next.js", "TypeScript", "React", "Web Development", "Portfolio"],
+    "Shohruz Isroilov — Frontend Developer specializing in React.js, Next.js, and TypeScript, building scalable and user-friendly web applications. Explore my projects, blog, and more.",
+  keywords: ["Shohruz Isroilov", "Frontend Developer", "React.js", "Next.js", "TypeScript", "Web Development", "Portfolio"],
   authors: [{ name: "Shohruz", url: BASE_URL }],
   creator: "Shohruz",
   openGraph: {
-    title: "Shohruz Dev | Software Engineer",
+    title: "Shohruz Isroilov | Frontend Developer",
     description:
-      "Software Engineer specializing in Next.js, TypeScript, and modern web applications.",
+      "Frontend Developer specializing in React.js, Next.js, and TypeScript — building scalable, user-friendly web applications.",
     url: BASE_URL,
-    siteName: "Shohruz Dev",
+    siteName: "Shohruz Isroilov",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shohruz Dev | Software Engineer",
-    description: "Software Engineer specializing in Next.js, TypeScript, and modern web applications.",
+    title: "Shohruz Isroilov | Frontend Developer",
+    description: "Frontend Developer specializing in React.js, Next.js, and TypeScript — building scalable, user-friendly web applications.",
     creator: "@shohruzdev",
   },
   robots: {

@@ -58,7 +58,7 @@ const components = {
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://shohruz.dev";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -88,7 +88,7 @@ export async function generateMetadata({
         title: post.title,
         description: post.excerpt,
         url,
-        siteName: "Shohruz Dev",
+        siteName: "Shohruz Isroilov",
         type: "article",
         publishedTime,
         authors: ["Shohruz"],
