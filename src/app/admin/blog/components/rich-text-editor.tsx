@@ -1,10 +1,27 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { message } from "antd";
+import { marked } from "marked";
 import type ReactQuill from "react-quill-new";
 import "./rich-text-editor.css";
+
+marked.setOptions({ gfm: true, breaks: false });
+
+// Heuristic: does this plain text look like Markdown (pasted from elsewhere)?
+function looksLikeMarkdown(t: string): boolean {
+  return (
+    /(^|\n)\s{0,3}#{1,6}\s/.test(t) || // headings
+    /(^|\n)\s{0,3}[-*+]\s+/.test(t) || // bullet list
+    /(^|\n)\s{0,3}\d+\.\s+/.test(t) || // ordered list
+    /(^|\n)\s{0,3}>\s+/.test(t) || // blockquote
+    /\*\*[^*\n]+\*\*/.test(t) || // bold
+    /`[^`\n]+`/.test(t) || // inline code
+    /```/.test(t) || // code fence
+    /\[[^\]\n]+\]\([^)\n]+\)/.test(t) // link
+  );
+}
 
 const Quill = dynamic(() => import("./quill-wrapper"), {
   ssr: false,
@@ -31,6 +48,58 @@ async function uploadImage(file: File): Promise<string> {
 export function RichTextEditor({ value, onChange, height = 520 }: Props) {
   const quillRef = useRef<ReactQuill>(null);
   const [uploading, setUploading] = useState(false);
+
+  // When pasting plain-text Markdown (copied from another source), Quill would
+  // keep the raw `#`, `**`, etc. as literal text. Intercept such pastes and
+  // convert Markdown -> HTML so it gets proper formatting. Rich HTML pastes
+  // (from web pages / editors) are left to Quill's own clipboard handling.
+  useEffect(() => {
+    let raf = 0;
+    let detach: (() => void) | undefined;
+
+    const onPaste = (e: ClipboardEvent) => {
+      const editor = quillRef.current?.getEditor();
+      const cd = e.clipboardData;
+      if (!editor || !cd) return;
+
+      const html = cd.getData("text/html");
+      const text = cd.getData("text/plain");
+
+      // Real rich HTML present -> let Quill handle it normally.
+      if (
+        html &&
+        /<(h[1-6]|strong|b|em|i|ul|ol|li|a|blockquote|pre|code|img|table)\b/i.test(html)
+      ) {
+        return;
+      }
+      if (!text || !looksLikeMarkdown(text)) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      const converted = marked.parse(text) as string;
+      const range = editor.getSelection(true);
+      const index = range ? range.index : editor.getLength();
+      editor.clipboard.dangerouslyPasteHTML(index, converted, "user");
+    };
+
+    const tryAttach = () => {
+      const editor = quillRef.current?.getEditor();
+      if (!editor) {
+        raf = requestAnimationFrame(tryAttach);
+        return;
+      }
+      const root = editor.root;
+      // Capture phase so we run before Quill's own bubble-phase paste handler.
+      root.addEventListener("paste", onPaste, true);
+      detach = () => root.removeEventListener("paste", onPaste, true);
+    };
+    tryAttach();
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      detach?.();
+    };
+  }, []);
 
   const insertImageFromFile = async (file: File) => {
     const editor = quillRef.current?.getEditor();
