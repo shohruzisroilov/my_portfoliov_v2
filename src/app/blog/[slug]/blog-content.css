@@ -2,6 +2,13 @@
   color: rgba(var(--foreground-rgb, 26, 26, 24), 0.8);
   font-size: 1.0625rem;
   line-height: 1.75;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.blog-content * {
+  max-width: 100%;
 }
 
 .blog-content h1 {

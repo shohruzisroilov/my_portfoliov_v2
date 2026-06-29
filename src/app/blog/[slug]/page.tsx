@@ -6,7 +6,10 @@ import { ArrowLeft, Clock, Calendar, ArrowRight, Grid } from "lucide-react";
 import { PostProgress } from "@/components/ui/post-progress";
 import { CopyEmail } from "@/components/ui/copy-email";
 import type { Metadata } from "next";
+import { marked } from "marked";
 import "./blog-content.css";
+
+marked.setOptions({ gfm: true, breaks: false });
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
 
@@ -133,10 +136,11 @@ export default async function BlogPostPage({
               </div>
             </header>
 
-            {/* Content */}
+            {/* Content — old posts are markdown, new posts are Quill HTML;
+                marked renders markdown and passes raw HTML through unchanged. */}
             <div
               className="blog-content max-w-none"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={{ __html: marked.parse(post.content) as string }}
             />
 
             {/* Footer Navigation */}
