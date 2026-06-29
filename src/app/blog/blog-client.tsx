@@ -12,8 +12,6 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
   const posts = initialPosts;
   const [searchQuery, setSearchQuery] = useState("");
   const [activeLanguage, setActiveLanguage] = useState<"EN" | "UZ" | "RU">("UZ");
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [showMoreTags, setShowMoreTags] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   // Persistence
@@ -31,23 +29,12 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
     }
   }, [activeLanguage, mounted]);
 
-  const availableTags = Array.from(
-    new Set(
-      posts.filter((p) => p.language === activeLanguage).flatMap((p) => p.tags),
-    ),
-  );
-
-  const displayedTags = showMoreTags
-    ? availableTags
-    : availableTags.slice(0, 10);
-
   const filteredPosts = posts.filter((post) => {
     const matchesSearch =
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesLanguage = post.language === activeLanguage;
-    const matchesTag = !selectedTag || post.tags.includes(selectedTag);
-    return matchesSearch && matchesLanguage && matchesTag;
+    return matchesSearch && matchesLanguage;
   });
 
   // Group posts by year
@@ -80,10 +67,7 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                   <Languages size={18} className="text-foreground/40" />
                   <div className="flex items-center bg-surface-soft border border-border p-1 rounded-xl">
                     <button
-                      onClick={() => {
-                        setActiveLanguage("UZ");
-                        setSelectedTag(null);
-                      }}
+                      onClick={() => setActiveLanguage("UZ")}
                       className={cn(
                         "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
                         activeLanguage === "UZ"
@@ -94,10 +78,7 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                       UZ
                     </button>
                     <button
-                      onClick={() => {
-                        setActiveLanguage("RU");
-                        setSelectedTag(null);
-                      }}
+                      onClick={() => setActiveLanguage("RU")}
                       className={cn(
                         "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
                         activeLanguage === "RU"
@@ -108,10 +89,7 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                       RU
                     </button>
                     <button
-                      onClick={() => {
-                        setActiveLanguage("EN");
-                        setSelectedTag(null);
-                      }}
+                      onClick={() => setActiveLanguage("EN")}
                       className={cn(
                         "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
                         activeLanguage === "EN"
@@ -130,7 +108,7 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
               </p>
             </div>
 
-            {/* Search and Filters */}
+            {/* Search */}
             <div className="flex flex-col gap-8 mb-20">
               <div className="relative max-w-md group">
                 <div className="absolute left-4 inset-y-0 flex items-center pointer-events-none text-foreground/20 group-focus-within:text-accent transition-colors">
@@ -143,45 +121,6 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-4 py-3 rounded-xl border border-border bg-surface-soft focus:outline-none focus:border-accent transition-colors"
                 />
-              </div>
-
-              <div className="flex flex-wrap gap-2 items-center">
-                <button
-                  onClick={() => setSelectedTag(null)}
-                  className={cn(
-                    "px-4 py-2 rounded-xl text-sm font-medium border transition-colors",
-                    !selectedTag
-                      ? "bg-accent text-accent-foreground border-accent"
-                      : "bg-surface-soft border-border hover:border-foreground/20",
-                  )}
-                >
-                  All
-                </button>
-                {displayedTags.map((tag) => (
-                  <motion.button
-                    key={tag}
-                    layout
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    onClick={() => setSelectedTag(tag)}
-                    className={cn(
-                      "px-4 py-2 rounded-xl text-sm font-medium border transition-colors",
-                      selectedTag === tag
-                        ? "bg-accent text-accent-foreground border-accent"
-                        : "bg-surface-soft border-border hover:border-foreground/20",
-                    )}
-                  >
-                    {tag}
-                  </motion.button>
-                ))}
-                {availableTags.length > 10 && (
-                  <button
-                    onClick={() => setShowMoreTags((v) => !v)}
-                    className="px-4 py-2 rounded-xl text-sm font-medium border border-dashed border-border text-foreground/60 hover:text-foreground hover:border-foreground/30 transition-colors"
-                  >
-                    {showMoreTags ? "− Show less" : `+ Show ${availableTags.length - 10} more`}
-                  </button>
-                )}
               </div>
             </div>
 

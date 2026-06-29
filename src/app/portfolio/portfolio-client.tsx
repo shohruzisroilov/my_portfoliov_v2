@@ -1,20 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Github, ExternalLink, Lock, ArrowRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { ParsedProject } from "@/types";
 
 export default function PortfolioClient({ initialProjects }: { initialProjects: ParsedProject[] }) {
-  const projects = initialProjects;
-  const categories = ["All", ...Array.from(new Set(projects.map(p => p.category)))];
-  const [activeCategory, setActiveCategory] = useState("All");
-
-  const filteredProjects = projects.filter((project) => 
-    activeCategory === "All" || project.category === activeCategory
-  );
+  const filteredProjects = initialProjects;
 
   return (
     <div className="py-24">
@@ -24,24 +16,6 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
           <p className="text-lg text-foreground/60 max-w-2xl leading-relaxed">
             A collection of my work. I build clean, easy-to-use, and fast applications.
           </p>
-        </div>
-
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-2 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={cn(
-                "px-5 py-2 rounded-full text-sm font-medium transition-all border",
-                activeCategory === category
-                  ? "bg-foreground text-background border-foreground"
-                  : "bg-surface-soft text-foreground/60 border-border hover:border-foreground/20 hover:text-foreground"
-              )}
-            >
-              {category}
-            </button>
-          ))}
         </div>
 
         {/* Projects Grid */}

@@ -49,24 +49,6 @@ model Project {
   updatedAt   DateTime @updatedAt
 }
 
-model Subscriber {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  createdAt DateTime @default(now())
-}
-
-model PageView {
-  id         String   @id @default(cuid())
-  path       String
-  sessionId  String?
-  userAgent  String?
-  referrer   String?
-  timestamp  DateTime @default(now())
-
-  @@index([sessionId, path])
-  @@index([timestamp])
-}
-
 model ContactMessage {
   id        String   @id @default(cuid())
   name      String

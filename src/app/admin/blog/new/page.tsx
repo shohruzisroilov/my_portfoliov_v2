@@ -243,14 +243,15 @@ export default function NewPostPage() {
                 </div>
                 <Form.Item name="tags" noStyle>
                   <Select
-                    mode="multiple"
-                    placeholder="Select tags"
+                    mode="tags"
+                    placeholder="Type a tag and press Enter"
                     style={{ width: "100%", borderRadius: 10 }}
                     options={BLOG_TAGS.map((t) => ({ label: t, value: t }))}
+                    tokenSeparators={[","]}
                   />
                 </Form.Item>
                 <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>
-                  Choose from the predefined list
+                  Type your own tags or pick from suggestions
                 </Text>
               </Card>
 

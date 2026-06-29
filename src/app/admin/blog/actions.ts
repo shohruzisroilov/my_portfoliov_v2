@@ -39,10 +39,6 @@ export async function createPost(formData: FormData): Promise<{ error: string } 
     tags: formData.get("tags") ?? "",
     published: formData.get("published") === "on",
   };
-  if (process.env.NODE_ENV !== "production") {
-    console.log("[createPost] raw:", JSON.stringify({ ...raw, content: raw.content ? `(${String(raw.content).length} chars)` : null }));
-  }
-
   let validated: z.infer<typeof PostSchema>;
   try {
     validated = PostSchema.parse(raw);

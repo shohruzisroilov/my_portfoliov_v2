@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import {
-  Form, Input, Button, Select, Switch, Card,
+  Form, Input, Button, AutoComplete, Switch, Card,
   Typography, message, Tag, Row, Col, Avatar, Divider,
 } from "antd";
 import {
@@ -115,11 +115,14 @@ export default function EditProjectClient({ params, project }: { params: { id: s
                   </Col>
                   <Col xs={24} sm={12}>
                     <Form.Item label={<span style={labelStyle}>Category</span>} name="category" rules={[{ required: true }]}>
-                      <Select
-                        placeholder="Select category"
+                      <AutoComplete
+                        placeholder="Type or pick a category"
                         size="large"
-                        style={{ width: "100%", borderRadius: 10 }}
-                        options={PROJECT_CATEGORIES.map((c) => ({ label: c, value: c }))}
+                        style={{ width: "100%" }}
+                        options={PROJECT_CATEGORIES.map((c) => ({ value: c }))}
+                        filterOption={(input, option) =>
+                          (option?.value as string).toLowerCase().includes(input.toLowerCase())
+                        }
                       />
                     </Form.Item>
                   </Col>

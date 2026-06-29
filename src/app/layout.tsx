@@ -5,7 +5,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
-import { PageTracker } from "@/components/analytics/page-tracker";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -77,7 +76,6 @@ export default function RootLayout({
           "min-h-screen font-sans"
         )}
       >
-        <PageTracker />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

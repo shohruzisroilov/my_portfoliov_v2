@@ -43,7 +43,6 @@ export interface ParsedProject extends Omit<Project, 'stack'> {
 
 export interface ChartData {
   name: string;
-  views: number;
   posts: number;
   projects: number;
 }
@@ -51,16 +50,6 @@ export interface ChartData {
 export interface Stats {
   totalPosts: number;
   totalProjects: number;
-  totalViews: number;
-  totalSubscribers: number;
-}
-
-export interface TopPage {
-  path: string;
-  label: string;
-  views: number;
-  uniqueVisitors: number;
-  percent: number;
 }
 
 export interface LatestMessage {
@@ -69,11 +58,5 @@ export interface LatestMessage {
   email: string;
   message: string;
   read: boolean;
-  createdAt: string;
-}
-
-export interface LatestSubscriber {
-  id: string;
-  email: string;
   createdAt: string;
 }
