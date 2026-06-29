@@ -12,11 +12,15 @@ import {
 import Link from "next/link";
 import { createPost } from "../actions";
 import { isRedirectError } from "next/dist/client/components/redirect";
-import { MarkdownEditor } from "../components/markdown-editor";
+import { RichTextEditor } from "../components/rich-text-editor";
 import { BLOG_TAGS } from "@/lib/constants";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
+
+function isEmptyHtml(html: string) {
+  return html.replace(/<(p|br)[^>]*>/gi, "").replace(/<\/p>/gi, "").replace(/&nbsp;/gi, "").trim() === "";
+}
 
 function slugify(text: string) {
   const slug = text
@@ -39,7 +43,7 @@ export default function NewPostPage() {
   const slugEdited = useRef(false);
 
   const onFinish = async (values: Record<string, string | boolean>) => {
-    if (!content.trim()) {
+    if (isEmptyHtml(content)) {
       message.error("Enter content");
       return;
     }
@@ -181,9 +185,9 @@ export default function NewPostPage() {
               <Divider style={{ margin: "8px 0 24px" }} />
 
               <div>
-                <div style={{ ...labelStyle, fontSize: 14, marginBottom: 8 }}>Content (Markdown)</div>
-                <MarkdownEditor value={content} onChange={setContent} height={520} />
-                {!content.trim() && (
+                <div style={{ ...labelStyle, fontSize: 14, marginBottom: 8 }}>Content</div>
+                <RichTextEditor value={content} onChange={setContent} height={520} />
+                {isEmptyHtml(content) && (
                   <div style={{ color: "#ff4d4f", fontSize: 12, marginTop: 4 }}>Enter content</div>
                 )}
               </div>

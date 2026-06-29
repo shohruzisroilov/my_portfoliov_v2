@@ -1,0 +1,23 @@
+.rte-wrapper .ql-toolbar {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-color: #d9d9d9;
+  background: #fafafa;
+}
+
+.rte-wrapper .ql-container {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  border-color: #d9d9d9;
+  font-size: 15px;
+}
+
+.rte-wrapper .ql-editor {
+  min-height: var(--rte-height, 520px);
+  line-height: 1.7;
+}
+
+.rte-wrapper .ql-editor img {
+  max-width: 100%;
+  border-radius: 8px;
+}

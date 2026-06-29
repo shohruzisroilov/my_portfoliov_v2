@@ -4,13 +4,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { format } from "date-fns";
-import { Search, Languages } from "lucide-react";
+import { Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ParsedPost } from "@/types";
 
 export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[] }) {
   const posts = initialPosts;
-  const [searchQuery, setSearchQuery] = useState("");
   const [activeLanguage, setActiveLanguage] = useState<"EN" | "UZ" | "RU">("UZ");
   const [mounted, setMounted] = useState(false);
 
@@ -29,13 +28,7 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
     }
   }, [activeLanguage, mounted]);
 
-  const filteredPosts = posts.filter((post) => {
-    const matchesSearch =
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesLanguage = post.language === activeLanguage;
-    return matchesSearch && matchesLanguage;
-  });
+  const filteredPosts = posts.filter((post) => post.language === activeLanguage);
 
   // Group posts by year
   const groupedPosts = filteredPosts
@@ -106,22 +99,6 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                 I write about what I learn throughout my life and share my
                 personal thoughts.
               </p>
-            </div>
-
-            {/* Search */}
-            <div className="flex flex-col gap-8 mb-20">
-              <div className="relative max-w-md group">
-                <div className="absolute left-4 inset-y-0 flex items-center pointer-events-none text-foreground/20 group-focus-within:text-accent transition-colors">
-                  <Search size={18} strokeWidth={2.5} />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search posts..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-border bg-surface-soft focus:outline-none focus:border-accent transition-colors"
-                />
-              </div>
             </div>
 
             {/* Posts List with Sticky Sidebar Timeline */}

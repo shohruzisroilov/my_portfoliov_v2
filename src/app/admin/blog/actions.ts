@@ -22,7 +22,8 @@ const PostSchema = z.object({
 });
 
 function calcReadTime(content: string): string {
-  const words = content.trim().split(/\s+/).length;
+  const text = content.replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/gi, " ");
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / 200));
   return `${minutes} min read`;
 }

@@ -9,10 +9,14 @@ import {
   ArrowLeftOutlined, SaveOutlined, EyeOutlined,
   FileTextOutlined, TagsOutlined, LinkOutlined,
 } from "@ant-design/icons";
-import { MarkdownEditor } from "../components/markdown-editor";
+import { RichTextEditor } from "../components/rich-text-editor";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
+
+function isEmptyHtml(html: string) {
+  return html.replace(/<(p|br)[^>]*>/gi, "").replace(/<\/p>/gi, "").replace(/&nbsp;/gi, "").trim() === "";
+}
 
 function slugify(text: string) {
   const slug = text
@@ -42,7 +46,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
   const [content, setContent] = useState(post.content);
 
   const onFinish = async (values: Record<string, string | boolean>) => {
-    if (!content.trim()) {
+    if (isEmptyHtml(content)) {
       message.error("Enter content");
       return;
     }
@@ -154,8 +158,8 @@ export default function EditPostPage({ params, post }: { params: { id: string };
               </Form.Item>
 
               <div>
-                <div style={{ ...labelStyle, fontSize: 14, marginBottom: 8 }}>Content (Markdown)</div>
-                <MarkdownEditor value={content} onChange={setContent} height={520} />
+                <div style={{ ...labelStyle, fontSize: 14, marginBottom: 8 }}>Content</div>
+                <RichTextEditor value={content} onChange={setContent} height={520} />
               </div>
             </Card>
           </Col>

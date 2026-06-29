@@ -1,4 +1,3 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { getPostBySlug, getPosts } from "@/lib/actions/posts";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
@@ -7,56 +6,7 @@ import { ArrowLeft, Clock, Calendar, ArrowRight, Grid } from "lucide-react";
 import { PostProgress } from "@/components/ui/post-progress";
 import { CopyEmail } from "@/components/ui/copy-email";
 import type { Metadata } from "next";
-
-// Custom components for MDX
-/* eslint-disable @typescript-eslint/no-explicit-any */
-const components = {
-  h1: (props: any) => (
-    <h1 className="text-3xl font-bold mt-12 mb-6" {...props} />
-  ),
-  h2: (props: any) => (
-    <h2
-      className="text-2xl font-bold mt-10 mb-4 border-b border-border pb-2"
-      {...props}
-    />
-  ),
-  h3: (props: any) => <h3 className="text-xl font-bold mt-8 mb-3" {...props} />,
-  p: (props: any) => (
-    <p className="text-foreground/80 leading-relaxed mb-6" {...props} />
-  ),
-  ul: (props: any) => (
-    <ul
-      className="list-disc list-inside mb-6 space-y-2 text-foreground/80"
-      {...props}
-    />
-  ),
-  ol: (props: any) => (
-    <ol
-      className="list-decimal list-inside mb-6 space-y-2 text-foreground/80"
-      {...props}
-    />
-  ),
-  li: (props: any) => <li className="ml-4" {...props} />,
-  code: (props: any) => (
-    <code
-      className="bg-surface-soft px-1.5 py-0.5 rounded text-sm font-mono text-accent"
-      {...props}
-    />
-  ),
-  pre: (props: any) => (
-    <pre
-      className="bg-surface-soft p-4 rounded-xl border border-border overflow-x-auto mb-6 text-sm"
-      {...props}
-    />
-  ),
-  blockquote: (props: any) => (
-    <blockquote
-      className="border-l-4 border-accent bg-surface-soft p-6 italic rounded-r-xl mb-6"
-      {...props}
-    />
-  ),
-};
-/* eslint-enable @typescript-eslint/no-explicit-any */
+import "./blog-content.css";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
 
@@ -184,9 +134,10 @@ export default async function BlogPostPage({
             </header>
 
             {/* Content */}
-            <div className="prose prose-neutral dark:prose-invert max-w-none">
-              <MDXRemote source={post.content} components={components} />
-            </div>
+            <div
+              className="blog-content max-w-none"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
 
             {/* Footer Navigation */}
             <footer className="mt-20 pt-12 border-t border-border">
