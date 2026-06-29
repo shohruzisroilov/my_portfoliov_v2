@@ -125,7 +125,8 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                 </div>
               </div>
               <p className="text-lg text-foreground/60 leading-relaxed max-w-2xl">
-                Thoughts on software engineering, design, and my journey in tech.
+                I write about what I learn throughout my life and share my
+                personal thoughts.
               </p>
             </div>
 

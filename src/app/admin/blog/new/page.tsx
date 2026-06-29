@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import {
   Form, Input, Button, Select, Switch, Card,
-  Typography, message, Tag, Divider, Row, Col, Badge,
+  Typography, message, Divider, Row, Col, Badge,
 } from "antd";
 import {
   ArrowLeftOutlined, SaveOutlined, EyeOutlined,
@@ -13,6 +13,7 @@ import Link from "next/link";
 import { createPost } from "../actions";
 import { isRedirectError } from "next/dist/client/components/redirect";
 import { MarkdownEditor } from "../components/markdown-editor";
+import { BLOG_TAGS } from "@/lib/constants";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -34,7 +35,6 @@ export default function NewPostPage() {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const [published, setPublished] = useState(false);
-  const [previewTags, setPreviewTags] = useState<string[]>([]);
   const [content, setContent] = useState("");
   const slugEdited = useRef(false);
 
@@ -65,10 +65,6 @@ export default function NewPostPage() {
       setLoading(false);
       message.error(error instanceof Error ? error.message : "An error occurred");
     }
-  };
-
-  const handleTagsChange = (val: string) => {
-    setPreviewTags(val.split(",").map((t) => t.trim()).filter(Boolean));
   };
 
   const labelStyle = { fontWeight: 600, color: "#111" };
@@ -246,22 +242,16 @@ export default function NewPostPage() {
                   <Text strong style={{ fontSize: 14 }}>Tags</Text>
                 </div>
                 <Form.Item name="tags" noStyle>
-                  <Input
-                    placeholder="React, Next.js, Design"
-                    style={{ borderRadius: 10 }}
-                    onChange={(e) => handleTagsChange(e.target.value)}
+                  <Select
+                    mode="multiple"
+                    placeholder="Select tags"
+                    style={{ width: "100%", borderRadius: 10 }}
+                    options={BLOG_TAGS.map((t) => ({ label: t, value: t }))}
                   />
                 </Form.Item>
                 <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>
-                  Separate with commas
+                  Choose from the predefined list
                 </Text>
-                {previewTags.length > 0 && (
-                  <div style={{ marginTop: 12, display: "flex", flexWrap: "wrap", gap: 6 }}>
-                    {previewTags.map((tag) => (
-                      <Tag key={tag} color="blue" style={{ borderRadius: 6 }}>{tag}</Tag>
-                    ))}
-                  </div>
-                )}
               </Card>
 
 

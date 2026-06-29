@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-foreground/10 font-geist font-black text-6xl uppercase select-none text-center px-8">
+                <div className="absolute inset-0 flex items-center justify-center text-foreground/10 font-geist font-black text-3xl sm:text-5xl md:text-6xl uppercase select-none text-center break-words px-6 md:px-8">
                   {project.title}
                 </div>
               )}

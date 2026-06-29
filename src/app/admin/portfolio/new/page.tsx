@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import {
-  Form, Input, Button, Switch, Card,
+  Form, Input, Button, Select, Switch, Card,
   Typography, message, Tag, Row, Col, Avatar, Divider,
 } from "antd";
 import {
@@ -13,6 +13,7 @@ import Link from "next/link";
 import { createProject } from "../actions";
 import { isRedirectError } from "next/dist/client/components/redirect";
 import { ThumbnailInput } from "../components/thumbnail-input";
+import { PROJECT_CATEGORIES } from "@/lib/constants";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -138,9 +139,14 @@ export default function NewProjectPage() {
                     <Form.Item
                       label={<span style={labelStyle}>Category</span>}
                       name="category"
-                      rules={[{ required: true, message: "Enter category" }]}
+                      rules={[{ required: true, message: "Select category" }]}
                     >
-                      <Input placeholder="Web App" size="large" style={{ borderRadius: 10 }} />
+                      <Select
+                        placeholder="Select category"
+                        size="large"
+                        style={{ width: "100%", borderRadius: 10 }}
+                        options={PROJECT_CATEGORIES.map((c) => ({ label: c, value: c }))}
+                      />
                     </Form.Item>
                   </Col>
                 </Row>

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import {
   Form, Input, Button, Select, Switch, Card,
-  Typography, message, Tag, Row, Col, Badge,
+  Typography, message, Row, Col, Badge,
 } from "antd";
 import {
   ArrowLeftOutlined, SaveOutlined, EyeOutlined,
@@ -31,20 +31,13 @@ import { updatePost } from "../actions";
 import { isRedirectError } from "next/dist/client/components/redirect";
 import { Post } from "@/types";
 import { parseJsonArray } from "@/lib/db-utils";
+import { BLOG_TAGS } from "@/lib/constants";
 
-const TAG_COLORS = ["blue","geekblue","purple","magenta","red","volcano","orange","gold","lime","green","cyan"];
-function tagColor(tag: string) {
-  let h = 0;
-  for (let i = 0; i < tag.length; i++) h = tag.charCodeAt(i) + ((h << 5) - h);
-  return TAG_COLORS[Math.abs(h) % TAG_COLORS.length];
-}
 
 export default function EditPostPage({ params, post }: { params: { id: string }; post: Post }) {
-  const tagsDisplay = parseJsonArray(post.tags).join(", ");
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const [published, setPublished] = useState(post.published);
-  const [previewTags, setPreviewTags] = useState<string[]>(parseJsonArray(post.tags));
   const [currentTitle, setCurrentTitle] = useState(post.title);
   const [content, setContent] = useState(post.content);
 
@@ -102,7 +95,7 @@ export default function EditPostPage({ params, post }: { params: { id: string };
         form={form}
         layout="vertical"
         onFinish={onFinish}
-        initialValues={{ ...post, tags: tagsDisplay }}
+        initialValues={{ ...post, tags: parseJsonArray(post.tags) }}
         requiredMark={false}
       >
         <Row gutter={24}>
@@ -205,17 +198,14 @@ export default function EditPostPage({ params, post }: { params: { id: string };
                   <Text strong style={{ fontSize: 14 }}>Tags</Text>
                 </div>
                 <Form.Item name="tags" noStyle>
-                  <Input
-                    style={{ borderRadius: 10 }}
-                    onChange={(e) => setPreviewTags(e.target.value.split(",").map((t) => t.trim()).filter(Boolean))}
+                  <Select
+                    mode="multiple"
+                    placeholder="Select tags"
+                    style={{ width: "100%", borderRadius: 10 }}
+                    options={BLOG_TAGS.map((t) => ({ label: t, value: t }))}
                   />
                 </Form.Item>
-                <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>Separate with commas</Text>
-                {previewTags.length > 0 && (
-                  <div style={{ marginTop: 12, display: "flex", flexWrap: "wrap", gap: 6 }}>
-                    {previewTags.map((tag) => <Tag key={tag} color={tagColor(tag)} style={{ borderRadius: 6 }}>{tag}</Tag>)}
-                  </div>
-                )}
+                <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>Choose from the predefined list</Text>
               </Card>
 
 

@@ -81,8 +81,8 @@ export default function ContactPage() {
         <div className="mb-16">
           <h1 className="text-4xl font-bold mb-6">Get in Touch</h1>
           <p className="text-lg text-foreground/60 leading-relaxed max-w-xl">
-            Have a project in mind or just want to say hi? Feel free to reach
-            out using the form below or via social media.
+            Whether you have a project, an idea, or simply want to connect,
+            I&apos;d be happy to hear from you.
           </p>
         </div>
 

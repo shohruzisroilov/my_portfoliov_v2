@@ -14,7 +14,8 @@ export function LatestPosts({ posts }: { posts: ParsedPost[] }) {
           <div>
             <h2 className="text-3xl font-bold mb-4">Latest from Blog</h2>
             <p className="text-foreground/60 max-w-md">
-              Writing about code, design, and everything in between.
+              Notes from my learning journey — programming, AI, books, startups,
+              productivity, and life lessons.
             </p>
           </div>
           <Link
@@ -27,7 +28,7 @@ export function LatestPosts({ posts }: { posts: ParsedPost[] }) {
 
         <div className="space-y-8">
           {posts
-            .slice(0, 10)
+            .slice(0, 4)
             .map((post, index) => (
             <motion.article
               key={post.slug}

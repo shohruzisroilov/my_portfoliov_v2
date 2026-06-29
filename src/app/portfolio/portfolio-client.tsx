@@ -22,7 +22,7 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
         <div className="mb-16">
           <h1 className="text-4xl font-bold mb-6">Portfolio</h1>
           <p className="text-lg text-foreground/60 max-w-2xl leading-relaxed">
-            A collection of my work across various domains. I focus on creating clean, intuitive, and high-performance applications.
+            A collection of my work. I build clean, easy-to-use, and fast applications.
           </p>
         </div>
 

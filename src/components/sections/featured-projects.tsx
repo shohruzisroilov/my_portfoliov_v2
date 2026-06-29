@@ -15,8 +15,8 @@ export function FeaturedProjects({ projects }: { projects: ParsedProject[] }) {
           <div>
             <h2 className="text-3xl font-bold mb-4">Featured Work</h2>
             <p className="text-foreground/60 max-w-md">
-              A selection of projects I&apos;ve built recently, ranging from
-              dashboards to full platforms.
+              A selection of projects I&apos;ve built to solve real problems and
+              improve my skills.
             </p>
           </div>
           <Link

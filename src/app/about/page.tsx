@@ -6,46 +6,26 @@ import Image from "next/image";
 const skills = [
   {
     name: "Frontend",
-    items: ["JavaScript", "TypeScript", "React.js", "Next.js", "Framer Motion", "Lodash"],
-  },
-  {
-    name: "State & API",
-    items: ["Redux", "Zustand", "React Query", "REST API", "GraphQL"],
-  },
-  {
-    name: "UI & Styling",
-    items: ["Tailwind CSS", "Material UI", "Ant Design", "Shadcn UI", "dnd-kit"],
+    items: [
+      "JavaScript",
+      "TypeScript",
+      "React.js",
+      "Next.js",
+      "Redux",
+      "Tailwind CSS",
+    ],
   },
   {
     name: "Backend & Data",
-    items: ["Node.js", "Express.js", "MongoDB", "Postman", "Swagger"],
+    items: ["Node.js", "Express.js", "MongoDB", "REST API"],
   },
   {
-    name: "Tools & DevOps",
-    items: ["Git", "GitHub", "GitLab", "Docker", "CI/CD", "Figma"],
+    name: "Tools",
+    items: ["Git", "GitHub", "Docker", "Figma"],
   },
   {
-    name: "AI & Prompting",
-    items: [
-      "Prompt Engineering",
-      "System & User Prompts",
-      "Few-shot & CoT",
-      "Structured Outputs",
-    ],
-  },
-  {
-    name: "AI Dev Tools",
-    items: ["Cursor", "v0.dev", "GitHub Copilot", "AI-Assisted Coding"],
-  },
-  {
-    name: "Soft Skills",
-    items: [
-      "Team Collaboration",
-      "Problem Solving",
-      "Code Review",
-      "Time Management",
-      "Responsibility",
-    ],
+    name: "AI Tools",
+    items: ["Prompt Engineering", "AI Automation", "Cursor", "Claude", "ChatGPT"],
   },
 ];
 
@@ -54,36 +34,40 @@ const timeline = [
     type: "work",
     title: "Frontend Developer (React/Next.js)",
     organization: "IT Investments Center · Full-time",
-    period: "Jul 2025 - Present",
+    location: "Tashkent, Uzbekistan · On-site",
+    period: "Jul 2025 - Jul 2026",
     description:
-      "Tashkent, Uzbekistan · On-site. Building frontend components for websites, web applications, LMS, Streaming, and Admin Dashboard systems from scratch, as well as improving existing systems. Completed 5+ projects and actively contributed to refining and handing them over to users.",
+      "Building frontend for websites, web apps, LMS, streaming, and admin dashboard systems from scratch, and improving existing ones. Completed 5+ projects and delivered them to users.",
     logo: "",
   },
   {
     type: "work",
     title: "Fullstack Developer (React/Node.js)",
     organization: "Freelance · Self-Employed · Part-time",
+    location: "Tashkent, Uzbekistan · Remote",
     period: "May 2024 - Jun 2025",
     description:
-      "Tashkent, Uzbekistan · Remote. Developed responsive, user-friendly frontend features with React, Next.js, TypeScript, and Tailwind CSS. Integrated REST APIs, optimized performance, communicated directly with clients, and delivered small to medium-scale projects independently.",
+      "Built responsive, user-friendly interfaces with React, Next.js, TypeScript, and Tailwind CSS. Integrated REST APIs, improved performance, and delivered projects directly with clients.",
     logo: "",
   },
   {
     type: "education",
     title: "B.Sc. in Software Engineering",
     organization: "Tashkent University of Information Technologies (TUIT)",
+    location: "GPA 4.4",
     period: "Sep 2021 - Jun 2025",
     description:
-      "Grade: GPA 4.4. Focused on web development and improving English proficiency. Active in programming hackathons and team projects.",
+      "Focused on web development and English. Active in hackathons and team projects.",
     logo: "",
   },
   {
     type: "education",
     title: "Front-End Web Development",
     organization: "Open Web Academy",
+    location: "Certificate · 75/100",
     period: "Sep 2022 - May 2023",
     description:
-      "Certificate of Completion (75/100). Gained foundational knowledge of HTML, CSS, JavaScript, and React, while solving Codewars algorithmic problems.",
+      "Learned the basics of HTML, CSS, JavaScript, and React, and solved Codewars algorithm problems.",
     logo: "",
   },
 ];
@@ -107,22 +91,18 @@ export default function AboutPage() {
           <div className="md:col-span-8">
             <h1 className="text-4xl font-bold mb-6">About Me</h1>
             <p className="text-xl font-medium text-foreground mb-6">
-              Frontend Developer with 2+ years of experience building scalable
-              and user-friendly web applications.
+              I&apos;m Shohruz, a Frontend Developer who enjoys building useful
+              software and sharing everything I learn.
             </p>
             <div className="space-y-4 text-foreground/60 leading-relaxed max-w-2xl">
               <p>
-                My core stack includes React.js, along with hands-on experience
-                in Node.js, Express.js, and MongoDB. I&apos;ve worked on a
-                variety of projects such as dashboards, LMS platforms, streaming
-                systems, and task management tools, focusing on performance,
-                clean UI, and real-world usability.
+                This website is my digital notebook, where I write about
+                programming, AI, books, startups, productivity, and the lessons I
+                discover through experience.
               </p>
               <p>
-                Recently, I&apos;ve been actively working with AI models and
-                integrating intelligent features into applications. I am always
-                open to new opportunities, collaborations, and challenging
-                projects.
+                My goal isn&apos;t just to write code — it&apos;s to build
+                products that help people and to keep improving every day.
               </p>
             </div>
 
@@ -141,26 +121,25 @@ export default function AboutPage() {
         {/* Skills */}
         <div className="mb-24">
           <h2 className="text-2xl font-bold mb-12">Skills & Expertise</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="divide-y divide-border border-y border-border">
             {skills.map((skillGroup) => (
               <div
                 key={skillGroup.name}
-                className="p-6 border border-border rounded-2xl bg-surface-soft/50"
+                className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 md:gap-8 py-6"
               >
-                <h3 className="font-bold mb-4 uppercase tracking-widest text-xs text-foreground/40">
+                <h3 className="font-bold uppercase tracking-widest text-xs text-foreground/40 pt-1.5">
                   {skillGroup.name}
                 </h3>
-                <ul className="space-y-3">
+                <div className="flex flex-wrap gap-2">
                   {skillGroup.items.map((skill) => (
-                    <li
+                    <span
                       key={skill}
-                      className="flex items-center gap-2 text-sm font-medium"
+                      className="px-3 py-1.5 rounded-full border border-border bg-surface-soft/50 text-sm font-medium text-foreground/80"
                     >
-                      <div className="w-1 h-1 rounded-full bg-accent" />
                       {skill}
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                </div>
               </div>
             ))}
           </div>
@@ -199,9 +178,14 @@ export default function AboutPage() {
                       {item.period}
                     </time>
                   </div>
-                  <div className="text-sm font-medium text-foreground/80 mb-2">
+                  <div className="text-sm font-medium text-foreground/80 mb-1">
                     {item.organization}
                   </div>
+                  {item.location && (
+                    <div className="text-xs text-foreground/40 mb-3">
+                      {item.location}
+                    </div>
+                  )}
                   <div className="text-sm text-foreground/60 leading-relaxed">
                     {item.description}
                   </div>

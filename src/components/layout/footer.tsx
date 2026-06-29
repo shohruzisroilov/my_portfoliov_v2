@@ -6,7 +6,7 @@ export function Footer() {
       <div className="container-portfolio">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-sm text-foreground/60">
-            © 2026 shohruzdev.com
+            © 2026 shohruzisroilov.uz
           </div>
 
           <div className="flex items-center gap-6 text-sm font-medium">
