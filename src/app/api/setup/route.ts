@@ -3,6 +3,8 @@ import { hash } from "bcryptjs";
 import prisma from "@/lib/prisma";
 import { randomBytes } from "crypto";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
   try {
     const setupToken = process.env.SETUP_TOKEN;
