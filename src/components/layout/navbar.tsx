@@ -7,13 +7,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 
 const navItems = [
-  { path: "/", label: "Home" },
-  { path: "/portfolio", label: "Portfolio" },
   { path: "/blog", label: "Blog" },
-  { path: "/about", label: "About" },
-  { path: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -28,40 +25,45 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border">
         <nav className="container-portfolio flex items-center justify-between h-16">
-          <Link href="/" className="font-geist font-bold text-xl tracking-tight">
-            Shohruz<span className="text-accent">.</span>
+          <Link
+            href="/"
+            className="font-geist font-bold text-xl tracking-tight hover:opacity-80 transition-opacity"
+          >
+            Shohruz&apos;s <span className="text-accent">blog</span>
           </Link>
 
           <div className="flex items-center gap-4 md:gap-8">
             <ul className="hidden md:flex items-center gap-6">
-              {navItems.map((item) => (
-                <li key={item.path}>
-                  <Link
-                    href={item.path}
-                    className={cn(
-                      "text-sm font-medium transition-colors hover:text-accent",
-                      pathname === item.path
-                        ? "text-foreground"
-                        : "text-foreground/60"
-                    )}
-                  >
-                    {item.label}
-                    {pathname === item.path && (
-                      <motion.div
-                        layoutId="nav-underline"
-                        className="h-px bg-accent mt-0.5"
-                        initial={false}
-                      />
-                    )}
-                  </Link>
-                </li>
-              ))}
+              {navItems.map((item) => {
+                const isActive =
+                  pathname === item.path || pathname?.startsWith(`${item.path}/`);
+                return (
+                  <li key={item.path}>
+                    <Link
+                      href={item.path}
+                      className={cn(
+                        "text-sm font-medium transition-colors hover:text-accent",
+                        isActive ? "text-foreground" : "text-foreground/60"
+                      )}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <motion.div
+                          layoutId="nav-underline"
+                          className="h-px bg-accent mt-0.5"
+                          initial={false}
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-md hover:bg-surface-soft transition-colors border border-border"
+                className="p-2 rounded-md hover:bg-surface-soft transition-all active:scale-95 border border-border"
                 aria-label="Toggle theme"
               >
                 {mounted && (theme === "dark" ? <Sun size={18} /> : <Moon size={18} />)}
@@ -113,8 +115,20 @@ export function Navbar() {
                 </motion.div>
               ))}
               
-              <div className="mt-8 pt-8 border-t border-border w-full flex justify-center gap-8">
-                {/* Optional: Social links */}
+              <div className="mt-8 pt-8 border-t border-border w-full flex justify-center gap-6">
+                {SOCIALS.map((s) => (
+                  <Link
+                    key={s.key}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    onClick={() => setIsOpen(false)}
+                    className="text-foreground/60 hover:text-accent transition-colors"
+                  >
+                    <BrandIcon path={LOGO[s.key]} size={22} />
+                  </Link>
+                ))}
               </div>
             </div>
           </motion.div>

@@ -16,38 +16,41 @@ function Skeleton({ className }: { className?: string }) {
 
 function HomeSkeleton() {
   return (
-    <div className="py-24 container-portfolio space-y-24">
+    <div className="container-portfolio">
       {/* Hero */}
-      <div className="flex flex-col gap-6 max-w-2xl">
-        <Skeleton className="h-12 w-12 rounded-full" />
-        <Skeleton className="h-10 w-3/4" />
-        <Skeleton className="h-6 w-1/2" />
-        <div className="space-y-3">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-5/6" />
-          <Skeleton className="h-4 w-4/6" />
-        </div>
-        <div className="flex gap-3 pt-2">
-          <Skeleton className="h-10 w-28 rounded-xl" />
-          <Skeleton className="h-10 w-28 rounded-xl" />
+      <div className="py-16 md:py-20">
+        <div className="max-w-3xl">
+          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 mb-12">
+            <Skeleton className="h-[150px] w-[150px] rounded-full shrink-0" />
+            <div className="flex-1 w-full space-y-4">
+              <Skeleton className="h-10 w-3/4 mx-auto md:mx-0" />
+              <Skeleton className="h-7 w-1/2 mx-auto md:mx-0" />
+              <div className="flex gap-4 justify-center md:justify-start pt-1">
+                {[...Array(4)].map((_, i) => (
+                  <Skeleton key={i} className="h-6 w-6 rounded-md" />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="space-y-3 max-w-2xl">
+            <Skeleton className="h-5 w-full" />
+            <Skeleton className="h-5 w-4/5" />
+          </div>
+          <div className="flex gap-3 pt-8">
+            <Skeleton className="h-12 w-36 rounded-full" />
+            <Skeleton className="h-12 w-32 rounded-full" />
+          </div>
         </div>
       </div>
 
-      {/* Featured projects */}
-      <div className="space-y-8">
-        <Skeleton className="h-6 w-40" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="rounded-2xl border border-border p-6 space-y-4">
-              <Skeleton className="h-48 w-full rounded-xl" />
-              <Skeleton className="h-5 w-2/3" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-4/5" />
-              <div className="flex gap-2">
-                <Skeleton className="h-6 w-16 rounded-full" />
-                <Skeleton className="h-6 w-16 rounded-full" />
-                <Skeleton className="h-6 w-16 rounded-full" />
-              </div>
+      {/* Latest blog */}
+      <div className="border-t border-border py-16 md:py-20 space-y-8">
+        <Skeleton className="h-8 w-40" />
+        <div className="space-y-6">
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="space-y-2.5 border-t border-border pt-5">
+              <Skeleton className="h-3.5 w-28" />
+              <Skeleton className="h-6 w-2/3" />
             </div>
           ))}
         </div>
@@ -58,62 +61,34 @@ function HomeSkeleton() {
 
 function BlogSkeleton() {
   return (
-    <div className="py-24 container-portfolio">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-16">
-        <div className="space-y-16">
-          <div className="space-y-4">
-            <Skeleton className="h-10 w-24" />
-            <Skeleton className="h-5 w-2/3" />
-          </div>
-          <div className="space-y-12">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="space-y-4">
-                <div className="flex gap-3">
-                  <Skeleton className="h-4 w-24" />
-                  <Skeleton className="h-4 w-16" />
-                </div>
-                <Skeleton className="h-8 w-3/4" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-5/6" />
-                <div className="flex gap-2">
-                  <Skeleton className="h-4 w-12" />
-                  <Skeleton className="h-4 w-12" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="space-y-4">
-          <Skeleton className="h-48 rounded-3xl" />
-          <Skeleton className="h-32 rounded-3xl" />
+    <div>
+      {/* Page header */}
+      <div className="bg-surface-soft/40">
+        <div className="container-portfolio py-7 flex justify-center">
+          <Skeleton className="h-7 w-24" />
         </div>
       </div>
-    </div>
-  );
-}
 
-function PortfolioSkeleton() {
-  return (
-    <div className="py-24 container-portfolio space-y-12">
-      <div className="space-y-4">
-        <Skeleton className="h-10 w-36" />
-        <Skeleton className="h-5 w-1/2" />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {[...Array(6)].map((_, i) => (
-          <div key={i} className="rounded-2xl border border-border overflow-hidden">
-            <Skeleton className="h-48 w-full rounded-none" />
-            <div className="p-5 space-y-3">
-              <Skeleton className="h-5 w-2/3" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-4/5" />
-              <div className="flex gap-2 pt-1">
-                <Skeleton className="h-6 w-14 rounded-full" />
-                <Skeleton className="h-6 w-14 rounded-full" />
-              </div>
+      <div className="container-portfolio py-10 md:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10 lg:gap-16 items-start">
+          <div className="space-y-8">
+            {/* Year pill */}
+            <Skeleton className="h-8 w-16 rounded-full" />
+            {/* Month */}
+            <Skeleton className="h-7 w-32" />
+            {/* Rows */}
+            <div className="space-y-6">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="space-y-2.5 border-t border-border pt-5 first:border-t-0 first:pt-0">
+                  <Skeleton className="h-3.5 w-28" />
+                  <Skeleton className="h-6 w-3/4" />
+                </div>
+              ))}
             </div>
           </div>
-        ))}
+          {/* Sidebar */}
+          <Skeleton className="h-36 w-full rounded-2xl" />
+        </div>
       </div>
     </div>
   );
@@ -144,7 +119,7 @@ function DefaultSkeleton({ label }: { label: string }) {
 
 export function PageLoader({ label = "Loading", variant = "default" }: {
   label?: string;
-  variant?: "default" | "blog" | "portfolio" | "home";
+  variant?: "default" | "blog" | "home";
 }) {
   const [show, setShow] = useState(false);
 
@@ -156,7 +131,6 @@ export function PageLoader({ label = "Loading", variant = "default" }: {
   if (!show) return null;
 
   if (variant === "blog") return <BlogSkeleton />;
-  if (variant === "portfolio") return <PortfolioSkeleton />;
   if (variant === "home") return <HomeSkeleton />;
 
   return <DefaultSkeleton label={label} />;

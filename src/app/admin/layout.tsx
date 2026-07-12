@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ConfigProvider, Dropdown, Avatar, Badge, theme, Drawer } from "antd";
+import { ConfigProvider, Dropdown, theme, Drawer } from "antd";
 import {
-  LayoutDashboard, FileText, Briefcase, Mail,
+  FileText, Settings,
   LogOut, ChevronLeft, ChevronRight,
-  Bell, ExternalLink, Menu as MenuIcon, X, Settings,
+  ExternalLink, Menu as MenuIcon, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,12 +13,20 @@ import { signOut } from "next-auth/react";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { useIsMobile } from "@/lib/hooks/use-media-query";
 
+// Monochrome design tokens
+const C = {
+  bg: "#ffffff",
+  subtle: "#fafafa",
+  hover: "#f4f4f5",
+  border: "#ededed",
+  text: "#0a0a0a",
+  muted: "#6b7280",
+  faint: "#9ca3af",
+};
+
 const NAV = [
-  { href: "/admin",             icon: LayoutDashboard, label: "Dashboard",   badge: 0 },
-  { href: "/admin/blog",        icon: FileText,         label: "Blog Posts",  badge: 0 },
-  { href: "/admin/portfolio",   icon: Briefcase,        label: "Portfolio",   badge: 0 },
-  { href: "/admin/messages",    icon: Mail,             label: "Messages",    badge: 0 },
-  { href: "/admin/settings",    icon: Settings,         label: "Settings",    badge: 0 },
+  { href: "/admin/blog",     icon: FileText, label: "Blog Posts" },
+  { href: "/admin/settings", icon: Settings, label: "Settings" },
 ];
 
 interface SidebarProps {
@@ -34,146 +42,117 @@ function Sidebar({ collapsed, setCollapsed, mobile = false, onNavigate }: Sideba
 
   return (
     <aside style={{
-      width: mobile ? "100%" : (isCollapsed ? 72 : 240),
+      width: mobile ? "100%" : (isCollapsed ? 64 : 232),
       minHeight: mobile ? "100%" : "100vh",
-      background: "#0f172a",
+      background: C.bg,
+      borderRight: mobile ? "none" : `1px solid ${C.border}`,
       display: "flex",
       flexDirection: "column",
-      transition: "width 0.22s cubic-bezier(.4,0,.2,1)",
+      transition: "width 0.2s ease",
       flexShrink: 0,
       position: mobile ? "static" : "sticky",
       top: 0,
       overflow: "hidden",
     }}>
+      {/* Brand */}
       <div style={{
-        height: 64,
+        height: 60,
         display: "flex",
         alignItems: "center",
-        padding: "0 20px",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
-        gap: 12,
+        padding: isCollapsed ? "0 16px" : "0 20px",
+        gap: 10,
         overflow: "hidden",
       }}>
         <div style={{
-          width: 32, height: 32, flexShrink: 0,
-          background: "#fff",
-          borderRadius: 9,
+          width: 28, height: 28, flexShrink: 0,
+          background: C.text,
+          borderRadius: 7,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontWeight: 900, fontSize: 13, color: "#0f172a", letterSpacing: -0.5,
-        }}>SD</div>
+          fontWeight: 700, fontSize: 13, color: "#fff", letterSpacing: -0.5,
+        }}>S</div>
         {!isCollapsed && (
           <span style={{
-            color: "#fff", fontWeight: 700, fontSize: 15,
-            letterSpacing: -0.3, whiteSpace: "nowrap",
+            color: C.text, fontWeight: 600, fontSize: 14,
+            letterSpacing: -0.2, whiteSpace: "nowrap",
           }}>Shohruz Isroilov</span>
         )}
       </div>
 
-      <nav style={{ flex: 1, padding: "12px 8px", display: "flex", flexDirection: "column", gap: 2 }}>
-        {NAV.map(({ href, icon: Icon, label, badge }) => {
-          const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+      {/* Nav */}
+      <nav style={{ flex: 1, padding: "8px", display: "flex", flexDirection: "column", gap: 2 }}>
+        {NAV.map(({ href, icon: Icon, label }) => {
+          const active = pathname.startsWith(href);
           return (
             <Link key={href} href={href} style={{ textDecoration: "none" }} onClick={onNavigate}>
               <div style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 12,
-                padding: isCollapsed ? "10px 12px" : "10px 14px",
-                borderRadius: 10,
+                gap: 10,
+                padding: isCollapsed ? "9px 10px" : "9px 12px",
+                borderRadius: 8,
                 cursor: "pointer",
-                transition: "all 0.15s",
-                background: active ? "rgba(255,255,255,0.1)" : "transparent",
-                color: active ? "#fff" : "rgba(255,255,255,0.45)",
+                transition: "background 0.12s, color 0.12s",
+                background: active ? C.hover : "transparent",
+                color: active ? C.text : C.muted,
                 justifyContent: isCollapsed ? "center" : "flex-start",
-                position: "relative",
+                fontSize: 14,
+                fontWeight: active ? 600 : 500,
               }}>
-                {active && (
-                  <div style={{
-                    position: "absolute", left: 0, top: "50%", transform: "translateY(-50%)",
-                    width: 3, height: 20, background: "#fff", borderRadius: "0 3px 3px 0",
-                  }} />
-                )}
-                <div style={{ position: "relative", flexShrink: 0 }}>
-                  <Icon size={18} />
-                  {badge > 0 && isCollapsed && (
-                    <div style={{
-                      position: "absolute", top: -4, right: -4,
-                      width: 8, height: 8,
-                      background: "#f59e0b", borderRadius: "50%",
-                      border: "1.5px solid #0f172a",
-                    }} />
-                  )}
-                </div>
-                {!isCollapsed && (
-                  <>
-                    <span style={{ flex: 1, fontSize: 14, fontWeight: active ? 600 : 400, whiteSpace: "nowrap" }}>
-                      {label}
-                    </span>
-                    {badge > 0 && (
-                      <div style={{
-                        minWidth: 20, height: 20, padding: "0 6px",
-                        background: "#f59e0b", borderRadius: 10,
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        fontSize: 11, fontWeight: 700, color: "#fff",
-                      }}>{badge}</div>
-                    )}
-                  </>
-                )}
+                <Icon size={17} style={{ flexShrink: 0 }} />
+                {!isCollapsed && <span style={{ whiteSpace: "nowrap" }}>{label}</span>}
               </div>
             </Link>
           );
         })}
 
-        <div style={{ marginTop: 8, borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 8 }}>
+        <div style={{ marginTop: 6, paddingTop: 6, borderTop: `1px solid ${C.border}` }}>
           <a href="/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
             <div style={{
-              display: "flex", alignItems: "center", gap: 12,
-              padding: isCollapsed ? "10px 12px" : "10px 14px",
-              borderRadius: 10, cursor: "pointer",
-              color: "rgba(255,255,255,0.3)",
+              display: "flex", alignItems: "center", gap: 10,
+              padding: isCollapsed ? "9px 10px" : "9px 12px",
+              borderRadius: 8, cursor: "pointer",
+              color: C.faint,
               justifyContent: isCollapsed ? "center" : "flex-start",
+              fontSize: 13,
             }}>
-              <ExternalLink size={16} style={{ flexShrink: 0 }} />
-              {!isCollapsed && <span style={{ fontSize: 13, whiteSpace: "nowrap" }}>View site</span>}
+              <ExternalLink size={15} style={{ flexShrink: 0 }} />
+              {!isCollapsed && <span style={{ whiteSpace: "nowrap" }}>View site</span>}
             </div>
           </a>
         </div>
       </nav>
 
-      <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "12px 8px" }}>
-        <div
-          style={{
-            display: "flex", alignItems: "center",
-            gap: 10, padding: isCollapsed ? "10px 12px" : "10px 14px",
-            borderRadius: 10,
-            justifyContent: isCollapsed ? "center" : "flex-start",
-          }}
-        >
+      {/* Footer */}
+      <div style={{ borderTop: `1px solid ${C.border}`, padding: "8px" }}>
+        <div style={{
+          display: "flex", alignItems: "center",
+          gap: 10, padding: isCollapsed ? "8px 10px" : "8px 12px",
+          justifyContent: isCollapsed ? "center" : "flex-start",
+        }}>
           <div style={{
-            width: 32, height: 32, flexShrink: 0,
-            background: "rgba(255,255,255,0.1)",
-            borderRadius: 8,
+            width: 28, height: 28, flexShrink: 0,
+            background: C.hover,
+            borderRadius: 7,
             display: "flex", alignItems: "center", justifyContent: "center",
-            color: "#fff", fontSize: 13, fontWeight: 700,
+            color: C.text, fontSize: 12, fontWeight: 600,
           }}>A</div>
           {!isCollapsed && (
-            <div style={{ flex: 1, overflow: "hidden" }}>
-              <div style={{ color: "#fff", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>Admin</div>
-              <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 11 }}>Administrator</div>
-            </div>
-          )}
-          {!isCollapsed && (
-            <button
-              onClick={() => signOut({ callbackUrl: "/login" })}
-              style={{
-                background: "none", border: "none", cursor: "pointer",
-                color: "rgba(255,255,255,0.3)", padding: 4, borderRadius: 6,
-                display: "flex", alignItems: "center",
-              }}
-              title="Sign out"
-            >
-              <LogOut size={15} />
-            </button>
+            <>
+              <div style={{ flex: 1, overflow: "hidden" }}>
+                <div style={{ color: C.text, fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>Admin</div>
+              </div>
+              <button
+                onClick={() => signOut({ callbackUrl: "/login" })}
+                style={{
+                  background: "none", border: "none", cursor: "pointer",
+                  color: C.faint, padding: 4, borderRadius: 6,
+                  display: "flex", alignItems: "center",
+                }}
+                title="Sign out"
+              >
+                <LogOut size={15} />
+              </button>
+            </>
           )}
         </div>
 
@@ -181,12 +160,12 @@ function Sidebar({ collapsed, setCollapsed, mobile = false, onNavigate }: Sideba
           <button
             onClick={() => setCollapsed(!collapsed)}
             style={{
-              width: "100%", background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 10, cursor: "pointer",
-              color: "rgba(255,255,255,0.4)", padding: "8px",
+              width: "100%", background: "transparent",
+              border: `1px solid ${C.border}`,
+              borderRadius: 8, cursor: "pointer",
+              color: C.faint, padding: "7px",
               display: "flex", alignItems: "center", justifyContent: "center",
-              marginTop: 8, transition: "background 0.15s",
+              marginTop: 6, transition: "background 0.12s",
             }}
           >
             {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
@@ -199,29 +178,15 @@ function Sidebar({ collapsed, setCollapsed, mobile = false, onNavigate }: Sideba
 
 function TopHeader({ isMobile, onMenuClick }: { isMobile: boolean; onMenuClick: () => void }) {
   const pathname = usePathname();
-  const [unread, setUnread] = useState(0);
-
-  useEffect(() => {
-    fetch("/api/admin/unread-count")
-      .then((r) => r.json())
-      .then((d) => setUnread(d.count ?? 0))
-      .catch(() => {});
-  }, [pathname]);
 
   const pageTitle: Record<string, string> = {
-    "/admin": "Dashboard",
     "/admin/blog": "Blog Posts",
     "/admin/blog/new": "New Post",
-    "/admin/portfolio": "Portfolio",
-    "/admin/portfolio/new": "New Project",
-    "/admin/messages": "Messages",
     "/admin/settings": "Settings",
   };
 
   const title = pageTitle[pathname]
-    ?? (pathname.startsWith("/admin/blog/") ? "Edit Post"
-    : pathname.startsWith("/admin/portfolio/") ? "Edit Project"
-    : "Admin Panel");
+    ?? (pathname.startsWith("/admin/blog/") ? "Edit Post" : "Admin");
 
   const userMenu = {
     items: [
@@ -243,9 +208,9 @@ function TopHeader({ isMobile, onMenuClick }: { isMobile: boolean; onMenuClick: 
 
   return (
     <header style={{
-      height: 64,
-      background: "#fff",
-      borderBottom: "1px solid #f1f5f9",
+      height: 60,
+      background: C.bg,
+      borderBottom: `1px solid ${C.border}`,
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -260,11 +225,11 @@ function TopHeader({ isMobile, onMenuClick }: { isMobile: boolean; onMenuClick: 
           <button
             onClick={onMenuClick}
             style={{
-              width: 38, height: 38,
-              background: "#f8fafc", border: "1px solid #e2e8f0",
-              borderRadius: 10, cursor: "pointer", flexShrink: 0,
+              width: 36, height: 36,
+              background: "transparent", border: `1px solid ${C.border}`,
+              borderRadius: 8, cursor: "pointer", flexShrink: 0,
               display: "flex", alignItems: "center", justifyContent: "center",
-              color: "#0f172a",
+              color: C.text,
             }}
             aria-label="Menu"
           >
@@ -272,10 +237,10 @@ function TopHeader({ isMobile, onMenuClick }: { isMobile: boolean; onMenuClick: 
           </button>
         )}
         <div style={{
-          fontSize: isMobile ? 15 : 18,
-          fontWeight: 700,
-          color: "#0f172a",
-          letterSpacing: -0.3,
+          fontSize: isMobile ? 15 : 16,
+          fontWeight: 600,
+          color: C.text,
+          letterSpacing: -0.2,
           overflow: "hidden",
           textOverflow: "ellipsis",
           whiteSpace: "nowrap",
@@ -285,42 +250,21 @@ function TopHeader({ isMobile, onMenuClick }: { isMobile: boolean; onMenuClick: 
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-        <Link href="/admin/messages">
-          <div style={{
-            width: 38, height: 38,
-            background: unread > 0 ? "#fef3c7" : "#f8fafc",
-            border: `1px solid ${unread > 0 ? "#fde68a" : "#e2e8f0"}`,
-            borderRadius: 10, cursor: "pointer",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            color: unread > 0 ? "#d97706" : "#64748b",
-            transition: "all 0.2s",
-            position: "relative",
-          }}>
-            <Badge
-              count={unread}
-              size="small"
-              offset={[2, -2]}
-              style={{ fontSize: 10, height: 16, minWidth: 16, lineHeight: "16px" }}
-            >
-              <Bell size={16} color={unread > 0 ? "#d97706" : "#64748b"} />
-            </Badge>
-          </div>
-        </Link>
-
         <Dropdown menu={userMenu} placement="bottomRight" trigger={["click"]}>
           <div style={{
-            display: "flex", alignItems: "center", gap: 10,
-            padding: isMobile ? "6px" : "6px 12px 6px 6px",
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
-            borderRadius: 12, cursor: "pointer",
+            display: "flex", alignItems: "center", gap: 8,
+            padding: isMobile ? "5px" : "5px 10px 5px 5px",
+            border: `1px solid ${C.border}`,
+            borderRadius: 8, cursor: "pointer",
           }}>
-            <Avatar
-              size={28}
-              style={{ background: "#0f172a", fontSize: 12, fontWeight: 700 }}
-            >A</Avatar>
+            <div style={{
+              width: 26, height: 26,
+              background: C.text, borderRadius: 6,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              color: "#fff", fontSize: 12, fontWeight: 600,
+            }}>A</div>
             {!isMobile && (
-              <span style={{ fontSize: 14, fontWeight: 600, color: "#374151" }}>Admin</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: C.text }}>Admin</span>
             )}
           </div>
         </Dropdown>
@@ -345,18 +289,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         theme={{
           algorithm: theme.defaultAlgorithm,
           token: {
-            colorPrimary: "#0f172a",
-            borderRadius: 10,
+            colorPrimary: "#0a0a0a",
+            colorLink: "#0a0a0a",
+            colorLinkHover: "#404040",
+            borderRadius: 8,
             fontFamily: "inherit",
+            controlHeight: 40,
           },
           components: {
-            Button: { primaryColor: "#fff" },
-            Table: { headerBg: "#f8fafc", borderColor: "#f1f5f9" },
-            Card: { boxShadow: "0 1px 3px rgba(0,0,0,0.06)" },
+            Button: { primaryColor: "#fff", primaryShadow: "none", defaultShadow: "none" },
+            Table: { headerBg: "#fafafa", borderColor: "#ededed", headerColor: "#6b7280", rowHoverBg: "#fafafa" },
+            Card: { boxShadow: "none" },
+            Input: { activeShadow: "none" },
+            DatePicker: { activeShadow: "none" },
           },
         }}
       >
-        <div style={{ display: "flex", minHeight: "100vh", background: "#f8fafc" }}>
+        <div style={{ display: "flex", minHeight: "100vh", background: C.bg }}>
           {!isMobile && <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />}
 
           {isMobile && (
@@ -366,11 +315,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               onClose={() => setDrawerOpen(false)}
               width={260}
               styles={{
-                body: { padding: 0, background: "#0f172a" },
+                body: { padding: 0, background: C.bg },
                 header: { display: "none" },
-                content: { background: "#0f172a" },
+                content: { background: C.bg },
               }}
-              closeIcon={<X size={18} color="#fff" />}
+              closeIcon={<X size={18} color={C.text} />}
             >
               <Sidebar
                 collapsed={false}

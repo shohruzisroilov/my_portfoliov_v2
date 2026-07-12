@@ -1,42 +1,57 @@
 "use client";
 
 import React from "react";
-import { Table, Button, Space, Tag, Badge, Typography, message, Modal } from "antd";
+import { Table, Button, Space, Typography, message, Modal, Pagination } from "antd";
 import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
-import { parseJsonArray } from "@/lib/db-utils";
 
 const { Title } = Typography;
+
+const C = {
+  border: "#ededed",
+  text: "#0a0a0a",
+  muted: "#6b7280",
+  faint: "#9ca3af",
+};
 
 interface Post {
   id: string;
   title: string;
   slug: string;
   date: Date | string;
-  language: string;
   published: boolean;
-  tags: string | string[];
 }
 
-const TAG_COLORS = [
-  "blue", "geekblue", "purple", "magenta", "red",
-  "volcano", "orange", "gold", "lime", "green", "cyan",
-];
-
-function tagColor(tag: string) {
-  let hash = 0;
-  for (let i = 0; i < tag.length; i++) hash = tag.charCodeAt(i) + ((hash << 5) - hash);
-  return TAG_COLORS[Math.abs(hash) % TAG_COLORS.length];
+function StatusPill({ published }: { published: boolean }) {
+  return (
+    <span style={{
+      display: "inline-flex", alignItems: "center", gap: 6,
+      fontSize: 12, fontWeight: 500,
+      color: published ? C.text : C.faint,
+    }}>
+      <span style={{
+        width: 6, height: 6, borderRadius: "50%",
+        background: published ? C.text : "#d4d4d8",
+      }} />
+      {published ? "Published" : "Draft"}
+    </span>
+  );
 }
 
 export function BlogTable({
   posts,
   deleteAction,
+  total,
+  page,
+  pageSize,
 }: {
   posts: Post[];
   deleteAction: (id: string) => Promise<void>;
+  total: number;
+  page: number;
+  pageSize: number;
 }) {
   const router = useRouter();
 
@@ -65,63 +80,26 @@ export function BlogTable({
       key: "post",
       render: (_: unknown, record: Post) => (
         <div>
-          <div style={{ fontWeight: 600, marginBottom: 4 }}>{record.title}</div>
-          <div style={{ fontSize: 12, color: "#999" }}>{record.slug}</div>
+          <div style={{ fontWeight: 600, marginBottom: 3, color: C.text }}>{record.title}</div>
+          <div style={{ fontSize: 12, color: C.faint }}>/{record.slug}</div>
         </div>
       ),
-    },
-    {
-      title: "Tags",
-      key: "tags",
-      render: (_: unknown, record: Post) => {
-        const tags = parseJsonArray(record.tags);
-        return (
-          <Space size={4} wrap>
-            {tags.length > 0
-              ? tags.map((tag) => (
-                  <Tag key={tag} color={tagColor(tag)} style={{ borderRadius: 6 }}>
-                    {tag}
-                  </Tag>
-                ))
-              : <span style={{ color: "#ccc", fontSize: 12 }}>—</span>
-            }
-          </Space>
-        );
-      },
     },
     {
       title: "Date",
       dataIndex: "date",
       key: "date",
       render: (date: string | Date) => (
-        <span style={{ fontSize: 13, color: "#666" }}>
+        <span style={{ fontSize: 13, color: C.muted }}>
           {format(new Date(date), "dd MMM, yyyy")}
         </span>
       ),
     },
     {
-      title: "Language",
-      dataIndex: "language",
-      key: "language",
-      render: (lang: string) => {
-        const color = lang === "EN" ? "blue" : lang === "RU" ? "red" : "green";
-        return (
-          <Tag color={color} style={{ borderRadius: 6 }}>
-            {lang}
-          </Tag>
-        );
-      },
-    },
-    {
       title: "Status",
       dataIndex: "published",
       key: "published",
-      render: (published: boolean) => (
-        <Badge
-          status={published ? "success" : "default"}
-          text={published ? "Published" : "Draft"}
-        />
-      ),
+      render: (published: boolean) => <StatusPill published={published} />,
     },
     {
       title: "",
@@ -145,28 +123,41 @@ export function BlogTable({
   ];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
-          <Title level={3} style={{ margin: 0 }}>Blog Posts</Title>
-          <Typography.Text type="secondary">{posts.length} total posts</Typography.Text>
+          <Title level={4} style={{ margin: 0, fontWeight: 600, letterSpacing: -0.3 }}>Blog Posts</Title>
+          <Typography.Text style={{ color: C.muted, fontSize: 14 }}>{total} total</Typography.Text>
         </div>
         <Link href="/admin/blog/new">
-          <Button type="primary" icon={<PlusOutlined />} size="large"
-            style={{ background: "#000", borderColor: "#000", borderRadius: 10 }}>
+          <Button type="primary" icon={<PlusOutlined />}
+            style={{ background: C.text, borderColor: C.text, borderRadius: 8, fontWeight: 500 }}>
             New Post
           </Button>
         </Link>
       </div>
 
-      <Table
-        columns={columns}
-        dataSource={posts.map((p) => ({ ...p, key: p.id }))}
-        pagination={{ pageSize: 10, showSizeChanger: false }}
-        bordered={false}
-        scroll={{ x: "max-content" }}
-        style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}
-      />
+      <div style={{ border: `1px solid ${C.border}`, borderRadius: 12, overflow: "hidden" }}>
+        <Table
+          columns={columns}
+          dataSource={posts.map((p) => ({ ...p, key: p.id }))}
+          pagination={false}
+          bordered={false}
+          scroll={{ x: "max-content" }}
+        />
+      </div>
+
+      {total > pageSize && (
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <Pagination
+            current={page}
+            pageSize={pageSize}
+            total={total}
+            showSizeChanger={false}
+            onChange={(p) => router.push(`/admin/blog?page=${p}`)}
+          />
+        </div>
+      )}
     </div>
   );
 }

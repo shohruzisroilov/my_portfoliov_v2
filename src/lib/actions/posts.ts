@@ -1,13 +1,34 @@
 import prisma from "@/lib/prisma";
-import { parseJsonArray } from "@/lib/db-utils";
+
+// Number of posts loaded per page / per infinite-scroll batch on the public blog.
+export const BLOG_PAGE_SIZE = 9;
+
+export async function getPublishedPosts(skip = 0, take = BLOG_PAGE_SIZE) {
+  try {
+    const [posts, total] = await Promise.all([
+      prisma.post.findMany({
+        where: { published: true },
+        orderBy: { date: "desc" },
+        skip,
+        take,
+      }),
+      prisma.post.count({ where: { published: true } }),
+    ]);
+    return { posts, total };
+  } catch (error) {
+    if (process.env.NODE_ENV === "development") {
+      console.error("Failed to fetch posts:", error);
+    }
+    return { posts: [], total: 0 };
+  }
+}
 
 export async function getPosts() {
   try {
-    const posts = await prisma.post.findMany({
+    return await prisma.post.findMany({
       where: { published: true },
       orderBy: { date: "desc" },
     });
-    return posts.map((post) => ({ ...post, tags: parseJsonArray(post.tags) }));
   } catch (error) {
     if (process.env.NODE_ENV === "development") {
       console.error("Failed to fetch posts:", error);
@@ -18,9 +39,7 @@ export async function getPosts() {
 
 export async function getPostBySlug(slug: string) {
   try {
-    const post = await prisma.post.findUnique({ where: { slug } });
-    if (!post) return null;
-    return { ...post, tags: parseJsonArray(post.tags) };
+    return await prisma.post.findUnique({ where: { slug } });
   } catch (error) {
     if (process.env.NODE_ENV === "development") {
       console.error("Failed to fetch post:", error);

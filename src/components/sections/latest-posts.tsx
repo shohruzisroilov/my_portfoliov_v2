@@ -1,88 +1,53 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { format } from "date-fns";
+import { ArrowRight } from "lucide-react";
+import { Post } from "@/types";
 
-import { ParsedPost } from "@/types";
-
-export function LatestPosts({ posts }: { posts: ParsedPost[] }) {
-  if (posts.length === 0) return null;
+export function LatestPosts({ posts }: { posts: Post[] }) {
+  if (!posts.length) return null;
 
   return (
-    <section className="py-24">
-      <div className="container-blog">
-        <div className="flex justify-between items-end mb-12">
-          <div>
-            <h2 className="text-3xl font-bold mb-4">Latest from Blog</h2>
-            <p className="text-foreground/60 max-w-md">
-              Notes from my learning journey — programming, AI, books, startups,
-              productivity, and life lessons.
-            </p>
-          </div>
+    <section>
+      <div className="container-portfolio py-16 md:py-20">
+        {/* Header */}
+        <div className="flex items-end justify-between gap-4 mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+            Latest blog
+          </h2>
           <Link
             href="/blog"
-            className="text-accent font-medium hover:underline hidden md:block"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground/60 hover:text-accent transition-colors whitespace-nowrap"
           >
-            Read All Posts
+            View all
+            <ArrowRight
+              size={16}
+              className="group-hover:translate-x-0.5 transition-transform"
+            />
           </Link>
         </div>
 
-        <div className="space-y-8">
-          {posts
-            .slice(0, 4)
-            .map((post, index) => (
-            <motion.article
+        {/* Posts */}
+        <div className="divide-y divide-border border-t border-border">
+          {posts.map((post) => (
+            <Link
               key={post.slug}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group border-b border-border pb-8 last:border-0"
+              href={`/blog/${post.slug}`}
+              className="group flex items-center justify-between gap-4 rounded-xl px-4 py-5 -mx-4 transition-colors duration-200 hover:bg-surface-soft/60"
             >
-              <Link href={`/blog/${post.slug}`} className="block">
-                <h3 className="text-xl font-bold group-hover:text-accent transition-colors mb-2">
+              <div className="min-w-0">
+                <time className="text-xs font-medium text-foreground/40">
+                  {format(new Date(post.date), "d MMMM yyyy")}
+                </time>
+                <h3 className="mt-1 text-lg md:text-xl font-semibold leading-snug tracking-tight group-hover:text-accent transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-foreground/60 leading-relaxed max-w-2xl mb-4">
-                  {post.excerpt}
-                </p>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <time className="text-xs text-foreground/40 font-medium">
-                    {format(new Date(post.date), "MMMM d, yyyy")}
-                  </time>
-                  {post.tags.length > 0 && (
-                    <>
-                      <span className="text-xs text-foreground/30">•</span>
-                      <div className="flex flex-wrap gap-2">
-                        {post.tags.map((tag: string) => (
-                          <span
-                            key={tag}
-                            className="text-xs text-accent font-medium"
-                          >
-                            #{tag.toLowerCase()}
-                          </span>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                  <span className="text-xs text-foreground/30">•</span>
-                  <span className="text-xs text-foreground/40">
-                    {post.readTime}
-                  </span>
-                </div>
-              </Link>
-            </motion.article>
+              </div>
+              <ArrowRight
+                size={20}
+                className="shrink-0 text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+              />
+            </Link>
           ))}
-        </div>
-
-        <div className="mt-12 text-center md:hidden">
-          <Link
-            href="/blog"
-            className="text-accent font-medium hover:underline"
-          >
-            Read All Posts
-          </Link>
         </div>
       </div>
     </section>

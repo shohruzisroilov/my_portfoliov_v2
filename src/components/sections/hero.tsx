@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Github, Linkedin, Youtube, Send } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 
 const ROLES = ["Frontend Developer", "Software Engineer", "Frontend Teacher"];
 
@@ -42,8 +43,11 @@ export function Hero() {
   }, [text, isDeleting, roleIndex]);
 
   return (
-    <section className="py-24 md:py-32">
-      <div className="container-portfolio">
+    <section className="relative flex-grow flex items-center py-16 md:py-20 overflow-hidden">
+      {/* Subtle background texture */}
+      <div className="pointer-events-none absolute inset-0 bg-dot-grid" aria-hidden="true" />
+
+      <div className="container-portfolio w-full relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -54,7 +58,7 @@ export function Hero() {
           <div className="flex flex-col md:flex-row items-center md:items-center gap-8 md:gap-12 mb-12">
             {/* Photo */}
             <div className="flex-shrink-0">
-              <div className="relative w-[150px] h-[150px] rounded-full overflow-hidden border-2 border-border shadow-md">
+              <div className="relative w-[150px] h-[150px] rounded-full overflow-hidden ring-1 ring-border shadow-lg shadow-black/5">
                 <Image
                   src="/images/shohruz.jpg"
                   alt="Shohruz Isroilov"
@@ -78,39 +82,19 @@ export function Hero() {
               </p>
 
               {/* Social Icons */}
-              <div className="flex items-center justify-center md:justify-start gap-6">
-                <Link
-                  href="https://t.me/ShohruzIsroilov"
-                  target="_blank"
-                  className="text-foreground/60 hover:text-accent transition-colors"
-                  aria-label="Telegram"
-                >
-                  <Send size={24} strokeWidth={1.5} />
-                </Link>
-                <Link
-                  href="https://www.youtube.com/@shokhruzisroilov"
-                  target="_blank"
-                  className="text-foreground/60 hover:text-accent transition-colors"
-                  aria-label="YouTube"
-                >
-                  <Youtube size={24} strokeWidth={1.5} />
-                </Link>
-                <Link
-                  href="https://www.linkedin.com/in/shohruzisroilov/"
-                  target="_blank"
-                  className="text-foreground/60 hover:text-accent transition-colors"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={24} strokeWidth={1.5} />
-                </Link>
-                <Link
-                  href="https://github.com/shohruzisroilov"
-                  target="_blank"
-                  className="text-foreground/60 hover:text-accent transition-colors"
-                  aria-label="GitHub"
-                >
-                  <Github size={24} strokeWidth={1.5} />
-                </Link>
+              <div className="flex items-center justify-center md:justify-start gap-5">
+                {SOCIALS.map((s) => (
+                  <Link
+                    key={s.key}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="text-foreground/50 hover:text-accent hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    <BrandIcon path={LOGO[s.key]} size={22} />
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
@@ -120,25 +104,29 @@ export function Hero() {
             {/* Description */}
             <div className="mb-10 max-w-2xl mx-auto md:mx-0 space-y-6">
               <p className="text-lg md:text-xl text-foreground/60 leading-relaxed">
-                I build web products, explore AI, and write about programming,
-                books, startups, and the lessons I learn along the way.
+                I write about what I&apos;m learning throughout my life and my
+                personal thoughts.
               </p>
 
             </div>
 
             {/* Buttons */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-              <Link
-                href="/portfolio"
-                className="px-6 py-3 bg-accent text-accent-foreground rounded-full font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
-              >
-                View Work <ArrowRight size={18} />
-              </Link>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
               <Link
                 href="/blog"
-                className="px-6 py-3 border border-border rounded-full font-medium hover:bg-surface-soft transition-colors"
+                className="group inline-flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground rounded-full font-medium hover:opacity-90 transition-opacity"
               >
-                Read Blog
+                Read the blog
+                <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <Link
+                href="https://www.youtube.com/@shokhruzisroilov"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium border border-border text-foreground hover:bg-surface-soft transition-colors"
+              >
+                <BrandIcon path={LOGO.youtube} size={18} />
+                Subscribe
               </Link>
             </div>
           </div>

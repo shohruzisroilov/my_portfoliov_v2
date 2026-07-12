@@ -15,7 +15,7 @@ export default async function Image() {
     (
       <div
         style={{
-          background: "#1C1C1A",
+          background: "#000000",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -29,19 +29,19 @@ export default async function Image() {
           style={{
             fontSize: 60,
             fontWeight: "bold",
-            color: "#FAFAF8",
+            color: "#FFFFFF",
             marginBottom: 20,
           }}
         >
-          Shohruz<span style={{ color: "#A3A895" }}>.</span>
+          Shohruz&apos;s blog
         </div >
         <div
           style={{
             fontSize: 24,
-            color: "rgba(250, 250, 248, 0.6)",
+            color: "rgba(255, 255, 255, 0.6)",
           }}
         >
-          Developer Portfolio & Blog
+          Notes from my learning journey
         </div>
       </div>
     ),

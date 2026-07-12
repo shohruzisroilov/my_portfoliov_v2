@@ -11,21 +11,21 @@ export async function changePassword(
 ): Promise<{ success: boolean; error?: string }> {
   const session = await getServerSession(authOptions);
   if (!session) {
-    return { success: false, error: "Tizimga kirmagansiz" };
+    return { success: false, error: "You are not signed in" };
   }
 
   if (newPassword.length < 8) {
-    return { success: false, error: "Yangi parol kamida 8 ta belgidan iborat bo'lishi kerak" };
+    return { success: false, error: "New password must be at least 8 characters" };
   }
 
   const user = await prisma.user.findFirst();
   if (!user) {
-    return { success: false, error: "Foydalanuvchi topilmadi" };
+    return { success: false, error: "User not found" };
   }
 
   const isValid = await compare(currentPassword, user.password);
   if (!isValid) {
-    return { success: false, error: "Joriy parol noto'g'ri" };
+    return { success: false, error: "Current password is incorrect" };
   }
 
   const hashed = await hash(newPassword, 12);

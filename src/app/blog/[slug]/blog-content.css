@@ -1,10 +1,12 @@
 .blog-content {
-  color: rgba(var(--foreground-rgb, 26, 26, 24), 0.8);
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
   font-size: 1.0625rem;
   line-height: 1.75;
   max-width: 100%;
+  /* Break only genuinely-too-long tokens (URLs); normal words wrap whole. */
   overflow-wrap: break-word;
-  word-break: break-word;
+  word-break: normal;
+  hyphens: none;
 }
 
 .blog-content * {

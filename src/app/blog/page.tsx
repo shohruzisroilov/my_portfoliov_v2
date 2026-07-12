@@ -1,21 +1,31 @@
-import { getPosts } from "@/lib/actions/posts";
+import { getPublishedPosts } from "@/lib/actions/posts";
 import BlogClient from "./blog-client";
 
-export const metadata = {
+import type { Metadata } from "next";
+
+const description =
+  "Articles and notes on programming, frontend, JavaScript, React, Next.js, books, and startups — and the lessons I learn along the way.";
+
+export const metadata: Metadata = {
   title: "Blog",
-  description: "Articles on software development, Next.js, TypeScript, React, and career insights from a full-stack developer.",
-  keywords: ["blog", "software development", "Next.js", "TypeScript", "React", "web development"],
-  alternates: { canonical: "https://www.shohruzisroilov.uz/blog" },
+  description,
+  keywords: ["blog", "programming", "frontend", "JavaScript", "TypeScript", "React", "Next.js", "web development"],
+  alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog | Shohruz Isroilov",
-    description: "Articles on software development, Next.js, TypeScript, React, and career insights.",
-    url: "https://www.shohruzisroilov.uz/blog",
+    title: "Blog · Shohruz Isroilov",
+    description,
+    url: "/blog",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog · Shohruz Isroilov",
+    description,
   },
 };
 
 export default async function BlogPage() {
-  const posts = await getPosts();
+  const { posts, total } = await getPublishedPosts();
 
-  return <BlogClient initialPosts={posts} />;
+  return <BlogClient initialPosts={posts} total={total} />;
 }

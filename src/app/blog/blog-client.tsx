@@ -1,37 +1,70 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { format } from "date-fns";
-import { Languages } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { ParsedPost } from "@/types";
+import { ArrowRight } from "lucide-react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { Post } from "@/types";
+import { loadMorePosts } from "./actions";
 
-export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[] }) {
-  const posts = initialPosts;
-  const [activeLanguage, setActiveLanguage] = useState<"EN" | "UZ" | "RU">("UZ");
-  const [mounted, setMounted] = useState(false);
+// Group a year's posts by month, newest month first
+function groupByMonth(list: Post[]) {
+  const byMonth: Record<number, Post[]> = {};
+  list.forEach((post) => {
+    const month = new Date(post.date).getMonth();
+    if (!byMonth[month]) byMonth[month] = [];
+    byMonth[month].push(post);
+  });
+  return Object.keys(byMonth)
+    .map(Number)
+    .sort((a, b) => b - a)
+    .map((month) => ({ month, posts: byMonth[month] }));
+}
 
-  // Persistence
-  useEffect(() => {
-    const savedLang = localStorage.getItem("blog-language") as "EN" | "UZ" | "RU";
-    if (savedLang && (savedLang === "EN" || savedLang === "UZ" || savedLang === "RU")) {
-      setActiveLanguage(savedLang);
+export default function BlogClient({
+  initialPosts,
+  total,
+}: {
+  initialPosts: Post[];
+  total: number;
+}) {
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [loading, setLoading] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  const hasMore = posts.length < total;
+
+  const loadMore = useCallback(async () => {
+    setLoading(true);
+    try {
+      const more = await loadMorePosts(posts.length);
+      setPosts((prev) => {
+        const seen = new Set(prev.map((p) => p.slug));
+        return [...prev, ...more.filter((p) => !seen.has(p.slug))];
+      });
+    } finally {
+      setLoading(false);
     }
-    setMounted(true);
-  }, []);
+  }, [posts.length]);
 
+  // Load the next batch when the sentinel scrolls into view
   useEffect(() => {
-    if (mounted) {
-      localStorage.setItem("blog-language", activeLanguage);
-    }
-  }, [activeLanguage, mounted]);
+    if (!hasMore) return;
+    const el = sentinelRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !loading) loadMore();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasMore, loading, loadMore]);
 
-  const filteredPosts = posts.filter((post) => post.language === activeLanguage);
-
-  // Group posts by year
-  const groupedPosts = filteredPosts
+  // Group posts by year (copy before sorting to avoid mutating state)
+  const byYear = [...posts]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .reduce(
       (acc, post) => {
@@ -40,154 +73,112 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
         acc[year].push(post);
         return acc;
       },
-      {} as Record<number, typeof posts>,
+      {} as Record<number, Post[]>,
     );
 
-  const years = Object.keys(groupedPosts)
+  const years = Object.keys(byYear)
     .map(Number)
     .sort((a, b) => b - a);
 
   return (
-    <div className="py-24">
-      <div className="container-portfolio">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-16 lg:gap-24 items-start">
-          {/* Main Content Column */}
-          <div className="space-y-16">
-            <div className="mb-16">
-              <div className="flex justify-between items-center mb-6">
-                <h1 className="text-4xl font-bold tracking-tight">Blog</h1>
-                <div className="flex items-center gap-3">
-                  <Languages size={18} className="text-foreground/40" />
-                  <div className="flex items-center bg-surface-soft border border-border p-1 rounded-xl">
-                    <button
-                      onClick={() => setActiveLanguage("UZ")}
-                      className={cn(
-                        "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
-                        activeLanguage === "UZ"
-                          ? "bg-accent text-accent-foreground shadow-sm"
-                          : "text-foreground/40 hover:text-foreground",
-                      )}
-                    >
-                      UZ
-                    </button>
-                    <button
-                      onClick={() => setActiveLanguage("RU")}
-                      className={cn(
-                        "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
-                        activeLanguage === "RU"
-                          ? "bg-accent text-accent-foreground shadow-sm"
-                          : "text-foreground/40 hover:text-foreground",
-                      )}
-                    >
-                      RU
-                    </button>
-                    <button
-                      onClick={() => setActiveLanguage("EN")}
-                      className={cn(
-                        "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
-                        activeLanguage === "EN"
-                          ? "bg-accent text-accent-foreground shadow-sm"
-                          : "text-foreground/40 hover:text-foreground",
-                      )}
-                    >
-                      EN
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <p className="text-lg text-foreground/60 leading-relaxed max-w-2xl">
-                I write about what I learn throughout my life and share my
-                personal thoughts.
-              </p>
-            </div>
+    <div>
+      {/* Page header */}
+      <div className="bg-surface-soft/40">
+        <div className="container-portfolio py-7">
+          <h1 className="text-xl md:text-2xl font-bold tracking-[0.1em] uppercase text-center">
+            Blog
+          </h1>
+        </div>
+      </div>
 
+      <div className="container-portfolio py-10 md:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10 lg:gap-16 items-start">
+          {/* Main Content Column */}
+          <div className="space-y-10">
             {/* Posts List with Sticky Sidebar Timeline */}
-            <div className="space-y-32">
+            <div className="space-y-14">
               <AnimatePresence mode="popLayout">
                 {years.length > 0 ? (
                   years.map((year) => (
-                    <section
-                      key={year}
-                      className="flex flex-col md:flex-row gap-8 md:gap-16 relative"
-                    >
-                      {/* Sticky Year Indicator (Minimal Sidebar) */}
-                      <div className="md:w-12 shrink-0">
-                        <div className="sticky top-32 z-10">
-                          <h2 className="text-lg font-bold tracking-tight text-accent/30 select-none pointer-events-none">
-                            {year}
-                          </h2>
-                        </div>
+                    <section key={year} className="space-y-8">
+                      {/* Sticky year pill — stays visible while scrolling this year,
+                          and swaps to the next year's pill as it scrolls in */}
+                      <div className="sticky top-20 z-20 inline-flex items-center px-4 py-1.5 rounded-full border border-border bg-surface-soft text-sm font-bold tracking-wide text-foreground shadow-sm">
+                        {year}
                       </div>
 
-                      {/* Year Posts List */}
-                      <div className="flex-grow space-y-20">
-                        {groupedPosts[year].map((post: ParsedPost, index: number) => (
-                          <motion.article
-                            key={post.slug}
-                            layout
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            transition={{ duration: 0.3, delay: index * 0.05 }}
-                            className="group w-full"
-                          >
-                            <Link href={`/blog/${post.slug}`} className="block">
-                              <div className="flex items-center gap-3 mb-4">
-                                <time className="text-sm font-medium text-foreground/40">
-                                  {format(new Date(post.date), "MMMM d")}
-                                </time>
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent/20" />
-                                <span className="text-xs text-foreground/30">
-                                  {post.readTime} read
-                                </span>
-                              </div>
-                              <h3 className="text-2xl md:text-3xl font-bold mb-3 group-hover:text-accent transition-colors leading-tight tracking-tight">
-                                {post.title}
-                              </h3>
-                              <p className="text-lg text-foreground/60 leading-relaxed mb-6 line-clamp-2">
-                                {post.excerpt}
-                              </p>
-                              <div className="flex flex-wrap gap-2">
-                                {post.tags.map((tag: string) => (
-                                  <span
-                                    key={tag}
-                                    className="text-[11px] font-bold uppercase tracking-widest text-accent/50 group-hover:text-accent transition-colors"
-                                  >
-                                    #{tag}
-                                  </span>
-                                ))}
-                              </div>
-                            </Link>
-                          </motion.article>
-                        ))}
-                      </div>
+                      {/* Months within the year */}
+                      {groupByMonth(byYear[year]).map(({ month, posts: monthPosts }) => (
+                        <div key={month} className="space-y-3">
+                          <h2 className="text-xl md:text-2xl font-bold tracking-tight">
+                            {format(new Date(monthPosts[0].date), "MMMM")}
+                          </h2>
+
+                          <div className="divide-y divide-border border-t border-border">
+                            {monthPosts.map((post: Post, index: number) => (
+                              <motion.article
+                                key={post.slug}
+                                layout
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                transition={{ duration: 0.3, delay: index * 0.05 }}
+                                className="group w-full"
+                              >
+                                <Link
+                                  href={`/blog/${post.slug}`}
+                                  className="flex items-center justify-between gap-4 rounded-xl px-4 py-4 -mx-4 transition-colors duration-200 group-hover:bg-surface-soft/60"
+                                >
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-3 mb-1.5">
+                                      <time className="text-xs font-medium text-foreground/40">
+                                        {format(new Date(post.date), "d MMMM yyyy")}
+                                      </time>
+                                    </div>
+                                    <h3 className="text-lg md:text-xl font-semibold group-hover:text-accent transition-colors leading-snug tracking-tight">
+                                      {post.title}
+                                    </h3>
+                                  </div>
+                                  <ArrowRight
+                                    size={20}
+                                    className="shrink-0 text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+                                  />
+                                </Link>
+                              </motion.article>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
                     </section>
                   ))
                 ) : (
                   <div className="py-20 text-center text-foreground/40 border border-dashed border-border rounded-2xl">
-                    {activeLanguage === "UZ"
-                      ? "Mos keluvchi maqolalar topilmadi."
-                      : activeLanguage === "RU"
-                      ? "Подходящих статей не найдено."
-                      : "No posts found matching your criteria."}
+                    No posts found.
                   </div>
                 )}
               </AnimatePresence>
             </div>
+
+            {/* Infinite-scroll sentinel + loader */}
+            {hasMore && (
+              <div ref={sentinelRef} className="flex justify-center py-8">
+                <div className="flex items-center gap-2 text-foreground/40">
+                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.3s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.15s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce" />
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Sidebar */}
-          <aside className="sticky top-24 space-y-6">
-            <div className="p-6 rounded-3xl bg-surface-soft/50 border border-border space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-foreground">
+          <aside className="sticky top-20 space-y-6">
+            <div className="p-5 rounded-2xl bg-surface-soft/50 border border-border space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-foreground">
                 Telegram
               </h3>
-              <p className="text-sm text-foreground/60 leading-relaxed">
-                {activeLanguage === "UZ"
-                  ? "Yangi maqola va darslarni "
-                  : activeLanguage === "RU"
-                  ? "Новые статьи и уроки можно найти в моём "
-                  : "Find my latest articles and tutorials on my "}
+              <p className="text-[13px] text-foreground/60 leading-relaxed">
+                Find my latest articles and tutorials on my{" "}
                 <a
                   href="https://t.me/ShohruzIsroilov"
                   target="_blank"
@@ -195,12 +186,8 @@ export default function BlogClient({ initialPosts }: { initialPosts: ParsedPost[
                   className="text-accent hover:underline font-bold"
                 >
                   @ShohruzIsroilov
-                </a>
-                {activeLanguage === "UZ"
-                  ? " telegram kanalimda topishingiz mumkin."
-                  : activeLanguage === "RU"
-                  ? " телеграм-канале."
-                  : " telegram channel."}
+                </a>{" "}
+                telegram channel.
               </p>
             </div>
           </aside>

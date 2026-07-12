@@ -2,7 +2,7 @@ import { getPostBySlug, getPosts } from "@/lib/actions/posts";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, ArrowRight, Grid } from "lucide-react";
+import { ArrowLeft, Calendar, ArrowRight, Grid } from "lucide-react";
 import { PostProgress } from "@/components/ui/post-progress";
 import { CopyEmail } from "@/components/ui/copy-email";
 import type { Metadata } from "next";
@@ -12,6 +12,22 @@ import "./blog-content.css";
 marked.setOptions({ gfm: true, breaks: false });
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
+
+// Some posts were saved with &nbsp; between every word (from the rich-text
+// editor), which strips normal line-break opportunities and forces the browser
+// to break mid-word. Restore regular spaces before rendering.
+function cleanHtml(html: string): string {
+  return html.replace(/&nbsp;/g, " ").replace(/\u00A0/g, " ");
+}
+
+function snippet(html: string, len = 160): string {
+  const text = html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&[a-z]+;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length <= len ? text : text.slice(0, len).replace(/\s+\S*$/, "") + "…";
+}
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -25,36 +41,37 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   try {
     const post = await getPostBySlug(params.slug);
-    if (!post) return { title: "Post Not Found" };
+    if (!post) return {};
 
     const url = `${BASE_URL}/blog/${post.slug}`;
-    const tags = post.tags ?? [];
+    const description = snippet(post.content);
     const publishedTime = new Date(post.date).toISOString();
+    const modifiedTime = new Date(post.updatedAt).toISOString();
 
     return {
       title: post.title,
-      description: post.excerpt,
-      keywords: tags,
-      authors: [{ name: "Shohruz" }],
+      description,
+      authors: [{ name: "Shohruz Isroilov", url: BASE_URL }],
       alternates: { canonical: url },
       openGraph: {
         title: post.title,
-        description: post.excerpt,
+        description,
         url,
         siteName: "Shohruz Isroilov",
         type: "article",
         publishedTime,
-        authors: ["Shohruz"],
-        tags,
+        modifiedTime,
+        authors: ["Shohruz Isroilov"],
       },
       twitter: {
-        card: "summary",
+        card: "summary_large_image",
         title: post.title,
-        description: post.excerpt,
+        description,
+        creator: "@shohruzdev",
       },
     };
   } catch {
-    return { title: "Post Not Found" };
+    return {};
   }
 }
 
@@ -71,21 +88,35 @@ export default async function BlogPostPage({
 
     if (!post) notFound();
 
+    const postUrl = `${BASE_URL}/blog/${post.slug}`;
+
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: post.title,
-      description: post.excerpt,
-      author: { "@type": "Person", name: "Shohruz" },
+      description: snippet(post.content),
+      image: `${postUrl}/opengraph-image`,
+      inLanguage: "uz",
+      author: { "@type": "Person", name: "Shohruz Isroilov", url: BASE_URL },
       datePublished: new Date(post.date).toISOString(),
       dateModified: new Date(post.updatedAt).toISOString(),
-      url: `${BASE_URL}/blog/${post.slug}`,
-      keywords: (post.tags ?? []).join(", "),
+      url: postUrl,
+      mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
       publisher: {
         "@type": "Person",
-        name: "Shohruz",
+        name: "Shohruz Isroilov",
         url: BASE_URL,
       },
+    };
+
+    const breadcrumbLd = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE_URL}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+      ],
     };
 
     return (
@@ -93,6 +124,10 @@ export default async function BlogPostPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
         />
         <PostProgress />
         <article className="py-24 animate-in fade-in duration-700">
@@ -116,31 +151,17 @@ export default async function BlogPostPage({
                   <Calendar size={14} />
                   {format(new Date(post.date), "MMMM d, yyyy")}
                 </span>
-                <span>•</span>
-                <span className="flex items-center gap-1.5">
-                  <Clock size={14} />{post.readTime} read
-                </span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight">
                 {post.title}
               </h1>
-              <div className="flex flex-wrap gap-2">
-                {post.tags?.map((tag: string) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 bg-surface-soft border border-border rounded-full text-xs font-medium text-foreground/60"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
             </header>
 
             {/* Content — old posts are markdown, new posts are Quill HTML;
                 marked renders markdown and passes raw HTML through unchanged. */}
             <div
               className="blog-content max-w-none"
-              dangerouslySetInnerHTML={{ __html: marked.parse(post.content) as string }}
+              dangerouslySetInnerHTML={{ __html: marked.parse(cleanHtml(post.content)) as string }}
             />
 
             {/* Footer Navigation */}

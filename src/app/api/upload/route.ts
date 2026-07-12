@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
   }
 
   const folderParam = req.nextUrl.searchParams.get("folder") || "blog";
-  const folder = ["blog", "portfolio"].includes(folderParam) ? folderParam : "blog";
+  const folder = folderParam === "blog" ? folderParam : "blog";
 
   const buffer = Buffer.from(await file.arrayBuffer());
   const ext = extFromMime(file.type);

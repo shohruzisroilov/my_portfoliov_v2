@@ -22,8 +22,8 @@ export function CopyEmail({ email }: { email: string }) {
       onClick={copy}
       className={cn(
         "inline-flex items-center gap-2 px-2 py-1 rounded-md transition-all duration-300",
-        isCopied 
-          ? "bg-green-500/10 text-green-500" 
+        isCopied
+          ? "bg-foreground/10 text-foreground"
           : "hover:bg-surface-soft hover:text-foreground"
       )}
       title="Click to copy email"

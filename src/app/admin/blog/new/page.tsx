@@ -2,21 +2,20 @@
 
 import React, { useState, useRef } from "react";
 import {
-  Form, Input, Button, Select, Switch, Card,
-  Typography, message, Divider, Row, Col, Badge,
+  Form, Input, Button, Switch, Card,
+  Typography, message, Divider, Row, Col, DatePicker,
 } from "antd";
 import {
   ArrowLeftOutlined, SaveOutlined, EyeOutlined,
-  FileTextOutlined, TagsOutlined, LinkOutlined,
+  FileTextOutlined, LinkOutlined, CalendarOutlined,
 } from "@ant-design/icons";
 import Link from "next/link";
+import dayjs, { Dayjs } from "dayjs";
 import { createPost } from "../actions";
 import { isRedirectError } from "next/dist/client/components/redirect";
 import { RichTextEditor } from "../components/rich-text-editor";
-import { BLOG_TAGS } from "@/lib/constants";
 
 const { Title, Text } = Typography;
-const { TextArea } = Input;
 
 function isEmptyHtml(html: string) {
   return html.replace(/<(p|br)[^>]*>/gi, "").replace(/<\/p>/gi, "").replace(/&nbsp;/gi, "").trim() === "";
@@ -42,7 +41,7 @@ export default function NewPostPage() {
   const [content, setContent] = useState("");
   const slugEdited = useRef(false);
 
-  const onFinish = async (values: Record<string, string | boolean>) => {
+  const onFinish = async (values: { title: string; slug: string; date: Dayjs; published?: boolean }) => {
     if (isEmptyHtml(content)) {
       message.error("Enter content");
       return;
@@ -50,15 +49,11 @@ export default function NewPostPage() {
     setLoading(true);
     try {
       const formData = new FormData();
-      Object.keys(values).forEach((key) => {
-        const val = values[key];
-        if (key === "published") {
-          if (val) formData.append(key, "on");
-        } else {
-          formData.append(key, String(val ?? ""));
-        }
-      });
+      formData.append("title", values.title);
+      formData.append("slug", values.slug);
+      formData.append("date", (values.date ?? dayjs()).toISOString());
       formData.append("content", content);
+      if (values.published) formData.append("published", "on");
       const result = await createPost(formData);
       if (result?.error) {
         setLoading(false);
@@ -71,8 +66,8 @@ export default function NewPostPage() {
     }
   };
 
-  const labelStyle = { fontWeight: 600, color: "#111" };
-  const cardStyle = { borderRadius: 16, border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" };
+  const labelStyle = { fontWeight: 600, color: "#0a0a0a" };
+  const cardStyle = { borderRadius: 12, border: "1px solid #ededed", boxShadow: "none" };
 
   return (
     <div style={{ padding: "8px 0", minHeight: "100%" }}>
@@ -85,15 +80,14 @@ export default function NewPostPage() {
           <Title level={3} style={{ margin: 0, lineHeight: 1.2 }}>New Post</Title>
           <Text type="secondary" style={{ fontSize: 13 }}>Create a new article for the blog</Text>
         </div>
-        <div style={{ marginLeft: "auto", display: "flex", gap: 12 }}>
-          <Badge
-            status={published ? "success" : "default"}
-            text={
-              <Text style={{ fontSize: 13, color: published ? "#52c41a" : "#999" }}>
-                {published ? "Will be published" : "Draft"}
-              </Text>
-            }
-          />
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 7 }}>
+          <span style={{
+            width: 6, height: 6, borderRadius: "50%",
+            background: published ? "#0a0a0a" : "#d4d4d8",
+          }} />
+          <Text style={{ fontSize: 13, color: published ? "#0a0a0a" : "#9ca3af" }}>
+            {published ? "Will be published" : "Draft"}
+          </Text>
         </div>
       </div>
 
@@ -101,7 +95,7 @@ export default function NewPostPage() {
         form={form}
         layout="vertical"
         onFinish={onFinish}
-        initialValues={{ language: "UZ", published: false }}
+        initialValues={{ date: dayjs(), published: false }}
         requiredMark={false}
       >
         <Row gutter={24}>
@@ -131,7 +125,7 @@ export default function NewPostPage() {
               </Form.Item>
 
               <Row gutter={16}>
-                <Col xs={24} sm={18}>
+                <Col xs={24} sm={16}>
                   <Form.Item
                     label={
                       <span style={labelStyle}>
@@ -154,33 +148,21 @@ export default function NewPostPage() {
                     />
                   </Form.Item>
                 </Col>
-                <Col xs={12} sm={4}>
+                <Col xs={24} sm={8}>
                   <Form.Item
-                    label={<span style={labelStyle}>Language</span>}
-                    name="language"
-                    rules={[{ required: true }]}
+                    label={<span style={labelStyle}>Date</span>}
+                    name="date"
+                    rules={[{ required: true, message: "Pick a date" }]}
                   >
-                    <Select size="large" style={{ borderRadius: 10 }}>
-                      <Select.Option value="EN">🇺🇸 EN</Select.Option>
-                      <Select.Option value="UZ">🇺🇿 UZ</Select.Option>
-                      <Select.Option value="RU">🇷🇺 RU</Select.Option>
-                    </Select>
+                    <DatePicker
+                      size="large"
+                      style={{ width: "100%", borderRadius: 10 }}
+                      format="DD MMM, YYYY"
+                      suffixIcon={<CalendarOutlined style={{ color: "#ccc" }} />}
+                    />
                   </Form.Item>
                 </Col>
               </Row>
-
-              <Form.Item
-                label={<span style={labelStyle}>Excerpt</span>}
-                name="excerpt"
-                rules={[{ required: true, message: "Enter excerpt" }]}
-              >
-                <TextArea
-                  rows={3}
-                  placeholder="Brief info about the article..."
-                  style={{ borderRadius: 10, resize: "none" }}
-                  size="large"
-                />
-              </Form.Item>
 
               <Divider style={{ margin: "8px 0 24px" }} />
 
@@ -211,9 +193,9 @@ export default function NewPostPage() {
                       alignItems: "center",
                       justifyContent: "space-between",
                       padding: "14px 16px",
-                      background: published ? "#f6ffed" : "#fafafa",
+                      background: "#fafafa",
                       borderRadius: 10,
-                      border: `1px solid ${published ? "#b7eb8f" : "#f0f0f0"}`,
+                      border: "1px solid #ededed",
                       cursor: "pointer",
                     }}
                     onClick={() => {
@@ -223,42 +205,21 @@ export default function NewPostPage() {
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 600, fontSize: 13, color: published ? "#52c41a" : "#666" }}>
+                      <div style={{ fontWeight: 600, fontSize: 13, color: "#0a0a0a" }}>
                         {published ? "Will be published" : "Draft"}
                       </div>
-                      <div style={{ fontSize: 12, color: "#999", marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: "#9ca3af", marginTop: 2 }}>
                         {published ? "Visible on site" : "Only admin can see"}
                       </div>
                     </div>
                     <Switch
                       checked={published}
                       onChange={(val) => setPublished(val)}
-                      style={{ background: published ? "#52c41a" : undefined }}
+                      style={{ background: published ? "#0a0a0a" : undefined }}
                     />
                   </div>
                 </Form.Item>
               </Card>
-
-              {/* Tags */}
-              <Card style={cardStyle} styles={{ body: { padding: 24 } }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-                  <TagsOutlined style={{ fontSize: 15, color: "#666" }} />
-                  <Text strong style={{ fontSize: 14 }}>Tags</Text>
-                </div>
-                <Form.Item name="tags" noStyle>
-                  <Select
-                    mode="tags"
-                    placeholder="Type a tag and press Enter"
-                    style={{ width: "100%", borderRadius: 10 }}
-                    options={BLOG_TAGS.map((t) => ({ label: t, value: t }))}
-                    tokenSeparators={[","]}
-                  />
-                </Form.Item>
-                <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>
-                  Type your own tags or pick from suggestions
-                </Text>
-              </Card>
-
 
               {/* Action buttons */}
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

@@ -13,36 +13,33 @@ const PostSchema = z.object({
     .min(1, "Slug required")
     .max(200)
     .regex(/^[a-z0-9-]+$/, "Slug: lowercase letters, numbers and hyphens only"),
-  excerpt: z.string().min(1, "Excerpt required").max(500),
   content: z.string().min(1, "Content required"),
-  readTime: z.string().max(20).optional().default(""),
-  language: z.enum(["EN", "UZ", "RU"]),
-  tags: z.string().default(""),
+  date: z.coerce.date({ message: "Valid date required" }),
   published: z.boolean().default(false),
 });
 
-function calcReadTime(content: string): string {
-  const text = content.replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/gi, " ");
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 200));
-  return `${minutes} min read`;
+// The rich-text editor can emit &nbsp; between words, which removes normal
+// line-break opportunities and makes the browser break words mid-way. Replace
+// them with regular spaces so content wraps naturally.
+function cleanContent(html: string): string {
+  return html.replace(/&nbsp;/g, " ").replace(/\u00A0/g, " ");
+}
+
+function parseForm(formData: FormData) {
+  return {
+    title: formData.get("title"),
+    slug: formData.get("slug"),
+    content: formData.get("content"),
+    date: formData.get("date"),
+    published: formData.get("published") === "on",
+  };
 }
 
 export async function createPost(formData: FormData): Promise<{ error: string } | void> {
   await requireAdmin();
-  const raw = {
-    title: formData.get("title"),
-    slug: formData.get("slug"),
-    excerpt: formData.get("excerpt"),
-    content: formData.get("content"),
-    readTime: formData.get("readTime") ?? "",
-    language: formData.get("language"),
-    tags: formData.get("tags") ?? "",
-    published: formData.get("published") === "on",
-  };
   let validated: z.infer<typeof PostSchema>;
   try {
-    validated = PostSchema.parse(raw);
+    validated = PostSchema.parse(parseForm(formData));
   } catch (err) {
     if (err instanceof z.ZodError) {
       return { error: err.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join(" | ") };
@@ -50,23 +47,14 @@ export async function createPost(formData: FormData): Promise<{ error: string } 
     return { error: "Validation failed" };
   }
 
-  const readTime = validated.readTime || calcReadTime(validated.content);
-  const tags = JSON.stringify(
-    validated.tags.split(",").map((t) => t.trim()).filter(Boolean)
-  );
-
   try {
     await prisma.post.create({
       data: {
         title: validated.title,
         slug: validated.slug,
-        excerpt: validated.excerpt,
-        content: validated.content,
-        readTime,
-        language: validated.language,
-        tags,
+        content: cleanContent(validated.content),
         published: validated.published,
-        date: new Date(),
+        date: validated.date,
       },
     });
   } catch (err) {
@@ -82,20 +70,9 @@ export async function createPost(formData: FormData): Promise<{ error: string } 
 
 export async function updatePost(id: string, formData: FormData): Promise<{ error: string } | void> {
   await requireAdmin();
-  const raw = {
-    title: formData.get("title"),
-    slug: formData.get("slug"),
-    excerpt: formData.get("excerpt"),
-    content: formData.get("content"),
-    readTime: formData.get("readTime") ?? "",
-    language: formData.get("language"),
-    tags: formData.get("tags") ?? "",
-    published: formData.get("published") === "on",
-  };
-
   let validated: z.infer<typeof PostSchema>;
   try {
-    validated = PostSchema.parse(raw);
+    validated = PostSchema.parse(parseForm(formData));
   } catch (err) {
     if (err instanceof z.ZodError) {
       return { error: err.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join(" | ") };
@@ -103,23 +80,15 @@ export async function updatePost(id: string, formData: FormData): Promise<{ erro
     return { error: "Validation failed" };
   }
 
-  const readTime = validated.readTime || calcReadTime(validated.content);
-  const tags = JSON.stringify(
-    validated.tags.split(",").map((t) => t.trim()).filter(Boolean)
-  );
-
   try {
     await prisma.post.update({
       where: { id },
       data: {
         title: validated.title,
         slug: validated.slug,
-        excerpt: validated.excerpt,
-        content: validated.content,
-        readTime,
-        language: validated.language,
-        tags,
+        content: cleanContent(validated.content),
         published: validated.published,
+        date: validated.date,
       },
     });
   } catch (err) {
