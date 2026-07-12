@@ -74,6 +74,7 @@ export async function createPost(formData: FormData): Promise<{ error: string } 
     return { error: "Database error — check server logs" };
   }
 
+  revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath("/admin/blog");
   redirect("/admin/blog");
@@ -126,6 +127,7 @@ export async function updatePost(id: string, formData: FormData): Promise<{ erro
     return { error: "Database error — check server logs" };
   }
 
+  revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath(`/blog/${validated.slug}`);
   revalidatePath("/admin/blog");
@@ -135,6 +137,7 @@ export async function updatePost(id: string, formData: FormData): Promise<{ erro
 export async function deletePost(id: string) {
   await requireAdmin();
   await prisma.post.delete({ where: { id } });
+  revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath("/admin/blog");
 }

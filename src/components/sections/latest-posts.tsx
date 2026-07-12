@@ -7,6 +7,8 @@ import { format } from "date-fns";
 import { ParsedPost } from "@/types";
 
 export function LatestPosts({ posts }: { posts: ParsedPost[] }) {
+  if (posts.length === 0) return null;
+
   return (
     <section className="py-24">
       <div className="container-blog">
