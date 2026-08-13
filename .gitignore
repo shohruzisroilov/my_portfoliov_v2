@@ -20,6 +20,10 @@
 .DS_Store
 *.pem
 
+# python bytecode from the .claude skill scripts
+__pycache__/
+*.pyc
+
 # debug
 npm-debug.log*
 yarn-debug.log*
