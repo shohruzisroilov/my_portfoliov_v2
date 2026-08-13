@@ -16,7 +16,7 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
           </h2>
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground/60 hover:text-accent transition-colors whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-accent transition-colors whitespace-nowrap"
           >
             View all
             <ArrowRight
@@ -35,7 +35,7 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
               className="group flex items-center justify-between gap-4 rounded-xl px-4 py-5 -mx-4 transition-colors duration-200 hover:bg-surface-soft/60"
             >
               <div className="min-w-0">
-                <time className="text-xs font-medium text-foreground/40">
+                <time className="text-xs font-medium text-muted-foreground">
                   {format(new Date(post.date), "d MMMM yyyy")}
                 </time>
                 <h3 className="mt-1 text-lg md:text-xl font-semibold leading-snug tracking-tight group-hover:text-accent transition-colors">

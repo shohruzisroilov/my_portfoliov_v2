@@ -12,6 +12,7 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        "muted-foreground": "var(--muted-foreground)",
         surface: {
           soft: "var(--surface-soft)",
           muted: "var(--surface-muted)",

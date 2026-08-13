@@ -8,6 +8,10 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import { Post } from "@/types";
 import { loadMorePosts } from "./actions";
 
+// How many batches load automatically on scroll before the reader has to ask
+// for more. Keeps the footer reachable on long archives.
+const AUTO_LOAD_LIMIT = 2;
+
 // Group a year's posts by month, newest month first
 function groupByMonth(list: Post[]) {
   const byMonth: Record<number, Post[]> = {};
@@ -48,14 +52,22 @@ export default function BlogClient({
     }
   }, [posts.length]);
 
-  // Load the next batch when the sentinel scrolls into view
+  // Auto-load the first few batches on scroll, then hand control over to the
+  // button. Loading forever kept pushing the footer — which holds the site's
+  // secondary navigation — out of reach.
+  const autoLoadsUsed = useRef(0);
+  const autoLoadExhausted = autoLoadsUsed.current >= AUTO_LOAD_LIMIT;
+
   useEffect(() => {
-    if (!hasMore) return;
+    if (!hasMore || autoLoadsUsed.current >= AUTO_LOAD_LIMIT) return;
     const el = sentinelRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !loading) loadMore();
+        if (entries[0].isIntersecting && !loading) {
+          autoLoadsUsed.current += 1;
+          loadMore();
+        }
       },
       { rootMargin: "200px" },
     );
@@ -85,7 +97,10 @@ export default function BlogClient({
       {/* Page header */}
       <div className="bg-surface-soft/40">
         <div className="container-portfolio py-7">
-          <h1 className="text-xl md:text-2xl font-bold tracking-[0.1em] uppercase text-center">
+          {/* Treated as a label, not a headline: this thin band names the
+              archive, while the month headings below carry the page's type
+              hierarchy. Sized above it, it competed with the post titles. */}
+          <h1 className="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-center text-muted-foreground">
             Blog
           </h1>
         </div>
@@ -103,7 +118,7 @@ export default function BlogClient({
                     <section key={year} className="space-y-8">
                       {/* Sticky year pill — stays visible while scrolling this year,
                           and swaps to the next year's pill as it scrolls in */}
-                      <div className="sticky top-20 z-20 inline-flex items-center px-4 py-1.5 rounded-full border border-border bg-surface-soft text-sm font-bold tracking-wide text-foreground shadow-sm">
+                      <div className="sticky top-20 z-20 inline-flex items-center px-4 py-1.5 rounded-full border border-border bg-surface-soft text-base font-bold tracking-wide text-foreground shadow-sm">
                         {year}
                       </div>
 
@@ -131,7 +146,7 @@ export default function BlogClient({
                                 >
                                   <div className="min-w-0">
                                     <div className="flex items-center gap-3 mb-1.5">
-                                      <time className="text-xs font-medium text-foreground/40">
+                                      <time className="text-xs font-medium text-muted-foreground">
                                         {format(new Date(post.date), "d MMMM yyyy")}
                                       </time>
                                     </div>
@@ -152,32 +167,51 @@ export default function BlogClient({
                     </section>
                   ))
                 ) : (
-                  <div className="py-20 text-center text-foreground/40 border border-dashed border-border rounded-2xl">
+                  <div className="py-20 text-center text-muted-foreground border border-dashed border-border rounded-2xl">
                     No posts found.
                   </div>
                 )}
               </AnimatePresence>
             </div>
 
-            {/* Infinite-scroll sentinel + loader */}
+            {/* Sentinel for the first auto-loads, then an explicit control */}
             {hasMore && (
               <div ref={sentinelRef} className="flex justify-center py-8">
-                <div className="flex items-center gap-2 text-foreground/40">
-                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.3s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.15s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce" />
-                </div>
+                {loading ? (
+                  <div
+                    className="flex items-center gap-2 text-muted-foreground"
+                    role="status"
+                    aria-label="Loading more posts"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce" />
+                  </div>
+                ) : (
+                  autoLoadExhausted && (
+                    <button
+                      onClick={loadMore}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border font-medium cursor-pointer hover:bg-surface-soft transition-colors"
+                    >
+                      Load more posts
+                      <span className="text-muted-foreground">
+                        {posts.length} / {total}
+                      </span>
+                    </button>
+                  )
+                )}
               </div>
             )}
           </div>
 
-          {/* Sidebar */}
-          <aside className="sticky top-20 space-y-6">
+          {/* Sidebar — above the list on mobile. Below it, the card sat after
+              the whole archive and was effectively unreachable. */}
+          <aside className="order-first lg:order-none lg:sticky lg:top-20 space-y-6">
             <div className="p-5 rounded-2xl bg-surface-soft/50 border border-border space-y-2">
               <h3 className="text-xs font-bold uppercase tracking-widest text-foreground">
                 Telegram
               </h3>
-              <p className="text-[13px] text-foreground/60 leading-relaxed">
+              <p className="text-[13px] text-muted-foreground leading-relaxed">
                 Find my latest articles and tutorials on my{" "}
                 <a
                   href="https://t.me/ShohruzIsroilov"

@@ -7,6 +7,7 @@ import { PostProgress } from "@/components/ui/post-progress";
 import { CopyEmail } from "@/components/ui/copy-email";
 import type { Metadata } from "next";
 import { marked } from "marked";
+import { highlightCodeBlocks } from "@/lib/highlight";
 import "./blog-content.css";
 
 marked.setOptions({ gfm: true, breaks: false });
@@ -88,6 +89,10 @@ export default async function BlogPostPage({
 
     if (!post) notFound();
 
+    const contentHtml = await highlightCodeBlocks(
+      marked.parse(cleanHtml(post.content)) as string,
+    );
+
     const postUrl = `${BASE_URL}/blog/${post.slug}`;
 
     const jsonLd = {
@@ -135,7 +140,7 @@ export default async function BlogPostPage({
             {/* Back button */}
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-foreground/40 hover:text-accent transition-colors mb-12 group"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors mb-12 group"
             >
               <ArrowLeft
                 size={16}
@@ -146,22 +151,23 @@ export default async function BlogPostPage({
 
             {/* Header */}
             <header className="mb-16">
-              <div className="flex items-center gap-4 text-sm text-foreground/40 mb-6">
+              <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
                 <span className="flex items-center gap-1.5">
                   <Calendar size={14} />
                   {format(new Date(post.date), "MMMM d, yyyy")}
                 </span>
               </div>
-              <h1 className="text-2xl md:text-3xl font-bold leading-tight">
+              <h1 className="text-3xl md:text-5xl font-bold leading-[1.1] tracking-tight text-balance">
                 {post.title}
               </h1>
             </header>
 
             {/* Content — old posts are markdown, new posts are Quill HTML;
-                marked renders markdown and passes raw HTML through unchanged. */}
+                marked renders markdown and passes raw HTML through unchanged,
+                then Shiki highlights whatever code blocks came out of either. */}
             <div
               className="blog-content max-w-none"
-              dangerouslySetInnerHTML={{ __html: marked.parse(cleanHtml(post.content)) as string }}
+              dangerouslySetInnerHTML={{ __html: contentHtml }}
             />
 
             {/* Footer Navigation */}
@@ -183,7 +189,7 @@ export default async function BlogPostPage({
                       return (
                         <Link
                           href={`/blog/${prevPost.slug}`}
-                          className="group flex items-center gap-2 text-xs font-bold text-foreground/40 uppercase tracking-widest hover:text-accent transition-colors"
+                          className="group flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest hover:text-accent transition-colors"
                           title={`Previous: ${prevPost.title}`}
                         >
                           <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:border-accent group-hover:bg-accent/5 transition-all">
@@ -224,7 +230,7 @@ export default async function BlogPostPage({
                       return (
                         <Link
                           href={`/blog/${nextPost.slug}`}
-                          className="group flex items-center gap-2 text-xs font-bold text-foreground/40 uppercase tracking-widest hover:text-accent transition-colors"
+                          className="group flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest hover:text-accent transition-colors"
                           title={`Next: ${nextPost.title}`}
                         >
                           <span className="hidden md:block">Next Post</span>
@@ -239,7 +245,7 @@ export default async function BlogPostPage({
                 </div>
               </div>
 
-              <div className="mt-16 text-center text-sm text-foreground/40">
+              <div className="mt-16 text-center text-sm text-muted-foreground">
                 Found a mistake? Please let me know at{" "}
                 <CopyEmail email="devshohruz@gmail.com" />
               </div>

@@ -15,7 +15,7 @@ export function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={copy}
-      className="absolute right-4 top-4 p-2 rounded-lg bg-background/50 border border-border text-foreground/40 hover:text-foreground transition-all backdrop-blur-sm"
+      className="absolute right-4 top-4 p-2 rounded-lg bg-background/50 border border-border text-muted-foreground hover:text-foreground transition-all backdrop-blur-sm"
       aria-label="Copy code"
     >
       {isCopied ? <Check size={14} /> : <Copy size={14} />}

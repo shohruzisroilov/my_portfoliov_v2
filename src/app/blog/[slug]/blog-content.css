@@ -106,6 +106,20 @@
   color: inherit;
 }
 
+/* Shiki writes both themes onto every token as CSS variables, so switching is
+   a pure CSS swap on the existing .dark class — no re-highlight, no client JS.
+   The block keeps the site's own surface background (set on .blog-content pre
+   above) rather than the theme's, so only the tokens carry colour. */
+.blog-content .shiki,
+.blog-content .shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .blog-content .shiki,
+.dark .blog-content .shiki span {
+  color: var(--shiki-dark);
+}
+
 .blog-content img {
   max-width: 100%;
   height: auto;
