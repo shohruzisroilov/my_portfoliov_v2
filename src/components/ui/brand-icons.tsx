@@ -32,6 +32,6 @@ export function BrandIcon({ path, size = 22 }: { path: string; size?: number }) 
 export const SOCIALS: { key: BrandKey; label: string; href: string }[] = [
   { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@shokhruzisroilov" },
   { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/shohruzisroilov/" },
-  { key: "telegram", label: "Telegram", href: "https://t.me/ShohruzIsroilov" },
+  { key: "telegram", label: "Telegram", href: "https://t.me/shohruzblog" },
   { key: "github", label: "GitHub", href: "https://github.com/shohruzisroilov" },
 ];

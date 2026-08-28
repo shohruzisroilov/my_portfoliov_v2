@@ -214,12 +214,12 @@ export default function BlogClient({
               <p className="text-[13px] text-muted-foreground leading-relaxed">
                 Find my latest articles and tutorials on my{" "}
                 <a
-                  href="https://t.me/ShohruzIsroilov"
+                  href="https://t.me/shohruzblog"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent hover:underline font-bold"
                 >
-                  @ShohruzIsroilov
+                  @shohruzblog
                 </a>{" "}
                 telegram channel.
               </p>
