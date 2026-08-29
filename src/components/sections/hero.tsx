@@ -27,7 +27,7 @@ export function Hero() {
     let delay = isDeleting ? 50 : 100;
 
     if (!isDeleting && text === current) {
-      delay = 1800; // pause when fully typed
+      delay = 1800;
     } else if (isDeleting && text === "") {
       delay = 400;
     }
@@ -51,21 +51,25 @@ export function Hero() {
   }, [text, isDeleting, roleIndex, prefersReducedMotion]);
 
   return (
-    <section className="relative flex-grow flex items-center py-16 md:py-20 overflow-hidden">
-      {/* Subtle background texture */}
+    <section className="relative flex-grow flex items-center py-20 md:py-28 overflow-hidden">
+      {/* Background texture */}
       <div className="pointer-events-none absolute inset-0 bg-dot-grid" aria-hidden="true" />
 
+      {/* Subtle gradient orb behind the photo */}
+      <div
+        className="pointer-events-none absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full opacity-[0.035] dark:opacity-[0.06] blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--foreground) 0%, transparent 70%)" }}
+        aria-hidden="true"
+      />
+
       <div className="container-portfolio w-full relative">
-        {/* The photo, name and role carry no entrance animation on purpose:
-            the <h1> is this page's LCP element, and fading it in from JS meant
-            it stayed invisible until hydration. Only the supporting rows below
-            animate, via CSS, so they run before JS arrives. */}
+        {/* Photo, name and role — no entrance animation to avoid LCP delay */}
         <div className="max-w-3xl">
-          {/* Top Section: Photo & Identity */}
-          <div className="flex flex-col md:flex-row items-center md:items-center gap-8 md:gap-12 mb-12">
+          {/* Identity row */}
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-14 mb-14">
             {/* Photo */}
             <div className="flex-shrink-0">
-              <div className="relative w-[150px] h-[150px] rounded-full overflow-hidden ring-1 ring-border shadow-lg shadow-black/5">
+              <div className="relative w-[140px] h-[140px] md:w-[160px] md:h-[160px] rounded-2xl overflow-hidden ring-1 ring-border">
                 <Image
                   src="/images/shohruz.jpg"
                   alt="Shohruz Isroilov"
@@ -77,25 +81,24 @@ export function Hero() {
             </div>
 
             {/* Identity Info */}
-            <div className="text-center md:text-left">
-              {/* Name & Surname */}
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-2 text-foreground">
+            <div className="text-center md:text-left flex-1">
+              {/* Name */}
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] mb-3 text-foreground tracking-tight">
                 Shohruz Isroilov
               </h1>
-              {/* Title / Role */}
-              <p className="text-xl md:text-2xl font-medium text-accent mb-6 h-8 md:h-9">
+
+              {/* Typewriter role */}
+              <p className="text-xl md:text-2xl font-semibold text-muted-foreground mb-1 h-8 md:h-9 tracking-tight">
                 {text}
                 {!prefersReducedMotion && (
-                  <span className="inline-block w-0.5 h-[1em] bg-accent ml-0.5 align-middle animate-caret" />
+                  <span className="inline-block w-0.5 h-[0.85em] bg-foreground/60 ml-0.5 align-middle animate-caret" />
                 )}
               </p>
 
-              {/* Social Icons */}
-              {/* -ml-[11px] cancels the first icon's centering padding so the
-                  row still aligns to the text above it on desktop. */}
+              {/* Social icons */}
               <div
-                className="flex items-center justify-center md:justify-start gap-1 md:-ml-[11px] animate-fade-up"
-                style={{ animationDelay: "60ms" }}
+                className="flex items-center justify-center md:justify-start gap-0.5 animate-fade-up"
+                style={{ animationDelay: "80ms" }}
               >
                 {SOCIALS.map((s) => (
                   <Link
@@ -104,48 +107,51 @@ export function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-accent hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200 active:scale-95"
                   >
-                    <BrandIcon path={LOGO[s.key]} size={22} />
+                    <BrandIcon path={LOGO[s.key]} size={18} />
                   </Link>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Bottom Section: Description & Buttons */}
+          {/* Description & CTA */}
           <div className="text-center md:text-left">
-            {/* Description */}
             <div
-              className="mb-10 max-w-2xl mx-auto md:mx-0 space-y-6 animate-fade-up"
-              style={{ animationDelay: "140ms" }}
+              className="mb-10 max-w-xl mx-auto md:mx-0 animate-fade-up"
+              style={{ animationDelay: "160ms" }}
             >
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 I write about what I&apos;m learning throughout my life and my
-                personal thoughts.
+                personal thoughts — programming, books, startups, and everything
+                in between.
               </p>
-
             </div>
 
-            {/* Buttons */}
+            {/* CTA Buttons */}
             <div
               className="flex flex-wrap items-center justify-center md:justify-start gap-3 animate-fade-up"
               style={{ animationDelay: "220ms" }}
             >
               <Link
                 href="/blog"
-                className="group inline-flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground rounded-full font-medium hover:opacity-90 transition-opacity"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-xl text-sm font-semibold hover:opacity-85 transition-opacity active:scale-[0.98]"
               >
                 Read the blog
-                <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight
+                  size={15}
+                  strokeWidth={2.5}
+                  className="group-hover:translate-x-0.5 transition-transform"
+                />
               </Link>
               <Link
                 href="https://www.youtube.com/@shokhruzisroilov"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium border border-border text-foreground hover:bg-surface-soft transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-border text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all active:scale-[0.98]"
               >
-                <BrandIcon path={LOGO.youtube} size={18} />
+                <BrandIcon path={LOGO.youtube} size={16} />
                 Subscribe
               </Link>
             </div>

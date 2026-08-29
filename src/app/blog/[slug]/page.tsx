@@ -4,7 +4,6 @@ import { format } from "date-fns";
 import Link from "next/link";
 import { ArrowLeft, Calendar, ArrowRight, Grid } from "lucide-react";
 import { PostProgress } from "@/components/ui/post-progress";
-import { CopyEmail } from "@/components/ui/copy-email";
 import type { Metadata } from "next";
 import { marked } from "marked";
 import { highlightCodeBlocks } from "@/lib/highlight";
@@ -135,44 +134,50 @@ export default async function BlogPostPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
         />
         <PostProgress />
-        <article className="py-24 animate-in fade-in duration-700">
+        <article className="animate-fade-in py-16 md:py-20">
           <div className="container-blog">
-            {/* Back button */}
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors mb-12 group"
-            >
-              <ArrowLeft
-                size={16}
-                className="group-hover:-translate-x-1 transition-transform"
-              />
-              Back to Blog
-            </Link>
+            {/* Breadcrumb / Back */}
+            <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-10" aria-label="Breadcrumb">
+              <Link
+                href="/blog"
+                className="group inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+              >
+                <ArrowLeft
+                  size={13}
+                  strokeWidth={2.5}
+                  className="group-hover:-translate-x-0.5 transition-transform"
+                />
+                Blog
+              </Link>
+              <span className="text-border" aria-hidden="true">/</span>
+              <span className="text-foreground/50 truncate max-w-[200px]">{post.title}</span>
+            </nav>
 
             {/* Header */}
-            <header className="mb-16">
-              <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
-                <span className="flex items-center gap-1.5">
-                  <Calendar size={14} />
+            <header className="mb-12">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground mb-5">
+                <Calendar size={12} strokeWidth={2} />
+                <time dateTime={new Date(post.date).toISOString()}>
                   {format(new Date(post.date), "MMMM d, yyyy")}
-                </span>
+                </time>
               </div>
-              <h1 className="text-3xl md:text-5xl font-bold leading-[1.1] tracking-tight text-balance">
+              <h1 className="text-3xl md:text-[2.75rem] font-bold leading-[1.1] tracking-tight text-balance text-foreground">
                 {post.title}
               </h1>
             </header>
 
-            {/* Content — old posts are markdown, new posts are Quill HTML;
-                marked renders markdown and passes raw HTML through unchanged,
-                then Shiki highlights whatever code blocks came out of either. */}
+            {/* Divider */}
+            <div className="h-px bg-border mb-12" />
+
+            {/* Content */}
             <div
               className="blog-content max-w-none"
               dangerouslySetInnerHTML={{ __html: contentHtml }}
             />
 
             {/* Footer Navigation */}
-            <footer className="mt-20 pt-12 border-t border-border">
-              <div className="flex items-center justify-between md:grid md:grid-cols-3 gap-4 md:gap-8">
+            <footer className="mt-16 pt-10 border-t border-border">
+              <div className="flex items-center justify-between md:grid md:grid-cols-3 gap-4 md:gap-6">
                 {/* Previous Post (Older) */}
                 <div className="flex justify-start">
                   {(() => {
@@ -189,17 +194,17 @@ export default async function BlogPostPage({
                       return (
                         <Link
                           href={`/blog/${prevPost.slug}`}
-                          className="group flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest hover:text-accent transition-colors"
+                          className="group flex items-center gap-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
                           title={`Previous: ${prevPost.title}`}
                         >
-                          <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:border-accent group-hover:bg-accent/5 transition-all">
-                            <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+                          <div className="w-9 h-9 rounded-xl border border-border flex items-center justify-center group-hover:border-foreground/20 group-hover:bg-surface-soft transition-all">
+                            <ArrowLeft size={15} strokeWidth={2.5} className="group-hover:-translate-x-0.5 transition-transform" />
                           </div>
-                          <span className="hidden md:block">Previous Post</span>
+                          <span className="hidden md:block">Previous</span>
                         </Link>
                       );
                     }
-                    return <div className="w-10 md:w-auto" />; // Placeholder
+                    return <div className="w-9 md:w-auto" />;
                   })()}
                 </div>
 
@@ -207,10 +212,10 @@ export default async function BlogPostPage({
                 <div className="flex justify-center">
                   <Link
                     href="/blog"
-                    className="flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 rounded-full bg-surface-soft border border-border text-xs md:text-sm font-bold hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all group shadow-sm"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-soft border border-border text-xs font-semibold hover:bg-surface-muted transition-all"
                   >
-                    <Grid size={16} className="group-hover:rotate-90 transition-transform duration-500" />
-                    See All
+                    <Grid size={14} strokeWidth={2} />
+                    All posts
                   </Link>
                 </div>
 
@@ -230,24 +235,34 @@ export default async function BlogPostPage({
                       return (
                         <Link
                           href={`/blog/${nextPost.slug}`}
-                          className="group flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest hover:text-accent transition-colors"
+                          className="group flex items-center gap-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
                           title={`Next: ${nextPost.title}`}
                         >
-                          <span className="hidden md:block">Next Post</span>
-                          <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:border-accent group-hover:bg-accent/5 transition-all">
-                            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                          <span className="hidden md:block">Next</span>
+                          <div className="w-9 h-9 rounded-xl border border-border flex items-center justify-center group-hover:border-foreground/20 group-hover:bg-surface-soft transition-all">
+                            <ArrowRight size={15} strokeWidth={2.5} className="group-hover:translate-x-0.5 transition-transform" />
                           </div>
                         </Link>
                       );
                     }
-                    return <div className="w-10 md:w-auto" />; // Placeholder
+                    return <div className="w-9 md:w-auto" />;
                   })()}
                 </div>
               </div>
 
-              <div className="mt-16 text-center text-sm text-muted-foreground">
-                Found a mistake? Please let me know at{" "}
-                <CopyEmail email="devshohruz@gmail.com" />
+              {/* Contact note */}
+              <div className="mt-12 p-5 rounded-2xl border border-border bg-surface-soft/40 text-center">
+                <p className="text-sm text-muted-foreground">
+                  Found a mistake or have a thought?{" "}
+                  <a
+                    href="https://t.me/Shohruz_Isroilov"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-foreground hover:underline underline-offset-2"
+                  >
+                    @Shohruz_Isroilov
+                  </a>
+                </p>
               </div>
             </footer>
           </div>

@@ -7,45 +7,54 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
   if (!posts.length) return null;
 
   return (
-    <section>
+    <section className="border-t border-border">
       <div className="container-portfolio py-16 md:py-20">
         {/* Header */}
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-            Latest blog
-          </h2>
+        <div className="flex items-center justify-between gap-4 mb-10">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+              Latest posts
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              Recent writing from the blog
+            </p>
+          </div>
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-accent transition-colors whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap shrink-0"
           >
             View all
             <ArrowRight
-              size={16}
+              size={14}
+              strokeWidth={2.5}
               className="group-hover:translate-x-0.5 transition-transform"
             />
           </Link>
         </div>
 
         {/* Posts */}
-        <div className="divide-y divide-border border-t border-border">
-          {posts.map((post) => (
+        <div className="space-y-1">
+          {posts.map((post, i) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group flex items-center justify-between gap-4 rounded-xl px-4 py-5 -mx-4 transition-colors duration-200 hover:bg-surface-soft/60"
+              className="group flex items-center justify-between gap-6 rounded-2xl px-5 py-5 -mx-5 transition-all duration-200 hover:bg-surface-soft"
             >
-              <div className="min-w-0">
-                <time className="text-xs font-medium text-muted-foreground">
-                  {format(new Date(post.date), "d MMMM yyyy")}
+              <div className="min-w-0 flex-1">
+                <time className="text-xs font-medium text-muted-foreground/70 tabular-nums">
+                  {format(new Date(post.date), "MMM d, yyyy")}
                 </time>
-                <h3 className="mt-1 text-lg md:text-xl font-semibold leading-snug tracking-tight group-hover:text-accent transition-colors">
+                <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-tight text-foreground group-hover:text-foreground transition-colors">
                   {post.title}
                 </h3>
               </div>
-              <ArrowRight
-                size={20}
-                className="shrink-0 text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-              />
+              <div className="shrink-0 w-8 h-8 rounded-full border border-border flex items-center justify-center text-muted-foreground group-hover:border-foreground/20 group-hover:text-foreground transition-all duration-200">
+                <ArrowRight
+                  size={14}
+                  strokeWidth={2.5}
+                  className="group-hover:translate-x-0.5 transition-transform"
+                />
+              </div>
             </Link>
           ))}
         </div>

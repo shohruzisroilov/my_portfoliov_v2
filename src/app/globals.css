@@ -3,35 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #000000;
+  --background: #FAFAFA;
+  --foreground: #0A0A0A;
   /* Secondary text: dates, captions, labels. A fixed value rather than an
      opacity on --foreground, because the same opacity yields a different
      contrast ratio in each theme. 7.00:1 on --background, 6.42:1 on
      --surface-soft — passes WCAG AA on both. */
-  --muted-foreground: #595959;
-  --surface-soft: #F5F5F5;
-  --surface-muted: #EBEBEB;
+  --muted-foreground: #6B6B6B;
+  --surface-soft: #F0F0F0;
+  --surface-muted: #E8E8E8;
   /* Full-emphasis text: hover and active states resolve from
      --muted-foreground up to this. */
-  --accent: #000000;
-  --accent-foreground: #FFFFFF;
-  --border: rgba(0, 0, 0, 0.12);
+  --accent: #0A0A0A;
+  --accent-foreground: #FAFAFA;
+  --border: rgba(0, 0, 0, 0.10);
+
+  /* Subtle tinted highlight for cards on hover */
+  --surface-hover: rgba(0, 0, 0, 0.03);
 
   --font-inter: 'Inter', sans-serif;
   --font-geist: 'Geist', sans-serif;
+
+  /* Radius tokens */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #FFFFFF;
+  --background: #0A0A0A;
+  --foreground: #F5F5F5;
   /* 8.33:1 on --background, 7.30:1 on --surface-soft. */
-  --muted-foreground: #A3A3A3;
-  --surface-soft: #141414;
-  --surface-muted: #1F1F1F;
-  --accent: #FFFFFF;
-  --accent-foreground: #000000;
-  --border: rgba(255, 255, 255, 0.14);
+  --muted-foreground: #8A8A8A;
+  --surface-soft: #161616;
+  --surface-muted: #212121;
+  --accent: #F5F5F5;
+  --accent-foreground: #0A0A0A;
+  --border: rgba(255, 255, 255, 0.10);
+  --surface-hover: rgba(255, 255, 255, 0.04);
 }
 
 @layer base {
@@ -56,7 +66,7 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -89,6 +99,25 @@
   .divider {
     @apply h-[1px] w-full bg-border;
   }
+
+  /* Reusable card style */
+  .card {
+    @apply rounded-2xl border border-border bg-surface-soft p-5 transition-all duration-200;
+  }
+
+  .card:hover {
+    @apply border-border bg-surface-soft;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .card:hover {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Pill badge */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-border bg-surface-soft text-muted-foreground;
+  }
 }
 
 @layer utilities {
@@ -100,13 +129,24 @@
      Uses --border so it adapts to light/dark automatically. */
   .bg-dot-grid {
     background-image: radial-gradient(var(--border) 1px, transparent 1px);
-    background-size: 22px 22px;
-    -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 42%, #000 30%, transparent 100%);
-    mask-image: radial-gradient(ellipse 65% 55% at 50% 42%, #000 30%, transparent 100%);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 100%);
+  }
+
+  /* Softer noise texture for subtle backgrounds */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
   }
 
   .animate-fade-up {
-    animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* A text caret blinks on/off on a ~1s beat. Tailwind's animate-pulse is a
@@ -114,26 +154,44 @@
   .animate-caret {
     animation: caret-blink 1s steps(1, end) infinite;
   }
+
+  /* Shimmer effect for interactive elements */
+  .hover-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .hover-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .hover-shimmer:hover::after {
+    transform: translateX(100%);
+  }
 }
 
 @keyframes caret-blink {
-  0%, 50% {
-    opacity: 1;
-  }
-  50.01%, 100% {
-    opacity: 0;
-  }
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Loading bar animation */
@@ -143,9 +201,15 @@
   100% { width: 0%; margin-left: 100%; }
 }
 
+/* Subtle float animation for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
 /* Custom scrollbar for a clean look */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -153,5 +217,17 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-border rounded-full hover:bg-accent transition-colors;
+  background: var(--border);
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Selection color */
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
 }

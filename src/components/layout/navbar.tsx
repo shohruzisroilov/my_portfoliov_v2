@@ -18,23 +18,41 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border">
-        <nav className="container-portfolio flex items-center justify-between h-16">
+      <header
+        className={cn(
+          "sticky top-0 z-50 w-full transition-all duration-300",
+          scrolled
+            ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-sm shadow-black/[0.04]"
+            : "bg-background/60 backdrop-blur-md border-b border-transparent"
+        )}
+      >
+        <nav className="container-portfolio flex items-center justify-between h-[60px]">
+          {/* Brand */}
           <Link
             href="/"
-            className="font-geist text-xl tracking-tight hover:opacity-80 transition-opacity"
+            className="group font-geist text-[17px] tracking-tight hover:opacity-90 transition-opacity"
           >
-            <span className="font-medium text-muted-foreground">Shohruz&apos;s</span>{" "}
+            <span className="font-medium text-muted-foreground group-hover:text-muted-foreground transition-colors">
+              Shohruz&apos;s
+            </span>{" "}
             <span className="font-bold text-foreground">blog</span>
           </Link>
 
-          <div className="flex items-center gap-4 md:gap-8">
-            <ul className="hidden md:flex items-center gap-6">
+          {/* Desktop nav */}
+          <div className="flex items-center gap-2 md:gap-6">
+            <ul className="hidden md:flex items-center gap-1">
               {navItems.map((item) => {
                 const isActive =
                   pathname === item.path || pathname?.startsWith(`${item.path}/`);
@@ -43,16 +61,19 @@ export function Navbar() {
                     <Link
                       href={item.path}
                       className={cn(
-                        "text-sm font-medium transition-colors hover:text-accent",
-                        isActive ? "text-foreground" : "text-muted-foreground"
+                        "relative px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200",
+                        isActive
+                          ? "text-foreground bg-surface-soft"
+                          : "text-muted-foreground hover:text-foreground hover:bg-surface-soft/60"
                       )}
                     >
                       {item.label}
                       {isActive && (
-                        <motion.div
-                          layoutId="nav-underline"
-                          className="h-px bg-accent mt-0.5"
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="absolute inset-0 rounded-lg bg-surface-soft -z-10"
                           initial={false}
+                          transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                         />
                       )}
                     </Link>
@@ -61,70 +82,107 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
+              {/* Theme toggle */}
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="inline-flex h-11 w-11 items-center justify-center cursor-pointer rounded-md hover:bg-surface-soft transition-all active:scale-95 border border-border"
+                className="inline-flex h-9 w-9 items-center justify-center cursor-pointer rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200 active:scale-95"
                 aria-label="Toggle theme"
               >
-                {/* The icon depends on the resolved theme, so it can only be
-                    rendered after mount. The button keeps its size either way
-                    so the header doesn't shift when hydration lands. */}
                 {mounted ? (
-                  theme === "dark" ? <Sun size={18} /> : <Moon size={18} />
+                  theme === "dark" ? (
+                    <Sun size={16} strokeWidth={2} />
+                  ) : (
+                    <Moon size={16} strokeWidth={2} />
+                  )
                 ) : (
-                  <span className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <span className="h-4 w-4" aria-hidden="true" />
                 )}
               </button>
 
+              {/* Mobile hamburger */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="inline-flex h-11 w-11 items-center justify-center cursor-pointer md:hidden rounded-md hover:bg-surface-soft transition-colors border border-border"
+                className="inline-flex h-9 w-9 items-center justify-center cursor-pointer md:hidden rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
                 aria-label={isOpen ? "Close menu" : "Open menu"}
                 aria-expanded={isOpen}
               >
-                {isOpen ? <X size={18} /> : <Menu size={18} />}
+                <AnimatePresence mode="wait" initial={false}>
+                  {isOpen ? (
+                    <motion.span
+                      key="close"
+                      initial={{ rotate: -90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: 90, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      <X size={16} strokeWidth={2} />
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="menu"
+                      initial={{ rotate: 90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: -90, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      <Menu size={16} strokeWidth={2} />
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </button>
             </div>
           </div>
         </nav>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             onClick={() => setIsOpen(false)}
-            className="md:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-xl z-[60] overflow-y-auto"
+            className="md:hidden fixed inset-0 top-[60px] bg-background/98 backdrop-blur-2xl z-[60] overflow-y-auto"
           >
-            <div 
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.2, delay: 0.05 }}
               onClick={(e) => e.stopPropagation()}
-              className="container-portfolio py-12 flex flex-col items-center gap-8 text-center"
+              className="container-portfolio py-10 flex flex-col items-center gap-6 text-center"
             >
               {navItems.map((item, index) => (
                 <motion.div
                   key={item.path}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  transition={{ delay: 0.08 + index * 0.06 }}
                 >
                   <Link
                     href={item.path}
                     onClick={() => setIsOpen(false)}
                     className={cn(
-                      "text-3xl font-bold transition-all hover:text-accent active:scale-95",
-                      pathname === item.path ? "text-accent" : "text-muted-foreground"
+                      "text-4xl font-bold tracking-tight transition-colors",
+                      pathname === item.path
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {item.label}
                   </Link>
                 </motion.div>
               ))}
-              
-              <div className="mt-8 pt-8 border-t border-border w-full flex justify-center gap-2">
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.25 }}
+                className="mt-6 pt-6 border-t border-border w-full flex justify-center gap-1"
+              >
                 {SOCIALS.map((s) => (
                   <Link
                     key={s.key}
@@ -133,13 +191,13 @@ export function Navbar() {
                     rel="noopener noreferrer"
                     aria-label={s.label}
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-accent transition-colors"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
                   >
-                    <BrandIcon path={LOGO[s.key]} size={22} />
+                    <BrandIcon path={LOGO[s.key]} size={20} />
                   </Link>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

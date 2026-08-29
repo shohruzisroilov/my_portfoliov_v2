@@ -2,15 +2,17 @@ import Link from "next/link";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 
 export function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-border bg-surface-soft/40">
-      <div className="container-portfolio py-12">
+    <footer className="border-t border-border">
+      <div className="container-portfolio py-10 md:py-12">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
           {/* Brand */}
-          <div className="max-w-sm">
+          <div className="max-w-xs">
             <Link
               href="/"
-              className="font-geist text-lg tracking-tight"
+              className="font-geist text-[17px] tracking-tight hover:opacity-80 transition-opacity"
             >
               <span className="font-medium text-muted-foreground">Shohruz&apos;s</span>{" "}
               <span className="font-bold text-foreground">blog</span>
@@ -19,42 +21,71 @@ export function Footer() {
               Notes on programming, books, startups, and the lessons I learn
               along the way.
             </p>
+
+            {/* Social icons */}
+            <div className="flex items-center gap-1 mt-5 -ml-1.5">
+              {SOCIALS.map((s) => (
+                <Link
+                  key={s.key}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
+                >
+                  <BrandIcon path={LOGO[s.key]} size={16} />
+                </Link>
+              ))}
+            </div>
           </div>
 
-          {/* Nav + Social */}
+          {/* Nav links */}
           <div className="flex flex-col sm:flex-row gap-10 sm:gap-16">
-            <nav className="flex flex-col gap-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            <nav className="flex flex-col gap-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
                 Explore
               </span>
-              <Link href="/" className="text-sm text-muted-foreground hover:text-accent transition-colors w-fit">
+              <Link
+                href="/"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
+              >
                 Home
               </Link>
-              <Link href="/blog" className="text-sm text-muted-foreground hover:text-accent transition-colors w-fit">
+              <Link
+                href="/blog"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
+              >
                 Blog
               </Link>
             </nav>
 
-            <div className="flex flex-col gap-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                Elsewhere
+            <nav className="flex flex-col gap-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
+                Contact
               </span>
-              <div className="flex items-center gap-2">
-                {SOCIALS.map((s) => (
-                  <Link
-                    key={s.key}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-muted-foreground hover:text-accent hover:border-accent/40 transition-colors"
-                  >
-                    <BrandIcon path={LOGO[s.key]} size={18} />
-                  </Link>
-                ))}
-              </div>
-            </div>
+              <a
+                href="https://t.me/shohruzblog"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
+              >
+                Telegram
+              </a>
+              <a
+                href="https://www.youtube.com/@shokhruzisroilov"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
+              >
+                YouTube
+              </a>
+            </nav>
           </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="mt-10 pt-6 border-t border-border flex items-center justify-center text-xs text-muted-foreground/60">
+          <span>© {year} Shohruz Isroilov. All rights reserved.</span>
         </div>
       </div>
     </footer>
