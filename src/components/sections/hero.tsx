@@ -6,24 +6,30 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 import { useMediaQuery } from "@/lib/hooks/use-media-query";
-
-const ROLES = ["Frontend Developer", "Software Engineer", "Frontend Teacher"];
+import { useLanguage } from "@/components/layout/language-provider";
 
 export function Hero() {
+  const { t } = useLanguage();
+  const roles = t.hero.roles;
   const [text, setText] = useState("");
   const [roleIndex, setRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  // The typewriter is driven by JS timers, so the CSS reduced-motion block in
-  // globals.css can't stop it. Check the query here and hold on a single role.
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  // Reset typewriter when language changes
+  useEffect(() => {
+    setText("");
+    setRoleIndex(0);
+    setIsDeleting(false);
+  }, [roles]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      setText(ROLES[0]);
+      setText(roles[0] || "");
       return;
     }
 
-    const current = ROLES[roleIndex];
+    const current = roles[roleIndex] || roles[0] || "";
     let delay = isDeleting ? 50 : 100;
 
     if (!isDeleting && text === current) {
@@ -37,7 +43,7 @@ export function Hero() {
         setIsDeleting(true);
       } else if (isDeleting && text === "") {
         setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
       } else {
         setText(
           isDeleting
@@ -48,7 +54,7 @@ export function Hero() {
     }, delay);
 
     return () => clearTimeout(timeout);
-  }, [text, isDeleting, roleIndex, prefersReducedMotion]);
+  }, [text, isDeleting, roleIndex, prefersReducedMotion, roles]);
 
   return (
     <section className="relative flex-grow flex items-center py-20 md:py-28 overflow-hidden">
@@ -63,7 +69,7 @@ export function Hero() {
       />
 
       <div className="container-portfolio w-full relative">
-        {/* Photo, name and role — no entrance animation to avoid LCP delay */}
+        {/* Photo, name and role */}
         <div className="max-w-3xl">
           {/* Identity row */}
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-14 mb-14">
@@ -123,9 +129,7 @@ export function Hero() {
               style={{ animationDelay: "160ms" }}
             >
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                I write about what I&apos;m learning throughout my life and my
-                personal thoughts — programming, books, startups, and everything
-                in between.
+                {t.hero.bio}
               </p>
             </div>
 
@@ -138,7 +142,7 @@ export function Hero() {
                 href="/blog"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-xl text-sm font-semibold hover:opacity-85 transition-opacity active:scale-[0.98]"
               >
-                Read the blog
+                {t.hero.readBlog}
                 <ArrowRight
                   size={15}
                   strokeWidth={2.5}
@@ -152,7 +156,7 @@ export function Hero() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-border text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all active:scale-[0.98]"
               >
                 <BrandIcon path={LOGO.youtube} size={16} />
-                Subscribe
+                {t.hero.subscribe}
               </Link>
             </div>
           </div>

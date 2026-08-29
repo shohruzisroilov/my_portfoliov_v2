@@ -118,6 +118,7 @@ const jsonLd = {
 };
 
 import { ConditionalLayout } from "@/components/layout/conditional-layout";
+import { LanguageProvider } from "@/components/layout/language-provider";
 
 export default function RootLayout({
   children,
@@ -125,7 +126,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="uz" suppressHydrationWarning>
       <body
         className={cn(
           inter.variable,
@@ -143,8 +144,10 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <ConditionalLayout>{children}</ConditionalLayout>
-          <Analytics />
+          <LanguageProvider>
+            <ConditionalLayout>{children}</ConditionalLayout>
+            <Analytics />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

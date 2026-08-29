@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
+import { useLanguage } from "@/components/layout/language-provider";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="border-t border-border">
@@ -15,11 +19,10 @@ export function Footer() {
               className="font-geist text-[17px] tracking-tight hover:opacity-80 transition-opacity"
             >
               <span className="font-medium text-muted-foreground">Shohruz&apos;s</span>{" "}
-              <span className="font-bold text-foreground">blog</span>
+              <span className="font-bold text-foreground">{t.nav.brandSub}</span>
             </Link>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              Notes on programming, books, startups, and the lessons I learn
-              along the way.
+              {t.footer.bio}
             </p>
 
             {/* Social icons */}
@@ -43,25 +46,25 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row gap-10 sm:gap-16">
             <nav className="flex flex-col gap-2.5">
               <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
-                Explore
+                {t.footer.explore}
               </span>
               <Link
                 href="/"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
               >
-                Home
+                {t.footer.home}
               </Link>
               <Link
                 href="/blog"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
               >
-                Blog
+                {t.footer.blog}
               </Link>
             </nav>
 
             <nav className="flex flex-col gap-2.5">
               <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
-                Contact
+                {t.footer.contact}
               </span>
               <a
                 href="https://t.me/shohruzblog"
@@ -85,7 +88,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 pt-6 border-t border-border flex items-center justify-center text-xs text-muted-foreground/60">
-          <span>© {year} Shohruz Isroilov. All rights reserved.</span>
+          <span>© {year} Shohruz Isroilov. {t.footer.rightsReserved}</span>
         </div>
       </div>
     </footer>

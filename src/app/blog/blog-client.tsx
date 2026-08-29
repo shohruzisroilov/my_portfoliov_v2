@@ -2,11 +2,11 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { format } from "date-fns";
 import { ArrowRight } from "lucide-react";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Post } from "@/types";
 import { loadMorePosts } from "./actions";
+import { useLanguage } from "@/components/layout/language-provider";
 
 // How many batches load automatically on scroll before the reader has to ask
 // for more. Keeps the footer reachable on long archives.
@@ -33,6 +33,7 @@ export default function BlogClient({
   initialPosts: Post[];
   total: number;
 }) {
+  const { t, formatDate } = useLanguage();
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [loading, setLoading] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -94,10 +95,10 @@ export default function BlogClient({
       <div className="border-b border-border bg-surface-soft/30">
         <div className="container-portfolio py-8 md:py-10">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Blog
+            {t.blog.title}
           </h1>
           <p className="text-muted-foreground mt-2 text-sm md:text-base max-w-md">
-            Articles on programming, frontend, books, and lessons along the way.
+            {t.blog.subtitle}
           </p>
         </div>
       </div>
@@ -123,7 +124,7 @@ export default function BlogClient({
                       {groupByMonth(byYear[year]).map(({ month, posts: monthPosts }) => (
                         <div key={month} className="space-y-1">
                           <h2 className="text-base font-semibold text-muted-foreground mb-3 tracking-tight">
-                            {format(new Date(monthPosts[0].date), "MMMM")}
+                            {formatDate(monthPosts[0].date, "MMMM")}
                           </h2>
 
                           <div className="space-y-0.5">
@@ -143,7 +144,7 @@ export default function BlogClient({
                                 >
                                   <div className="min-w-0 flex-1">
                                     <time className="text-[11px] font-medium text-muted-foreground/60 tabular-nums uppercase tracking-wide">
-                                      {format(new Date(post.date), "MMM d")}
+                                      {formatDate(post.date, "MMM d")}
                                     </time>
                                     <h3 className="text-[15px] md:text-base font-semibold group-hover:text-foreground transition-colors leading-snug tracking-tight mt-0.5">
                                       {post.title}
@@ -162,7 +163,7 @@ export default function BlogClient({
                   ))
                 ) : (
                   <div className="py-20 text-center text-muted-foreground border border-dashed border-border rounded-2xl">
-                    <p className="text-sm">No posts yet. Check back soon.</p>
+                    <p className="text-sm">{t.blog.noPosts}</p>
                   </div>
                 )}
               </AnimatePresence>
@@ -187,7 +188,7 @@ export default function BlogClient({
                       onClick={loadMore}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-sm font-medium cursor-pointer hover:bg-surface-soft transition-all active:scale-[0.98]"
                     >
-                      Load more
+                      {t.blog.loadMore}
                       <span className="text-muted-foreground text-xs">
                         {posts.length} / {total}
                       </span>
@@ -208,20 +209,20 @@ export default function BlogClient({
                   </svg>
                 </span>
                 <h3 className="text-sm font-semibold">
-                  Telegram Channel
+                  {t.blog.telegramTitle}
                 </h3>
               </div>
               <p className="text-[13px] text-muted-foreground leading-relaxed">
-                Get my latest articles first on{" "}
+                {t.blog.telegramDesc}{" "}
                 <a
                   href="https://t.me/shohruzblog"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-foreground hover:underline underline-offset-2"
                 >
-                  @shohruzblog
+                  {t.blog.telegramChannelName}
                 </a>
-                .
+                {t.blog.telegramDescEnd}
               </p>
               <a
                 href="https://t.me/shohruzblog"
@@ -229,12 +230,10 @@ export default function BlogClient({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
               >
-                Join channel
+                {t.blog.joinChannel}
                 <ArrowRight size={12} strokeWidth={2.5} />
               </a>
             </div>
-
-          
           </aside>
         </div>
       </div>

@@ -8,14 +8,13 @@ import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
-
-const navItems = [
-  { path: "/blog", label: "Blog" },
-];
+import { useLanguage } from "@/components/layout/language-provider";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
 export function Navbar() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
+  const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -27,6 +26,10 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const navItems = [
+    { path: "/blog", label: t.nav.blog },
+  ];
 
   return (
     <>
@@ -47,11 +50,11 @@ export function Navbar() {
             <span className="font-medium text-muted-foreground group-hover:text-muted-foreground transition-colors">
               Shohruz&apos;s
             </span>{" "}
-            <span className="font-bold text-foreground">blog</span>
+            <span className="font-bold text-foreground">{t.nav.brandSub}</span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="flex items-center gap-2 md:gap-6">
+          <div className="flex items-center gap-2 md:gap-4">
             <ul className="hidden md:flex items-center gap-1">
               {navItems.map((item) => {
                 const isActive =
@@ -83,11 +86,14 @@ export function Navbar() {
             </ul>
 
             <div className="flex items-center gap-1.5">
+              {/* Language switcher */}
+              <LanguageSwitcher variant="desktop" />
+
               {/* Theme toggle */}
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                 className="inline-flex h-9 w-9 items-center justify-center cursor-pointer rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200 active:scale-95"
-                aria-label="Toggle theme"
+                aria-label={t.nav.toggleTheme}
               >
                 {mounted ? (
                   theme === "dark" ? (
@@ -104,7 +110,7 @@ export function Navbar() {
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="inline-flex h-9 w-9 items-center justify-center cursor-pointer md:hidden rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
-                aria-label={isOpen ? "Close menu" : "Open menu"}
+                aria-label={isOpen ? t.nav.menuClose : t.nav.menuOpen}
                 aria-expanded={isOpen}
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -177,11 +183,21 @@ export function Navbar() {
                 </motion.div>
               ))}
 
+              {/* Mobile Language Switcher */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="mt-2"
+              >
+                <LanguageSwitcher variant="mobile" />
+              </motion.div>
+
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.25 }}
-                className="mt-6 pt-6 border-t border-border w-full flex justify-center gap-1"
+                className="mt-4 pt-6 border-t border-border w-full flex justify-center gap-1"
               >
                 {SOCIALS.map((s) => (
                   <Link

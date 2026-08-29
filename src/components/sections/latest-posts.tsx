@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
-import { format } from "date-fns";
 import { ArrowRight } from "lucide-react";
 import { Post } from "@/types";
+import { useLanguage } from "@/components/layout/language-provider";
 
 export function LatestPosts({ posts }: { posts: Post[] }) {
+  const { t, formatDate } = useLanguage();
+
   if (!posts.length) return null;
 
   return (
@@ -13,17 +17,17 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
         <div className="flex items-center justify-between gap-4 mb-10">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              Latest posts
+              {t.latestPosts.title}
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Recent writing from the blog
+              {t.latestPosts.subtitle}
             </p>
           </div>
           <Link
             href="/blog"
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap shrink-0"
           >
-            View all
+            {t.latestPosts.viewAll}
             <ArrowRight
               size={14}
               strokeWidth={2.5}
@@ -42,7 +46,7 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
             >
               <div className="min-w-0 flex-1">
                 <time className="text-xs font-medium text-muted-foreground/70 tabular-nums">
-                  {format(new Date(post.date), "MMM d, yyyy")}
+                  {formatDate(post.date, "MMM d, yyyy")}
                 </time>
                 <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-tight text-foreground group-hover:text-foreground transition-colors">
                   {post.title}
