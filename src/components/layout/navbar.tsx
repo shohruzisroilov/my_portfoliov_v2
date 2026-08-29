@@ -48,7 +48,7 @@ export function Navbar() {
             className="group font-geist text-[17px] tracking-tight hover:opacity-90 transition-opacity"
           >
             <span className="font-medium text-muted-foreground group-hover:text-muted-foreground transition-colors">
-              Shohruz&apos;s
+              {t.nav.brandName}
             </span>{" "}
             <span className="font-bold text-foreground">{t.nav.brandSub}</span>
           </Link>

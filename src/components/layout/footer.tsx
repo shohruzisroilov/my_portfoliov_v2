@@ -18,7 +18,7 @@ export function Footer() {
               href="/"
               className="font-geist text-[17px] tracking-tight hover:opacity-80 transition-opacity"
             >
-              <span className="font-medium text-muted-foreground">Shohruz&apos;s</span>{" "}
+              <span className="font-medium text-muted-foreground">{t.nav.brandName}</span>{" "}
               <span className="font-bold text-foreground">{t.nav.brandSub}</span>
             </Link>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">

@@ -13,16 +13,17 @@ export const translations = {
   uz: {
     nav: {
       blog: "Blog",
+      brandName: "Shohruz",
       brandSub: "blogi",
-      toggleTheme: "Mavzuni o'zgartirish",
-      menuOpen: "Menuni ochish",
-      menuClose: "Menuni yopish",
+      toggleTheme: "Ko'rinishni o'zgartirish",
+      menuOpen: "Menyuni ochish",
+      menuClose: "Menyuni yopish",
       selectLanguage: "Tilni tanlang",
     },
     hero: {
-      roles: ["Frontend Dasturchi", "Software Engineer", "Frontend O'qituvchisi"],
-      bio: "Hayotim davomida o'rganayotgan narsalarim va shaxsiy fikrlarim haqida yozaman — dasturlash, kitoblar, startaplar va oraliqdagi barcha narsalar.",
-      readBlog: "Bloglarni o'qish",
+      roles: ["Frontend dasturchi", "Software Engineer", "Frontend o'qituvchi"],
+      bio: "Shaxsiy fikrlarim va o'rganayotgan narsalarimni sizlar bilan ham bo'lishmoqchiman.",
+      readBlog: "Blogni o'qish",
       subscribe: "Obuna bo'lish",
     },
     latestPosts: {
@@ -33,9 +34,9 @@ export const translations = {
     blog: {
       title: "Blog",
       subtitle: "Dasturlash, frontend, kitoblar va hayotiy saboqlar haqida maqolalar.",
-      noPosts: "Hali maqolalar yo'q. Tez orada tekshiring.",
+      noPosts: "Hali maqolalar yo'q. Tez orada qo'shiladi.",
       loadMore: "Yana yuklash",
-      telegramTitle: "Telegram Kanal",
+      telegramTitle: "Telegram kanali",
       telegramDesc: "Eng so'nggi maqolalarimni birinchilardan bo'lib",
       telegramChannelName: "@shohruzblog",
       telegramDescEnd: "kanalida o'qing.",
@@ -44,7 +45,7 @@ export const translations = {
       previous: "Oldingi",
       next: "Keyingi",
       allPosts: "Barcha maqolalar",
-      foundMistake: "Xatolik topsangiz yoki fikringiz bo'lsa?",
+      foundMistake: "Xatolik topdingizmi yoki fikringiz bormi?",
     },
     footer: {
       bio: "Dasturlash, kitoblar, startaplar va hayotiy saboqlar haqida qaydlar.",
@@ -63,15 +64,16 @@ export const translations = {
   ru: {
     nav: {
       blog: "Блог",
-      brandSub: "блог",
+      brandName: "Блог",
+      brandSub: "Shohruz",
       toggleTheme: "Сменить тему",
       menuOpen: "Открыть меню",
       menuClose: "Закрыть меню",
       selectLanguage: "Выберите язык",
     },
     hero: {
-      roles: ["Frontend-разработчик", "Software Engineer", "Преподаватель Frontend"],
-      bio: "Я пишу о том, что изучаю в течение жизни, и о своих личных мыслях — программирование, книги, стартапы и всё между ними.",
+      roles: ["Frontend-разработчик", "Software Engineer", "Преподаватель Frontend-разработки"],
+      bio: "Хочу поделиться с вами своими личными мыслями и тем, что изучаю.",
       readBlog: "Читать блог",
       subscribe: "Подписаться",
     },
@@ -84,8 +86,8 @@ export const translations = {
       title: "Блог",
       subtitle: "Статьи о программировании, фронтенде, книгах и жизненных уроках.",
       noPosts: "Пока нет статей. Заходите позже.",
-      loadMore: "Загрузить еще",
-      telegramTitle: "Telegram Канал",
+      loadMore: "Загрузить ещё",
+      telegramTitle: "Telegram-канал",
       telegramDesc: "Читайте мои свежие статьи первыми на канале",
       telegramChannelName: "@shohruzblog",
       telegramDescEnd: ".",
@@ -113,6 +115,7 @@ export const translations = {
   en: {
     nav: {
       blog: "Blog",
+      brandName: "Shohruz's",
       brandSub: "blog",
       toggleTheme: "Toggle theme",
       menuOpen: "Open menu",
@@ -120,8 +123,8 @@ export const translations = {
       selectLanguage: "Select language",
     },
     hero: {
-      roles: ["Frontend Developer", "Software Engineer", "Frontend Teacher"],
-      bio: "I write about what I'm learning throughout my life and my personal thoughts — programming, books, startups, and everything in between.",
+      roles: ["Frontend Developer", "Software Engineer", "Frontend Instructor"],
+      bio: "I want to share my personal thoughts and the things I'm learning with you.",
       readBlog: "Read the blog",
       subscribe: "Subscribe",
     },
