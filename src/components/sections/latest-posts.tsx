@@ -34,7 +34,7 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
 
         {/* Posts */}
         <div className="space-y-1">
-          {posts.map((post, i) => (
+          {posts.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
