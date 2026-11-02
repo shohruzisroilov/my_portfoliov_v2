@@ -8,6 +8,20 @@ const nextConfig = {
   },
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/bio",
+        destination: "/links",
+        permanent: true,
+      },
+      {
+        source: "/link",
+        destination: "/links",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

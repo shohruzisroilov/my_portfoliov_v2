@@ -60,6 +60,12 @@ export function Footer() {
               >
                 {t.footer.blog}
               </Link>
+              <Link
+                href="/links"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
+              >
+                {t.footer.links}
+              </Link>
             </nav>
 
             <nav className="flex flex-col gap-2.5">
@@ -67,12 +73,20 @@ export function Footer() {
                 {t.footer.contact}
               </span>
               <a
-                href="https://t.me/shohruzblog"
+                href="https://t.me/shohruzisroilov"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
               >
                 Telegram
+              </a>
+              <a
+                href="https://www.instagram.com/shokhruzisroilov/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
+              >
+                Instagram
               </a>
               <a
                 href="https://www.youtube.com/@shokhruzisroilov"

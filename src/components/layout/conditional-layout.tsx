@@ -7,8 +7,9 @@ import { Footer } from "@/components/layout/footer";
 export function ConditionalLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminPage = pathname?.startsWith("/admin") || pathname?.startsWith("/login");
+  const isLinksPage = pathname === "/links" || pathname === "/links/";
 
-  if (isAdminPage) {
+  if (isAdminPage || isLinksPage) {
     return <>{children}</>;
   }
 
