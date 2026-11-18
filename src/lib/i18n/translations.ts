@@ -13,6 +13,7 @@ export const translations = {
   uz: {
     nav: {
       blog: "Blog",
+      links: "Havolalar",
       brandName: "Shohruz",
       brandSub: "blogi",
       toggleTheme: "Ko'rinishni o'zgartirish",
@@ -21,8 +22,8 @@ export const translations = {
       selectLanguage: "Tilni tanlang",
     },
     hero: {
-      roles: ["Frontend dasturchi", "Software Engineer", "Frontend o'qituvchi"],
-      bio: "Shaxsiy fikrlarim va o'rganayotgan narsalarimni sizlar bilan ham bo'lishmoqchiman.",
+      roles: ["Founder at AsosSoft.uz", "Frontend dasturchi", "Software Engineer", "Frontend o'qituvchi"],
+      bio: "",
       readBlog: "Blogni o'qish",
       subscribe: "Obuna bo'lish",
     },
@@ -33,7 +34,7 @@ export const translations = {
     },
     blog: {
       title: "Blog",
-      subtitle: "Dasturlash, frontend, kitoblar va hayotiy saboqlar haqida maqolalar.",
+      subtitle: "",
       noPosts: "Hali maqolalar yo'q. Tez orada qo'shiladi.",
       loadMore: "Yana yuklash",
       telegramTitle: "Telegram kanali",
@@ -48,7 +49,7 @@ export const translations = {
       foundMistake: "Xatolik topdingizmi yoki fikringiz bormi?",
     },
     footer: {
-      bio: "Dasturlash, kitoblar, startaplar va hayotiy saboqlar haqida qaydlar.",
+      bio: "",
       explore: "Bo'limlar",
       contact: "Aloqa",
       home: "Bosh sahifa",
@@ -64,7 +65,7 @@ export const translations = {
     links: {
       pageTitle: "Havolalar",
       title: "Shohruz Isroilov",
-      badge: "Frontend dasturchi",
+      badge: "Founder at AsosSoft.uz",
       bio: "Mening barcha ijtimoiy tarmoqlarim, loyihalarim va rasmiy havolalarim bir sahifada.",
       backHome: "Bosh sahifa",
       share: "Ulashish",
@@ -78,23 +79,23 @@ export const translations = {
       platforms: {
         instagram: {
           title: "Instagram",
-          handle: "@shokhruzisroilov",
-          desc: "Kundalik storislar, shaxsiy fikrlar va dasturchi hayoti",
+          handle: "@shohruz_usmonovich",
+          desc: "Rasmiy Instagram sahifasi",
         },
         telegram: {
           title: "Telegram",
           handle: "@shohruzisroilov",
-          desc: "Shaxsiy aloqa, tezkor yozishmalar va blog xabarlari",
+          desc: "Rasmiy Telegram kanali",
         },
         youtube: {
           title: "YouTube",
-          handle: "@shokhruzisroilov",
-          desc: "Frontend, zamonaviy dasturlash va video darslar",
+          handle: "@Shohruz_Isroilov",
+          desc: "Rasmiy YouTube kanali",
         },
         linkedin: {
           title: "LinkedIn",
           handle: "shohruzisroilov",
-          desc: "Professional tajriba, martaba va biznes aloqalar",
+          desc: "Founder at AsosSoft.uz, professional tajriba va aloqalar",
         },
         github: {
           title: "GitHub",
@@ -112,6 +113,7 @@ export const translations = {
   ru: {
     nav: {
       blog: "Блог",
+      links: "Ссылки",
       brandName: "Блог",
       brandSub: "Shohruz",
       toggleTheme: "Сменить тему",
@@ -120,8 +122,8 @@ export const translations = {
       selectLanguage: "Выберите язык",
     },
     hero: {
-      roles: ["Frontend-разработчик", "Software Engineer", "Преподаватель Frontend-разработки"],
-      bio: "Хочу поделиться с вами своими личными мыслями и тем, что изучаю.",
+      roles: ["Основатель AsosSoft.uz", "Frontend-разработчик", "Software Engineer", "Преподаватель Frontend-разработки"],
+      bio: "",
       readBlog: "Читать блог",
       subscribe: "Подписаться",
     },
@@ -132,7 +134,7 @@ export const translations = {
     },
     blog: {
       title: "Блог",
-      subtitle: "Статьи о программировании, фронтенде, книгах и жизненных уроках.",
+      subtitle: "",
       noPosts: "Пока нет статей. Заходите позже.",
       loadMore: "Загрузить ещё",
       telegramTitle: "Telegram-канал",
@@ -147,7 +149,7 @@ export const translations = {
       foundMistake: "Нашли ошибку или есть мысли?",
     },
     footer: {
-      bio: "Заметки о программировании, книгах, стартапах и жизненных уроках.",
+      bio: "",
       explore: "Разделы",
       contact: "Контакты",
       home: "Главная",
@@ -163,7 +165,7 @@ export const translations = {
     links: {
       pageTitle: "Ссылки",
       title: "Шохруз Исроилов",
-      badge: "Frontend-разработчик",
+      badge: "Founder at AsosSoft.uz",
       bio: "Все мои социальные сети, проекты и официальные ссылки в одном месте.",
       backHome: "На главную",
       share: "Поделиться",
@@ -177,23 +179,23 @@ export const translations = {
       platforms: {
         instagram: {
           title: "Instagram",
-          handle: "@shokhruzisroilov",
-          desc: "Истории из жизни, личные заметки и будни разработчика",
+          handle: "@shohruz_usmonovich",
+          desc: "Официальная страница в Instagram",
         },
         telegram: {
           title: "Telegram",
           handle: "@shohruzisroilov",
-          desc: "Личные сообщения, оперативная связь и анонсы блога",
+          desc: "Официальный Telegram-канал",
         },
         youtube: {
           title: "YouTube",
-          handle: "@shokhruzisroilov",
-          desc: "Фронтенд, современная веб-разработка и обучающие видео",
+          handle: "@Shohruz_Isroilov",
+          desc: "Официальный YouTube-канал",
         },
         linkedin: {
           title: "LinkedIn",
           handle: "shohruzisroilov",
-          desc: "Профессиональный опыт, карьера и деловые контакты",
+          desc: "Основатель AsosSoft.uz, профессиональный опыт и деловые контакты",
         },
         github: {
           title: "GitHub",
@@ -211,6 +213,7 @@ export const translations = {
   en: {
     nav: {
       blog: "Blog",
+      links: "Links",
       brandName: "Shohruz's",
       brandSub: "blog",
       toggleTheme: "Toggle theme",
@@ -219,8 +222,8 @@ export const translations = {
       selectLanguage: "Select language",
     },
     hero: {
-      roles: ["Frontend Developer", "Software Engineer", "Frontend Instructor"],
-      bio: "I want to share my personal thoughts and the things I'm learning with you.",
+      roles: ["Founder at AsosSoft.uz", "Frontend Developer", "Software Engineer", "Frontend Instructor"],
+      bio: "",
       readBlog: "Read the blog",
       subscribe: "Subscribe",
     },
@@ -231,7 +234,7 @@ export const translations = {
     },
     blog: {
       title: "Blog",
-      subtitle: "Articles on programming, frontend, books, and lessons along the way.",
+      subtitle: "",
       noPosts: "No posts yet. Check back soon.",
       loadMore: "Load more",
       telegramTitle: "Telegram Channel",
@@ -246,7 +249,7 @@ export const translations = {
       foundMistake: "Found a mistake or have a thought?",
     },
     footer: {
-      bio: "Notes on programming, books, startups, and the lessons I learn along the way.",
+      bio: "",
       explore: "Explore",
       contact: "Contact",
       home: "Home",
@@ -262,7 +265,7 @@ export const translations = {
     links: {
       pageTitle: "Links",
       title: "Shohruz Isroilov",
-      badge: "Frontend Developer",
+      badge: "Founder at AsosSoft.uz",
       bio: "All my social media profiles, open projects, and official links in one place.",
       backHome: "Home",
       share: "Share",
@@ -276,23 +279,23 @@ export const translations = {
       platforms: {
         instagram: {
           title: "Instagram",
-          handle: "@shokhruzisroilov",
-          desc: "Daily stories, personal thoughts & developer life",
+          handle: "@shohruz_usmonovich",
+          desc: "Official Instagram profile",
         },
         telegram: {
           title: "Telegram",
           handle: "@shohruzisroilov",
-          desc: "Direct messages, personal blog posts & quick updates",
+          desc: "Official Telegram channel",
         },
         youtube: {
           title: "YouTube",
-          handle: "@shokhruzisroilov",
-          desc: "Frontend, modern programming tutorials & tech talks",
+          handle: "@Shohruz_Isroilov",
+          desc: "Official YouTube channel",
         },
         linkedin: {
           title: "LinkedIn",
           handle: "shohruzisroilov",
-          desc: "Professional career, work experience & network",
+          desc: "Founder at AsosSoft.uz, work experience & professional network",
         },
         github: {
           title: "GitHub",

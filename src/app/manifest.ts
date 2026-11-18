@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Shohruz Isroilov — Frontend Developer & Blog",
     short_name: "Shohruz",
     description:
-      "Notes on programming, frontend, JavaScript, React, Next.js, books, and startups.",
+      "Shohruz Isroilov — Founder at AsosSoft.uz & Frontend Developer.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

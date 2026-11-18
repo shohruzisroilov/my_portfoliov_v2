@@ -97,9 +97,11 @@ export default function BlogClient({
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
             {t.blog.title}
           </h1>
-          <p className="text-muted-foreground mt-2 text-sm md:text-base max-w-md">
-            {t.blog.subtitle}
-          </p>
+          {t.blog.subtitle ? (
+            <p className="text-muted-foreground mt-2 text-sm md:text-base max-w-md">
+              {t.blog.subtitle}
+            </p>
+          ) : null}
         </div>
       </div>
 

@@ -122,21 +122,11 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Description & CTA */}
+          {/* CTA Buttons */}
           <div className="text-center md:text-left">
             <div
-              className="mb-10 max-w-xl mx-auto md:mx-0 animate-fade-up"
-              style={{ animationDelay: "160ms" }}
-            >
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                {t.hero.bio}
-              </p>
-            </div>
-
-            {/* CTA Buttons */}
-            <div
               className="flex flex-wrap items-center justify-center md:justify-start gap-3 animate-fade-up"
-              style={{ animationDelay: "220ms" }}
+              style={{ animationDelay: "140ms" }}
             >
               <Link
                 href="/blog"
@@ -150,7 +140,7 @@ export function Hero() {
                 />
               </Link>
               <Link
-                href="https://www.youtube.com/@shokhruzisroilov"
+                href="https://www.youtube.com/@Shohruz_Isroilov"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-border text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all active:scale-[0.98]"

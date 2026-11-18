@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -7,10 +6,9 @@ import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
 import { SOCIALS } from "@/components/ui/brand-icons";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+const inter = {
+  variable: "font-sans",
+};
 
 const geist = localFont({
   src: "./fonts/GeistVF.woff",
@@ -21,27 +19,25 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilo
 
 const SITE_NAME = "Shohruz Isroilov";
 const DESCRIPTION =
-  "Shohruz Isroilov — Frontend Developer. I write about programming, JavaScript, React, Next.js, books, startups, and the lessons I learn along the way.";
+  "Shohruz Isroilov — Founder at AsosSoft.uz & Frontend Developer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Shohruz Isroilov — Frontend Developer & Blog",
+    default: "Shohruz Isroilov — Founder at AsosSoft.uz & Frontend Developer",
     template: "%s · Shohruz Isroilov",
   },
   description: DESCRIPTION,
   keywords: [
     "Shohruz Isroilov",
+    "AsosSoft",
+    "AsosSoft.uz",
     "Frontend Developer",
-    "blog",
-    "programming",
+    "Software Engineer",
     "JavaScript",
     "TypeScript",
     "React",
     "Next.js",
-    "web development",
-    "dasturlash",
-    "frontend",
   ],
   authors: [{ name: "Shohruz Isroilov", url: BASE_URL }],
   creator: "Shohruz Isroilov",

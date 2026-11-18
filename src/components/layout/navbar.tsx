@@ -29,6 +29,7 @@ export function Navbar() {
 
   const navItems = [
     { path: "/blog", label: t.nav.blog },
+    { path: "/links", label: t.nav.links },
   ];
 
   return (

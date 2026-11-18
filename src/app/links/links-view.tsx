@@ -33,14 +33,14 @@ const LINK_ITEMS: LinkItem[] = [
   {
     id: "youtube",
     key: "youtube",
-    href: "https://www.youtube.com/@shokhruzisroilov",
+    href: "https://www.youtube.com/@Shohruz_Isroilov",
     colorClass: "text-red-500 bg-red-500/10 dark:bg-red-500/15 border-red-500/20",
     hoverClass: "group-hover:border-red-500/40 group-hover:shadow-red-500/10",
   },
   {
     id: "instagram",
     key: "instagram",
-    href: "https://www.instagram.com/shokhruzisroilov/",
+    href: "https://www.instagram.com/shohruz_usmonovich/",
     colorClass: "text-pink-500 bg-pink-500/10 dark:bg-pink-500/15 border-pink-500/20",
     hoverClass: "group-hover:border-pink-500/40 group-hover:shadow-pink-500/10",
   },
@@ -144,6 +144,19 @@ export function LinksView() {
               <CheckCircle2 size={19} className="fill-sky-500 text-background dark:text-background" />
             </span>
           </div>
+
+          {/* Position / Headline */}
+          <p className="mt-2 text-sm sm:text-base font-medium text-muted-foreground">
+            Founder at{" "}
+            <a
+              href="https://asossoft.uz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300 font-semibold underline underline-offset-4 decoration-blue-500/40 hover:decoration-blue-500 transition-colors"
+            >
+              AsosSoft.uz
+            </a>
+          </p>
         </motion.div>
 
         {/* Links List */}

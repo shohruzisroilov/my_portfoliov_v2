@@ -21,12 +21,9 @@ export function Footer() {
               <span className="font-medium text-muted-foreground">{t.nav.brandName}</span>{" "}
               <span className="font-bold text-foreground">{t.nav.brandSub}</span>
             </Link>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              {t.footer.bio}
-            </p>
 
             {/* Social icons */}
-            <div className="flex items-center gap-1 mt-5 -ml-1.5">
+            <div className="flex items-center gap-1 mt-4 -ml-1.5">
               {SOCIALS.map((s) => (
                 <Link
                   key={s.key}
@@ -81,7 +78,7 @@ export function Footer() {
                 Telegram
               </a>
               <a
-                href="https://www.instagram.com/shokhruzisroilov/"
+                href="https://www.instagram.com/shohruz_usmonovich/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
@@ -89,7 +86,7 @@ export function Footer() {
                 Instagram
               </a>
               <a
-                href="https://www.youtube.com/@shokhruzisroilov"
+                href="https://www.youtube.com/@Shohruz_Isroilov"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
