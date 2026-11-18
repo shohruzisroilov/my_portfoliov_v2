@@ -21,8 +21,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
     if (saved && (saved === "uz" || saved === "ru" || saved === "en")) {
       setLanguageState(saved);
+      document.documentElement.lang = saved;
     } else {
       setLanguageState("uz");
+      document.documentElement.lang = "uz";
     }
   }, []);
 
@@ -30,6 +32,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setLanguageState(lang);
     if (typeof window !== "undefined") {
       localStorage.setItem(STORAGE_KEY, lang);
+      document.documentElement.lang = lang;
     }
   };
 

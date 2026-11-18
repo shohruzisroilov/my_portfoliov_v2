@@ -99,7 +99,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 pt-6 border-t border-border flex items-center justify-center text-xs text-muted-foreground/60">
-          <span>© {year} Shohruz Isroilov. {t.footer.rightsReserved}</span>
+          <span>© {year} {t.links.title}. {t.footer.rightsReserved}</span>
         </div>
       </div>
     </footer>

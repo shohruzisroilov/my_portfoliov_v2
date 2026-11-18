@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  ArrowLeft,
   ArrowUpRight,
   Copy,
   Check,
   CheckCircle2,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { BrandIcon, LOGO, BrandKey } from "@/components/ui/brand-icons";
 import { useLanguage } from "@/components/layout/language-provider";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 interface LinkItem {
@@ -69,8 +74,12 @@ const LINK_ITEMS: LinkItem[] = [
 
 export function LinksView() {
   const { t } = useLanguage();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  useEffect(() => setMounted(true), []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -102,8 +111,33 @@ export function LinksView() {
         aria-hidden="true"
       />
 
+      {/* Top action bar: Back to Home + Language Switcher + Theme Toggle */}
+      <header className="w-full max-w-md mx-auto flex items-center justify-between px-4 pt-4 sm:pt-6 relative z-20">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors px-2.5 py-1.5 rounded-xl hover:bg-surface-soft active:scale-95"
+        >
+          <ArrowLeft size={14} />
+          <span>{t.links.backHome}</span>
+        </Link>
+        <div className="flex items-center gap-1.5">
+          <LanguageSwitcher variant="desktop" />
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="inline-flex h-9 w-9 items-center justify-center cursor-pointer rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200 active:scale-95"
+            aria-label={t.nav.toggleTheme}
+          >
+            {mounted ? (
+              theme === "dark" ? <Sun size={15} /> : <Moon size={15} />
+            ) : (
+              <span className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+      </header>
+
       {/* Main Container */}
-      <main className="flex-grow flex flex-col items-center justify-start px-4 pt-12 sm:pt-16 pb-16 relative z-10 w-full max-w-md mx-auto">
+      <main className="flex-grow flex flex-col items-center justify-start px-4 pt-6 sm:pt-8 pb-16 relative z-10 w-full max-w-md mx-auto">
         {/* Profile Card Section */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -256,7 +290,7 @@ export function LinksView() {
             href="/"
             className="hover:text-foreground transition-colors font-medium font-geist"
           >
-            Shohruz Isroilov
+            {t.links.title}
           </Link>{" "}
           · {new Date().getFullYear()} ·{" "}
           <span className="font-mono">shohruzisroilov.uz</span>

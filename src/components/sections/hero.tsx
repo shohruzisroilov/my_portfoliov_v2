@@ -43,7 +43,7 @@ export function Hero() {
             <div className="text-center md:text-left flex-1">
               {/* Name */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] mb-3 text-foreground tracking-tight">
-                Shohruz Isroilov
+                {t.links.title}
               </h1>
 
               {/* Role */}
