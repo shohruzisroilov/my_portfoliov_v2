@@ -181,7 +181,7 @@ export function LinksView() {
 
           {/* Position / Headline */}
           <p className="mt-2 text-sm sm:text-base font-medium text-muted-foreground">
-            Founder at{" "}
+            {t.hero.founderPrefix || "Founder at"}{" "}
             <a
               href="https://asossoft.uz"
               target="_blank"

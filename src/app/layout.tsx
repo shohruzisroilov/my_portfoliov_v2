@@ -19,12 +19,12 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilo
 
 const SITE_NAME = "Shohruz Isroilov";
 const DESCRIPTION =
-  "Shohruz Isroilov — Founder at AsosSoft.uz & Frontend Developer.";
+  "Shohruz Isroilov — Founder at AsosSoft.uz.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Shohruz Isroilov — Founder at AsosSoft.uz & Frontend Developer",
+    default: "Shohruz Isroilov — Founder at AsosSoft.uz",
     template: "%s · Shohruz Isroilov",
   },
   description: DESCRIPTION,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "Shohruz Isroilov",
     "AsosSoft",
     "AsosSoft.uz",
-    "Frontend Developer",
+    "Founder",
     "Software Engineer",
     "JavaScript",
     "TypeScript",
@@ -46,16 +46,16 @@ export const metadata: Metadata = {
   category: "technology",
   formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
-    title: "Shohruz Isroilov — Frontend Developer & Blog",
+    title: "Shohruz Isroilov — Founder at AsosSoft.uz",
     description: DESCRIPTION,
     url: BASE_URL,
     siteName: SITE_NAME,
-    locale: "en_US",
+    locale: "uz_UZ",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shohruz Isroilov — Frontend Developer & Blog",
+    title: "Shohruz Isroilov — Founder at AsosSoft.uz",
     description: DESCRIPTION,
     creator: "@shohruzdev",
   },
@@ -97,7 +97,7 @@ const jsonLd = {
       "@id": `${BASE_URL}/#person`,
       name: "Shohruz Isroilov",
       url: BASE_URL,
-      jobTitle: "Frontend Developer",
+      jobTitle: "Founder at AsosSoft.uz",
       image: `${BASE_URL}/images/shohruz.jpg`,
       sameAs: SOCIALS.map((s) => s.href),
     },

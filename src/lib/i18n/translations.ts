@@ -23,6 +23,7 @@ export const translations = {
     },
     hero: {
       role: "Founder at AsosSoft.uz",
+      founderPrefix: "Founder at",
       roles: ["Founder at AsosSoft.uz"],
       bio: "",
       readBlog: "Blogni o'qish",
@@ -116,7 +117,7 @@ export const translations = {
       blog: "Блог",
       links: "Ссылки",
       brandName: "Блог",
-      brandSub: "Shohruz",
+      brandSub: "Шохруза",
       toggleTheme: "Сменить тему",
       menuOpen: "Открыть меню",
       menuClose: "Закрыть меню",
@@ -124,6 +125,7 @@ export const translations = {
     },
     hero: {
       role: "Founder at AsosSoft.uz",
+      founderPrefix: "Founder at",
       roles: ["Founder at AsosSoft.uz"],
       bio: "",
       readBlog: "Читать блог",
@@ -225,6 +227,7 @@ export const translations = {
     },
     hero: {
       role: "Founder at AsosSoft.uz",
+      founderPrefix: "Founder at",
       roles: ["Founder at AsosSoft.uz"],
       bio: "",
       readBlog: "Read the blog",

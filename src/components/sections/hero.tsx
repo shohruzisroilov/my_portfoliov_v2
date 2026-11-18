@@ -48,7 +48,7 @@ export function Hero() {
 
               {/* Role */}
               <p className="text-xl md:text-2xl font-semibold text-muted-foreground mb-4 tracking-tight">
-                Founder at{" "}
+                {t.hero.founderPrefix || "Founder at"}{" "}
                 <a
                   href="https://asossoft.uz"
                   target="_blank"

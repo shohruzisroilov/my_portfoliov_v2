@@ -77,12 +77,12 @@ export function PostFooter({
         <p className="text-sm text-muted-foreground">
           {t.blog.foundMistake}{" "}
           <a
-            href="https://t.me/Shohruz_Isroilov"
+            href="https://t.me/shohruz_isroilov"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-foreground hover:underline underline-offset-2"
           >
-            @Shohruz_Isroilov
+            @shohruz_isroilov
           </a>
         </p>
       </div>
