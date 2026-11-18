@@ -22,7 +22,8 @@ export const translations = {
       selectLanguage: "Tilni tanlang",
     },
     hero: {
-      roles: ["Founder at AsosSoft.uz", "Frontend dasturchi", "Software Engineer", "Frontend o'qituvchi"],
+      role: "Founder at AsosSoft.uz",
+      roles: ["Founder at AsosSoft.uz"],
       bio: "",
       readBlog: "Blogni o'qish",
       subscribe: "Obuna bo'lish",
@@ -122,7 +123,8 @@ export const translations = {
       selectLanguage: "Выберите язык",
     },
     hero: {
-      roles: ["Основатель AsosSoft.uz", "Frontend-разработчик", "Software Engineer", "Преподаватель Frontend-разработки"],
+      role: "Founder at AsosSoft.uz",
+      roles: ["Founder at AsosSoft.uz"],
       bio: "",
       readBlog: "Читать блог",
       subscribe: "Подписаться",
@@ -222,7 +224,8 @@ export const translations = {
       selectLanguage: "Select language",
     },
     hero: {
-      roles: ["Founder at AsosSoft.uz", "Frontend Developer", "Software Engineer", "Frontend Instructor"],
+      role: "Founder at AsosSoft.uz",
+      roles: ["Founder at AsosSoft.uz"],
       bio: "",
       readBlog: "Read the blog",
       subscribe: "Subscribe",

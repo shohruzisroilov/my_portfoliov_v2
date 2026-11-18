@@ -1,60 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
-import { useMediaQuery } from "@/lib/hooks/use-media-query";
 import { useLanguage } from "@/components/layout/language-provider";
 
 export function Hero() {
   const { t } = useLanguage();
-  const roles = t.hero.roles;
-  const [text, setText] = useState("");
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-
-  // Reset typewriter when language changes
-  useEffect(() => {
-    setText("");
-    setRoleIndex(0);
-    setIsDeleting(false);
-  }, [roles]);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setText(roles[0] || "");
-      return;
-    }
-
-    const current = roles[roleIndex] || roles[0] || "";
-    let delay = isDeleting ? 50 : 100;
-
-    if (!isDeleting && text === current) {
-      delay = 1800;
-    } else if (isDeleting && text === "") {
-      delay = 400;
-    }
-
-    const timeout = setTimeout(() => {
-      if (!isDeleting && text === current) {
-        setIsDeleting(true);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % roles.length);
-      } else {
-        setText(
-          isDeleting
-            ? current.slice(0, text.length - 1)
-            : current.slice(0, text.length + 1)
-        );
-      }
-    }, delay);
-
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, roleIndex, prefersReducedMotion, roles]);
 
   return (
     <section className="relative flex-grow flex items-center py-20 md:py-28 overflow-hidden">
@@ -72,7 +25,7 @@ export function Hero() {
         {/* Photo, name and role */}
         <div className="max-w-3xl">
           {/* Identity row */}
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-14 mb-14">
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-14 mb-10">
             {/* Photo */}
             <div className="flex-shrink-0">
               <div className="relative w-[140px] h-[140px] md:w-[160px] md:h-[160px] rounded-2xl overflow-hidden ring-1 ring-border">
@@ -93,12 +46,17 @@ export function Hero() {
                 Shohruz Isroilov
               </h1>
 
-              {/* Typewriter role */}
-              <p className="text-xl md:text-2xl font-semibold text-muted-foreground mb-1 h-8 md:h-9 tracking-tight">
-                {text}
-                {!prefersReducedMotion && (
-                  <span className="inline-block w-0.5 h-[0.85em] bg-foreground/60 ml-0.5 align-middle animate-caret" />
-                )}
+              {/* Role */}
+              <p className="text-xl md:text-2xl font-semibold text-muted-foreground mb-4 tracking-tight">
+                Founder at{" "}
+                <a
+                  href="https://asossoft.uz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300 font-semibold underline underline-offset-4 decoration-blue-500/40 hover:decoration-blue-500 transition-colors"
+                >
+                  AsosSoft.uz
+                </a>
               </p>
 
               {/* Social icons */}
