@@ -3,6 +3,8 @@ import BlogClient from "./blog-client";
 
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 const description =
   "Shohruz Isroilov — Maqolalar va qaydlar.";
 

@@ -16,9 +16,7 @@ export async function getPublishedPosts(skip = 0, take = BLOG_PAGE_SIZE) {
     ]);
     return { posts, total };
   } catch (error) {
-    if (process.env.NODE_ENV === "development") {
-      console.error("Failed to fetch posts:", error);
-    }
+    console.error("Failed to fetch posts:", error);
     return { posts: [], total: 0 };
   }
 }
@@ -30,9 +28,7 @@ export async function getPosts() {
       orderBy: { date: "desc" },
     });
   } catch (error) {
-    if (process.env.NODE_ENV === "development") {
-      console.error("Failed to fetch posts:", error);
-    }
+    console.error("Failed to fetch posts:", error);
     return [];
   }
 }
@@ -41,9 +37,7 @@ export async function getPostBySlug(slug: string) {
   try {
     return await prisma.post.findUnique({ where: { slug } });
   } catch (error) {
-    if (process.env.NODE_ENV === "development") {
-      console.error("Failed to fetch post:", error);
-    }
+    console.error("Failed to fetch post:", error);
     return null;
   }
 }
